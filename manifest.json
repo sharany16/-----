@@ -1,0 +1,21 @@
+{
+  "name": "موسوعة حكايات الأنبياء وقصص الأطفال",
+  "short_name": "حكايات الأنبياء",
+  "description": "قصص الأنبياء الـ 25 كاملة (10 فصول لكل نبي) و24 قصة من حياة الأطفال باللغة العربية الفصحى والكرتون التفاعلي",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "192x192 512x512 any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
