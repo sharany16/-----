@@ -1,0 +1,2748 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#070b14" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="موسوعة حكايات الأنبياء الـ 25 كاملة (10 فصول لكل نبي) و24 قصة من حياة الأطفال باللغة العربية الفصحى والرسوم الكرتونية التفاعلية" />
+  <title>موسوعة حكايات الأنبياء وقصص الأطفال | المسرح الكرتوني التفاعلي</title>
+
+  <!-- Google Fonts: Cairo & Amiri for clear Classical Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            amiri: ['Amiri', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- PWA Manifest & Icons for GitHub Pages & Android APK -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #070b14;
+      color: #f8fafc;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .islamic-pattern {
+      background-image: radial-gradient(rgba(245, 158, 11, 0.08) 1.5px, transparent 1.5px),
+                        radial-gradient(rgba(16, 185, 129, 0.06) 1.5px, #070b14 1.5px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
+
+    .story-card {
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.2s ease;
+    }
+    .story-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.22);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f59e0b;
+    }
+
+    @keyframes pulseGentle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    .animate-pulse-gentle {
+      animation: pulseGentle 2.4s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="islamic-pattern min-h-screen flex flex-col">
+
+  <!-- Toast Notification Banner -->
+  <div id="toastBox" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[92%] bg-slate-900/95 border-2 border-amber-400 text-amber-100 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3">
+    <span id="toastIcon" class="text-2xl">✨</span>
+    <p id="toastText" class="text-sm font-bold leading-snug flex-1"></p>
+  </div>
+
+  <!-- Top Application Header -->
+  <header class="sticky top-0 z-40 bg-slate-950/95 backdrop-blur-md border-b border-amber-500/25 px-3 sm:px-6 py-3 shadow-lg">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-950 shadow-lg shadow-amber-500/20 shrink-0">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-xl font-black text-amber-400 leading-tight">مَوْسُوعَةُ حِكَايَاتِ الأَنْبِيَاءِ وَقِصَصِ الأَطْفَالِ</h1>
+          <p class="text-[11px] sm:text-xs text-slate-300">25 نَبِيّاً وَرَسُولاً (10 فُصُولٍ كَامِلَةٍ لِكُلِّ نَبِيٍّ) + 24 قِصَّةً تَرْبَوِيَّةً بِاللُّغَةِ العَرَبِيَّةِ الفُصْحَى</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="openChildModal()" class="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-2xl shadow-lg transition">
+          <span>🧒</span>
+          <span>أَبْطَالُ القِصَّةِ</span>
+          <span id="activeChildrenBadge" class="bg-slate-950/40 px-2 py-0.5 rounded-full text-xs text-amber-300">0</span>
+        </button>
+
+        <button onclick="handleInstallClick()" class="flex items-center gap-1.5 bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-extrabold text-xs sm:text-sm px-3.5 py-2.5 rounded-2xl shadow-lg transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+          </svg>
+          <span>تَثْبِيتٌ لِلْأَنْدْرُويْد</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Active Child Heroes Quick Strip -->
+  <section class="bg-slate-900/90 border-b border-slate-800 px-3 sm:px-6 py-2">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 overflow-x-auto py-1 flex-1" id="quickHeroesStrip"></div>
+      <button onclick="openChildModal()" class="text-xs font-bold text-amber-400 hover:text-amber-300 underline whitespace-nowrap px-2 py-1 shrink-0">
+        + إِضَافَةُ طِفْلٍ / قَصُّ الوَجْهِ
+      </button>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-8">
+
+    <!-- THEATER SECTION: 100% UNOBSTRUCTED HD CARTOON CANVAS ON TOP + CLASSICAL ARABIC STORY & CONTROLS BELOW -->
+    <section id="theaterSection" class="bg-slate-900 border-2 border-amber-500/35 rounded-3xl overflow-hidden shadow-2xl">
+
+      <!-- 1. Theater Top Bar -->
+      <div class="bg-slate-950 px-4 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span id="storyCategoryTag" class="bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2.5 py-1 rounded-xl text-xs font-black">
+            النَّبِيُّ #1
+          </span>
+          <h2 id="currentStoryTitle" class="text-base sm:text-xl font-black text-white">سَيِّدُنَا آدَمُ عَلَيْهِ السَّلَامُ</h2>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span id="sceneCounterBadge" class="bg-slate-900 text-emerald-400 border border-emerald-500/30 px-3 py-1 rounded-xl text-xs font-extrabold">
+            الفَصْلُ 1 مِنْ 10
+          </span>
+          <button onclick="toggleFullscreenStage()" title="تَكْبِيرُ شَاشَةِ العَرْضِ" class="bg-slate-800 hover:bg-slate-700 text-slate-200 p-2 rounded-xl text-xs font-bold transition">
+            ⛶
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. COMPLETELY UNOBSTRUCTED 16:9 HD CARTOON VIDEO STAGE (ZERO TEXT OVERLAYS!) -->
+      <div id="canvasWrapper" class="relative w-full bg-slate-950 select-none overflow-hidden" style="aspect-ratio: 16 / 9; min-height: 290px; max-height: 560px;">
+        <canvas id="storyCanvas" class="w-full h-full block"></canvas>
+
+        <!-- Minimal Top-Left Audio Controls Only -->
+        <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+          <button onclick="toggleAmbientSound()" id="ambientBtn" title="أَجْوَاءُ القِصَّةِ الهَادِئَةُ" class="bg-slate-950/75 hover:bg-slate-900 border border-slate-700/80 text-amber-300 px-2.5 py-1.5 rounded-full text-xs font-bold flex items-center gap-1 transition">
+            <span id="ambientIcon">🌙</span>
+            <span class="hidden sm:inline">أَجْوَاءُ القِصَّةِ</span>
+          </button>
+          <button onclick="toggleVoiceMute()" id="voiceMuteBtn" title="كَتْمُ أَوْ تَشْغِيلُ الصَّوْتِ" class="bg-slate-950/75 hover:bg-slate-900 border border-slate-700/80 text-emerald-400 px-2.5 py-1.5 rounded-full text-xs font-bold flex items-center gap-1 transition">
+            <span id="voiceIcon">🔊</span>
+          </button>
+        </div>
+
+        <!-- Big Play Overlay (Hidden immediately when story starts) -->
+        <div id="startPlayOverlay" class="absolute inset-0 bg-slate-950/45 backdrop-blur-[1px] flex flex-col items-center justify-center p-4 text-center">
+          <button onclick="startOrResumeStory()" class="bg-gradient-to-br from-amber-400 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 rounded-full p-5 sm:p-6 shadow-2xl shadow-amber-500/40 transform transition hover:scale-105 active:scale-95 animate-pulse-gentle">
+            <svg class="w-10 h-10 sm:w-12 sm:h-12 translate-x-[-2px]" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </button>
+          <p class="mt-3 text-base sm:text-xl font-black text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">اضْغَطْ لِمُشَاهَدَةِ الفِيلْمِ الكَرْتُونِيِّ الكَامِلِ!</p>
+        </div>
+      </div>
+
+      <!-- 3. INTERACTIVE 10-CHAPTER BIOGRAPHY TIMELINE BAR (BELOW VIDEO) -->
+      <div class="bg-slate-950 px-4 pt-3 pb-2.5 border-t border-slate-800 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span id="sceneSubtitleTag" class="font-black text-amber-400">الفَصْلُ الأَوَّلُ: النَّسَبُ وَالمِيلَادُ وَالبِيئَةُ</span>
+          <span id="lifeStageIndicator" class="text-emerald-400 font-bold">المَرْحَلَةُ الحَالِيَّةُ: المِيلَادُ وَالنَّشْأَةُ</span>
+        </div>
+        <div id="chapterTabsContainer" class="flex items-center gap-1.5 overflow-x-auto pb-1">
+          <!-- Interactive chapter pills generated dynamically -->
+        </div>
+      </div>
+
+      <!-- 4. NARRATOR VOICE SELECTOR & FULL-LENGTH CLASSICAL ARABIC STORYTELLING BOX (BELOW VIDEO) -->
+      <div class="bg-gradient-to-b from-slate-900 to-slate-950 px-4 sm:px-6 py-4 border-t border-amber-500/25 space-y-3">
+
+        <!-- Narrator Persona Switcher (Sheikh vs Child - Strictly Male/Child, No Female Voice) -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5 bg-slate-950/90 border border-slate-800 rounded-2xl p-2.5 sm:p-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-extrabold text-amber-300">🎙️ صَوْتُ الرَّاوِي:</span>
+            <div class="inline-flex rounded-xl bg-slate-900 p-1 border border-slate-700/80">
+              <button type="button" id="voicePersonaSheikhBtn" onclick="setNarratorPersona('sheikh')" class="px-3 py-1.5 rounded-lg text-xs font-black transition flex items-center gap-1.5 bg-amber-500 text-slate-950 shadow">
+                <span>👳‍♂️</span>
+                <span>صَوْتُ الشَّيْخِ الحَكَوَاتِيِّ</span>
+              </button>
+              <button type="button" id="voicePersonaChildBtn" onclick="setNarratorPersona('child')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-300 hover:text-white">
+                <span>🧒</span>
+                <span>صَوْتُ الطِّفْلِ الرَّاوِي</span>
+              </button>
+            </div>
+          </div>
+
+          <button onclick="generateCustomSheikhGreeting()" id="personalizeAiBtn" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs px-3 py-2 rounded-xl flex items-center gap-1.5 transition shadow">
+            <span>✨</span>
+            <span>نِدَاءٌ خَاصٌّ لِلطِّفْلِ</span>
+          </button>
+        </div>
+
+        <!-- Rich Full-Length Classical Arabic Story Narration Card with Active Sentence Highlighting -->
+        <div class="bg-slate-950/95 border-2 border-amber-500/35 rounded-2xl p-4 sm:p-5 shadow-inner">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-slate-800/80">
+            <div class="flex items-center gap-2.5">
+              <span id="narratorAvatarIcon" class="text-2xl">👳‍♂️</span>
+              <div>
+                <span id="narratorTitleLabel" class="text-xs sm:text-sm font-black text-amber-400 block">الشَّيْخُ الحَكَوَاتِيُّ يَرْوِي السِّيرَةَ الكَامِلَةَ بِاللُّغَةِ العَرَبِيَّةِ الفُصْحَى:</span>
+                <span id="immersionTag" class="text-[11px] text-emerald-400 font-bold">مُعَايَشَةٌ حَيَّةٌ دَاخِلَ أَحْدَاثِ القِصَّةِ لَحْظَةً بِلَحْظَةٍ</span>
+              </div>
+            </div>
+            <span id="sentenceProgressBadge" class="text-[11px] font-bold bg-slate-900 text-slate-300 px-2.5 py-1 rounded-lg border border-slate-800">
+              الجُمْلَةُ 1
+            </span>
+          </div>
+
+          <div id="subtitleDisplay" class="text-sm sm:text-base md:text-lg font-bold text-slate-200 leading-loose space-y-2.5">
+            <!-- Sentences rendered here with active spoken sentence highlight -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. PLAYBACK CONTROLS BAR -->
+      <div class="bg-slate-950 px-4 py-3.5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800">
+        <div class="flex items-center gap-2">
+          <button onclick="prevScene()" class="px-3.5 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition">
+            <span>⏮️</span>
+            <span>السَّابِقُ</span>
+          </button>
+
+          <button onclick="togglePlayPause()" id="mainPlayPauseBtn" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 active:scale-95 text-slate-950 font-black text-sm sm:text-base flex items-center gap-2 shadow-lg transition">
+            <span id="playPauseIcon">▶️</span>
+            <span id="playPauseLabel">تَشْغِيلُ القِصَّةِ</span>
+          </button>
+
+          <button onclick="replayCurrentScene()" class="px-3.5 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-amber-300 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition">
+            <span>🔄</span>
+            <span class="hidden sm:inline">إِعَادَةُ الفَصْلِ</span>
+          </button>
+
+          <button onclick="nextScene()" class="px-3.5 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition">
+            <span>التَّالِي</span>
+            <span>⏭️</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <select id="voiceRateSelect" onchange="updateVoiceRate()" aria-label="سُرْعَةُ القِرَاءَةِ" class="bg-slate-800 border border-slate-700 text-slate-200 text-xs sm:text-sm font-bold rounded-xl px-2.5 py-2.5 focus:outline-none focus:border-amber-400">
+            <option value="0.80" selected>بَطِيءٌ وَاضِحٌ (0.80x)</option>
+            <option value="0.92">مُتَوَسِّطٌ (0.92x)</option>
+            <option value="1.05">سَرِيعٌ (1.05x)</option>
+          </select>
+
+          <button onclick="toggleAskSheikhPanel()" class="px-3.5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow transition">
+            <span>💬</span>
+            <span>اسْأَلِ الشَّيْخَ</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 6. MORAL LESSON & ASK SHEIKH DRAWER -->
+      <div class="bg-slate-900/95 border-t border-slate-800 p-4 space-y-4">
+        <div class="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-3.5 flex items-start gap-3">
+          <span class="text-2xl shrink-0">🌟</span>
+          <div>
+            <h3 class="text-xs sm:text-sm font-extrabold text-amber-400">الدَّرْسُ وَالعِبْرَةُ المُسْتَفَادَةُ مِنَ القِصَّةِ:</h3>
+            <p id="storyMoralText" class="text-xs sm:text-sm text-amber-100/90 mt-1 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <div id="askSheikhPanel" class="hidden bg-slate-950 border border-emerald-500/35 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-extrabold text-emerald-400 flex items-center gap-2">
+              <span>👳‍♂️</span>
+              <span>اسْأَلِ الشَّيْخَ الحَكَوَاتِيَّ عَنْ أَيِّ حَدَثٍ فِي القِصَّةِ</span>
+            </h4>
+            <button onclick="toggleAskSheikhPanel()" class="text-slate-400 hover:text-white text-sm font-bold px-2">✕</button>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="kidQuestionInput" type="text" placeholder="اكْتُبْ سُؤَالَ طِفْلِكَ هُنَا وَسَيُجِيبُهُ الشَّيْخُ بِاسْمِهِ بِالفُصْحَى..." class="flex-1 bg-slate-900 border border-slate-700 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none" />
+            <button onclick="askSheikhQuestion()" id="sendQuestionBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm px-5 py-2.5 rounded-xl transition flex items-center justify-center gap-2">
+              <span>اسْأَلِ الآنَ</span>
+              <span>🎙️</span>
+            </button>
+          </div>
+          <div id="sheikhAnswerBox" class="hidden bg-emerald-950/50 border border-emerald-500/30 rounded-xl p-3.5 text-xs sm:text-sm text-emerald-100 leading-relaxed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DUAL LIBRARY SWITCHER: ALL 25 PROPHETS (10 CHAPTERS EACH) & 24 CHILDREN'S DAILY LIFE STORIES -->
+    <section class="space-y-5 pb-12">
+      <!-- Main Section Tabs -->
+      <div class="bg-slate-900 border-2 border-slate-800 rounded-3xl p-2 flex flex-col sm:flex-row gap-2 shadow-xl">
+        <button onclick="switchMainLibrary('prophets')" id="tabProphetsBtn" class="flex-1 py-3.5 px-4 rounded-2xl font-black text-sm sm:text-base flex items-center justify-center gap-2.5 transition bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 shadow-lg">
+          <span class="text-xl">🕌</span>
+          <span>قِصَصُ الأَنْبِيَاءِ الكَامِلَةُ (25 نَبِيّاً • 10 فُصُولٍ لِكُلٍّ)</span>
+        </button>
+        <button onclick="switchMainLibrary('kids_life')" id="tabKidsLifeBtn" class="flex-1 py-3.5 px-4 rounded-2xl font-black text-sm sm:text-base flex items-center justify-center gap-2.5 transition bg-slate-950 text-slate-300 hover:text-white border border-slate-800">
+          <span class="text-xl">🎈</span>
+          <span>قِصَصُ حَيَاةِ الأَطْفَالِ وَالأَخْلَاقِ (24 قِصَّةً)</span>
+        </button>
+      </div>
+
+      <!-- Library Header & Search -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 id="librarySectionTitle" class="text-xl sm:text-2xl font-black text-amber-400 flex items-center gap-2">
+            <span>📜</span>
+            <span>مَوْسُوعَةُ الأَنْبِيَاءِ وَالرُّسُلِ الـ 25 كَامِلَةً</span>
+          </h2>
+          <p id="librarySectionSubtitle" class="text-xs sm:text-sm text-slate-300 mt-0.5">
+            سِيرَةُ كُلِّ نَبِيٍّ كَامِلَةً ومُفَصَّلَةً فِي 10 فُصُولٍ مِنَ النَّسَبِ وَالمِيلَادِ حَتَّى الوَفَاةِ وَالأَثَرِ الخَالِدِ
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="storySearchInput" type="text" oninput="renderStoriesGrid()" placeholder="ابْحَثْ عَنْ نَبِيٍّ أَوْ قِصَّةٍ..." class="bg-slate-900 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none w-44 sm:w-52" />
+          <div id="subFilterContainer" class="flex items-center gap-1.5">
+            <button onclick="filterStories('all')" data-filter="all" class="filter-pill bg-amber-500 text-slate-950 font-extrabold text-xs px-3 py-2 rounded-xl transition">الكُلُّ (25)</button>
+            <button onclick="filterStories('ululazm')" data-filter="ululazm" class="filter-pill bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-3 py-2 rounded-xl transition">أُولُو العَزْمِ (5)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stories Cards Grid -->
+      <div id="storiesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 border-t border-slate-800 py-5 px-4 text-center text-xs text-slate-400">
+    <p class="font-bold text-amber-400/90">مَوْسُوعَةُ حِكَايَاتِ الأَنْبِيَاءِ وَقِصَصِ الأَطْفَالِ • مَسْرَحُ الكَرْتُونِ التَّفَاعُلِيُّ</p>
+    <p class="mt-1">مُصَمَّمٌ بِاللُّغَةِ العَرَبِيَّةِ الفُصْحَى السَّلِيمَةِ لِتَنْشِئَةِ الأَطْفَالِ عَلَى حُبِّ اللهِ وَأَنْبِيَائِهِ وَمَكَارِمِ الأَخْلَاقِ</p>
+  </footer>
+
+  <!-- MODAL 1: CHILD HEROES & INTERACTIVE CIRCULAR FACE CROPPER -->
+  <div id="childModal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-slate-900 border-2 border-amber-500/40 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">🌟</span>
+          <div>
+            <h3 class="text-lg font-black text-amber-400">أَبْطَالُ القِصَّةِ الصِّغَارُ</h3>
+            <p class="text-xs text-slate-300">أَضِفِ اسْمَ طِفْلِكَ وَقُصَّ صُورَةَ وَجْهِهِ بِدِقَّةٍ لِيَظْهَرَ دَاخِلَ الفِيدْيُو الكَرْتُونِيِّ</p>
+          </div>
+        </div>
+        <button onclick="closeChildModal()" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold flex items-center justify-center">✕</button>
+      </div>
+
+      <form id="addChildForm" onsubmit="handleAddChild(event)" class="bg-slate-950/85 border border-slate-800 rounded-2xl p-4 space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-amber-300 mb-1">اسْمُ الطِّفْلِ أَوِ الطِّفْلَةِ *</label>
+            <input id="childNameInput" type="text" required maxlength="20" placeholder="مِثَالٌ: يُوسُفُ أَوْ مَرْيَمُ" class="w-full bg-slate-900 border border-slate-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-amber-300 mb-1">النَّوْعُ (لِضَبْطِ صِيغَةِ الفُصْحَى)</label>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="childGender" value="boy" checked onchange="updateCharacterPreview()" class="peer hidden" />
+                <div class="peer-checked:bg-sky-600 peer-checked:border-sky-400 peer-checked:text-white bg-slate-900 border border-slate-700 text-slate-300 rounded-xl py-2 text-center text-xs font-bold transition">
+                  👦 وَلَدٌ
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="childGender" value="girl" onchange="updateCharacterPreview()" class="peer hidden" />
+                <div class="peer-checked:bg-pink-600 peer-checked:border-pink-400 peer-checked:text-white bg-slate-900 border border-slate-700 text-slate-300 rounded-xl py-2 text-center text-xs font-bold transition">
+                  👧 بِنْتٌ
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Photo Upload & Interactive Circular Face Cropper -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold text-amber-300">صُورَةُ وَجْهِ الطِّفْلِ (مَعَ أَدَاةِ قَصِّ وَتَحْدِيدِ الوَجْهِ)</label>
+            <label class="cursor-pointer inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black px-3 py-1.5 rounded-xl transition shadow">
+              <span>📷 اخْتَرْ صُورَةً</span>
+              <input id="childPhotoInput" type="file" accept="image/*" onchange="openFaceCropperWithFile(event)" class="hidden" />
+            </label>
+          </div>
+
+          <div id="faceCropperBox" class="hidden bg-slate-900 border-2 border-amber-400/50 rounded-2xl p-3.5 space-y-3">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-extrabold text-amber-300">🎯 اسْحَبِ الصُّورَةَ لِتَوْسِيطِ الوَجْهِ دَاخِلَ الدَّائِرَةِ:</span>
+              <button type="button" onclick="resetFaceCropper()" class="text-slate-400 hover:text-white underline">إِعَادَةُ ضَبْطٍ</button>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-around gap-4">
+              <div class="relative">
+                <canvas id="cropperCanvas" width="180" height="180" class="rounded-2xl border-2 border-amber-400 cursor-move touch-none bg-slate-950 shadow-lg"></canvas>
+              </div>
+
+              <div class="flex flex-col items-center gap-1.5">
+                <span class="text-[11px] font-bold text-emerald-300">مُعَايَنَةٌ دَاخِلَ الكَرْتُونِ:</span>
+                <canvas id="characterPreviewCanvas" width="110" height="130" class="rounded-2xl bg-slate-950/90 border border-slate-700"></canvas>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-bold text-slate-300">🔍 تَكْبِيرُ الوَجْهِ:</span>
+              <input id="cropZoomSlider" type="range" min="0.5" max="3.0" step="0.05" value="1.0" oninput="handleCropZoomChange(this.value)" class="flex-1 accent-amber-400 cursor-pointer" />
+            </div>
+          </div>
+
+          <div id="croppedSummaryRow" class="flex items-center gap-3 bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
+            <div id="photoPreviewCircle" class="w-12 h-12 rounded-full bg-slate-800 border-2 border-amber-400/60 flex items-center justify-center overflow-hidden shrink-0">
+              <span class="text-xl">🧒</span>
+            </div>
+            <p id="photoStatusLabel" class="text-xs text-slate-300">لَمْ يُخْتَرْ وَجْهٌ بَعْدُ (سَيَظْهَرُ وَجْهٌ كَرْتُونِيٌّ جَمِيلٌ تِلْقَائِيّاً أَوِ اخْتَرْ صُورَةً لِقَصِّ الوَجْهِ).</p>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-black text-sm py-3 rounded-xl shadow-lg transition">
+          + حِفْظٌ وَإِشْرَاكُ الطِّفْلِ فِي الكَرْتُونِ
+        </button>
+      </form>
+
+      <div class="space-y-2">
+        <h4 class="text-xs font-extrabold text-slate-300">الأَطْفَالُ المُسَجَّلُونَ (اضْغَطْ لِتَحْدِيدِ المُشَارِكِينَ حَالِيّاً):</h4>
+        <div id="savedChildrenList" class="max-h-40 overflow-y-auto space-y-2 pr-1"></div>
+      </div>
+
+      <div class="pt-2 border-t border-slate-800 flex justify-end">
+        <button onclick="closeChildModal()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm px-6 py-2.5 rounded-xl transition">
+          تَمَّ، ابْدَأِ الحِكَايَةَ 🎬
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ANDROID INSTALLATION -->
+  <div id="installModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-900 border-2 border-amber-500/40 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 my-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">📱</span>
+          <h3 class="text-lg font-black text-amber-400">تَثْبِيتُ التَّطْبِيقِ عَلَى هَاتِفِ الأَنْدْرُويْد</h3>
+        </div>
+        <button onclick="closeInstallModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 font-bold">✕</button>
+      </div>
+
+      <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3 text-xs sm:text-sm">
+        <div class="flex items-start gap-2.5">
+          <span class="bg-amber-500 text-slate-950 font-black w-6 h-6 rounded-full flex items-center justify-center shrink-0">1</span>
+          <p>افْتَحْ هَذِهِ الصَّفْحَةَ فِي مُتَصَفِّحِ <strong>Google Chrome</strong> عَلَى هَاتِفِكَ الأَنْدْرُويْد.</p>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="bg-amber-500 text-slate-950 font-black w-6 h-6 rounded-full flex items-center justify-center shrink-0">2</span>
+          <p>اضْغَطْ عَلَى زِرِّ القَائِمَةِ <strong>(⋮)</strong> فِي أَعْلَى المُتَصَفِّحِ.</p>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="bg-amber-500 text-slate-950 font-black w-6 h-6 rounded-full flex items-center justify-center shrink-0">3</span>
+          <p>اخْتَرْ <strong>"تَثْبِيتُ التَّطْبِيقِ" (Install App)</strong> أَوْ <strong>"الإِضَافَةُ إِلَى الشَّاشَةِ الرَّئِيسِيَّةِ"</strong>.</p>
+        </div>
+      </div>
+
+      <div class="pt-1 flex flex-col gap-2">
+        <button onclick="downloadOfflineHtmlBundle()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm py-3 rounded-xl flex items-center justify-center gap-2 transition">
+          <span>⬇️</span>
+          <span>تَحْمِيلُ نُسْخَةِ التَّطْبِيقِ كَامِلَةً لِلْهَاتِفِ (HTML)</span>
+        </button>
+        <button onclick="closeInstallModal()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm py-2.5 rounded-xl transition">
+          حَسَناً
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION SCRIPT -->
+  <script>
+    // =========================================================================
+    // 1. COMPLETE 10-CHAPTER BIOGRAPHIES OF ALL 25 PROPHETS IN CLASSICAL ARABIC
+    //    Written in clear, vocalized Classical Arabic (الفصحى الواضحة)
+    // =========================================================================
+    const PROPHETS_BIOGRAPHY_DATA = [
+      {
+        order: 1, id: 'adam', prophet: 'سَيِّدُنَا آدَمُ عَلَيْهِ السَّلَامُ',
+        title: 'أَبُو البَشَرِ وَقِصَّةُ الخَلْقِ وَالجَنَّةِ وَالتَّوْبَةِ',
+        category: 'all', badge: 'أَبُو البَشَرِ', icon: '🌿', ambient: 'birds',
+        moral: 'التَّوْبَةُ الصَّادِقَةُ وَالاعْتِرَافُ بِالخَطَأِ عِنْدَ اللهِ، وَالحَذَرُ مِنْ وَسْوَسَةِ الشَّيْطَانِ، وَأَنَّ العِلْمَ وَالتَّقْوَى هُمَا سِرُّ تَكْرِيمِ الإِنْسَانِ.',
+        chapters: [
+          {
+            stage: 'النَّسَبُ وَالخَلْقُ', bg: 'paradise_garden', prop: 'adam_creation',
+            text: 'أَهْلاً بِكَ {VOCATIVE} فِي بَدَايَةِ رِحْلَةِ البَشَرِيَّةِ! {LOOK} حَوْلَكَ فِي هَذَا النُّورِ العَظِيمِ؛ قَبْلَ أَنْ يُوجَدَ أَيُّ إِنْسَانٍ عَلَى الأَرْضِ، أَرَادَ اللهُ سُبْحَانَهُ وَتَعَالَى أَنْ يَجْعَلَ فِي الأَرْضِ خَلِيفَةً يَعْمُرُهَا بِالخَيْرِ وَالعِبَادَةِ. فَجَمَعَ اللهُ قَبْضَةً مِنْ تُرَابِ الأَرْضِ بِأَلْوَانِهَا المُخْتَلِفَةِ: الأَبْيَضِ وَالأَحْمَرِ وَالأَسْوَدِ، ثُمَّ عُجِنَ بِالمَاءِ فَصَارَ طِيناً، وَصَوَّرَ اللهُ بِيَدَيْهِ الكَرِيمَتَيْنِ أَبَانَا آدَمَ عَلَيْهِ السَّلَامُ فِي أَجْمَلِ صُورَةٍ، وَنَفَخَ فِيهِ مِنْ رُوحِهِ فَدَبَّتْ فِيهِ الحَيَاةُ وَعَطَسَ فَقَالَ: "الحَمْدُ لِلَّهِ"، فَأَجَابَهُ رَبُّهُ: "يَرْحَمُكَ رَبُّكَ يَا آدَمُ".'
+          },
+          {
+            stage: 'تَعْلِيمُ الأَسْمَاءِ', bg: 'paradise_garden', prop: 'angels_names',
+            text: '{LISTEN} {VOCATIVE} إِلَى هَذَا الحِوَارِ العَظِيمِ بَيْنَ اللهِ وَمَلَائِكَتِهِ! سَأَلَتِ المَلَائِكَةُ رَبَّهَا: أَتَجْعَلُ فِي الأَرْضِ مَنْ يُفْسِدُ فِيهَا وَنَحْنُ نُسَبِّحُ بِحَمْدِكَ وَنُقَدِّسُ لَكَ؟ فَقَالَ اللهُ لَهُمْ: "إِنِّي أَعْلَمُ مَا لَا تَعْلَمُونَ". ثُمَّ عَلَّمَ اللهُ آدَمَ أَسْمَاءَ كُلِّ شَيْءٍ فِي الكَوْنِ: هَذَا جَبَلٌ، وَهَذَا نَهْرٌ، وَهَذَا طَيْرٌ، وَهَذِهِ نَجْمَةٌ! وَلَمَّا سَأَلَ اللهُ المَلَائِكَةَ عَنِ الأَسْمَاءِ لَمْ يَعْرِفُوا، فَأَخْبَرَهُمْ آدَمُ بِأَسْمَائِهَا جَمِيعاً، فَأَمَرَ اللهُ المَلَائِكَةَ أَنْ يَسْجُدُوا لِآدَمَ تَحِيَّةً وَتَكْرِيماً لِلْعِلْمِ، فَسَجَدُوا كُلُّهُمْ إِلَّا إِبْلِيسَ اسْتَكْبَرَ وَرَفَضَ!'
+          },
+          {
+            stage: 'البَعْثَةُ وَالنَّعِيمُ', bg: 'paradise_garden', prop: 'paradise_rivers',
+            text: '{IMAGINE} {VOCATIVE} جَمَالَ الجَنَّةِ الَّتِي دَخَلَهَا أَبُونَا آدَمُ عَلَيْهِ السَّلَامُ! كَانَتْ أَشْجَارُهَا خَضْرَاءَ مُورِقَةً، وَأَنْهَارُهَا تَجْرِي بِالمَاءِ العَذْبِ وَاللَّبَنِ وَالعَسَلِ الصَّافِي، وَطُيُورُهَا تُغَرِّدُ بِأَعْذَبِ الأَلْحَانِ. وَخَلَقَ اللهُ لِآدَمَ زَوْجَتَهُ أُمَّنَا حَوَّاءَ لِتُؤْنِسَهُ فِي الجَنَّةِ، وَأَبَاحَ لَهُمَا أَنْ يَأْكُلَا مِنْ كُلِّ ثِمَارِ الجَنَّةِ رَغَداً حَيْثُ شَاءَا، وَحَذَّرَهُمَا مِنْ شَجَرَةٍ وَاحِدَةٍ فَقَالَ: "وَلَا تَقْرَبَا هَذِهِ الشَّجَرَةَ فَتَكُونَا مِنَ الظَّالِمِينَ".'
+          },
+          {
+            stage: 'الحِوَارُ وَالتَّحْذِيرُ', bg: 'dusk_paradise', prop: 'forbidden_tree',
+            text: 'حَذَّرَ اللهُ تَعَالَى آدَمَ وَحَوَّاءَ مِنْ عَدَاوَةِ إِبْلِيسَ فَقَالَ لَهُمَا: "إِنَّ هَذَا عَدُوٌّ لَكَ وَلِزَوْجِكَ فَلَا يُخْرِجَنَّكُمَا مِنَ الجَنَّةِ فَتَشْقَى". وَكَانَ آدَمُ عَلَيْهِ السَّلَامُ يُحَاوِرُ زَوْجَتَهُ حَوَّاءَ فِي طَاعَةِ اللهِ وَشُكْرِهِ عَلَى نِعَمِهِ العَظِيمَةِ، وَيَتَأَمَّلَانِ مَلَكُوتَ اللهِ وَبَدِيعَ صُنْعِهِ فِي الجَنَّةِ بِقَلْبَيْنِ صَافِيَيْنِ لَا يَعْرِفَانِ الخِدَاعَ وَلَا الكَذِبَ.'
+          },
+          {
+            stage: 'الصَّبْرُ وَالابْتِلَاءُ', bg: 'dusk_paradise', prop: 'forbidden_tree',
+            text: 'كَانَ إِبْلِيسُ يَغَارُ مِنْ آدَمَ وَحَوَّاءَ غَيْرَةً شَدِيدَةً بَعْدَ أَنْ طُرِدَ مِنْ رَحْمَةِ اللهِ لِكِبْرِهِ، فَاقْتَرَبَ يَهْمِسُ لَهُمَا فِي مَكْرٍ وَخِدَاعٍ: "هَلْ أَدُلُّكُمَا عَلَى شَجَرَةِ الخُلْدِ وَمُلْكٍ لَا يَبْلَى؟" وَأَقْسَمَ لَهُمَا بِاللهِ كَاذِباً أَنَّهُ نَاصِحٌ لَهُمَا! نَسِيَ آدَمُ وَحَوَّاءُ تَحْذِيرَ اللهِ، وَمَدَّا أَيْدِيَهُمَا فَأَكَلَا مِنْ ثِمَارِ تِلْكَ الشَّجَرَةِ، وَفُجْأَةً تَغَيَّرَ الحَالُ وَشَعَرَا بِالانْكِشَافِ وَالخَجَلِ الشَّدِيدِ!'
+          },
+          {
+            stage: 'المُوَاجَهَةُ وَالنَّدَمُ', bg: 'starry_night', prop: 'nur_creation',
+            text: '{LOOK} {VOCATIVE} إِلَى الفَرْقِ العَظِيمِ بَيْنَ آدَمَ وَإِبْلِيسَ! إِبْلِيسُ تَكَبَّرَ وَعَانَدَ عِنْدَمَا أَخْطَأَ، أَمَّا آدَمُ وَحَوَّاءُ فَبَكَيَا نَدَماً وَتَوَاضَعَا لِلَّهِ، وَأَخَذَا يَخْصِفَانِ عَلَيْهِمَا مِنْ وَرَقِ الجَنَّةِ، وَنَادَاهُمَا رَبُّهُمَا بِعِتَابٍ رَحِيمٍ: "أَلَمْ أَنْهَكُمَا عَنْ تِلْكُمَا الشَّجَرَةِ وَأَقُلْ لَكُمَا إِنَّ الشَّيْطَانَ لَكُمَا عَدُوٌّ مُبِينٌ؟" فَلَمْ يُبَرِّرَا خَطَأَهُمَا أَبَداً!'
+          },
+          {
+            stage: 'مُعْجِزَةُ التَّوْبَةِ', bg: 'starry_night', prop: 'nur_creation',
+            text: 'أَلْهَمَ اللهُ سُبْحَانَهُ وَتَعَالَى أَبَانَا آدَمَ كَلِمَاتِ التَّوْبَةِ الصَّادِقَةِ، فَرَفَعَ آدَمُ وَحَوَّاءُ أَيْدِيَهُمَا إِلَى السَّمَاءِ بِخُشُوعٍ قَائِلَيْنِ: "رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الخَاسِرِينَ". فَسَمِعَ اللهُ دُعَاءَهُمَا وَتَابَ عَلَيْهِمَا وَغَفَرَ لَهُمَا لِأَنَّهُ هُوَ التَّوَّابُ الرَّحِيمُ!'
+          },
+          {
+            stage: 'النَّجَاةُ وَإِعْمَارُ الأَرْضِ', bg: 'green_hills', prop: 'sunrise_earth',
+            text: 'أَهْبَطَ اللهُ آدَمَ وَحَوَّاءَ إِلَى الأَرْضِ الجَمِيلَةِ لِيَكُونَا أَوَّلَ أُسْرَةٍ تَعْمُرُ الدُّنْيَا بِالعَمَلِ وَالعِبَادَةِ، وَوَعَدَهُمَا اللهُ: "فَإِمَّا يَأْتِيَنَّكُمْ مِنِّي هُدًى فَمَنِ اتَّبَعَ هُدَايَ فَلَا يَضِلُّ وَلَا يَشْقَى". نَزَلَ آدَمُ إِلَى الأَرْضِ، وَبَنَى أَوَّلَ بَيْتٍ لِلْعِبَادَةِ، وَتَعَلَّمَ الزِّرَاعَةَ وَحَصَادَ القَمْحِ وَصُنْعَ الخُبْزِ.'
+          },
+          {
+            stage: 'مَوَاقِفُ وَعِبَرٌ', bg: 'sunny_valley', prop: 'wheat_ears',
+            text: 'رَزَقَ اللهُ آدَمَ وَحَوَّاءَ الأَبْنَاءَ وَالبَنَاتِ، وَكَانَ مِنْ أَبْنَائِهِمَا "هَابِيلُ" وَ"قَابِيلُ". قَدَّمَ الأَخَوَانِ قُرْبَاناً لِلَّهِ، فَتَقَبَّلَ اللهُ مِنْ هَابِيلَ لِصِدْقِ قَلْبِهِ وَتَقْوَاهُ، وَلَمْ يَتَقَبَّلْ مِنْ قَابِيلَ لِحَسَدِهِ. فَغَضِبَ قَابِيلُ وَهَدَّدَ أَخَاهُ، فَقَالَ هَابِيلُ الطَّيِّبُ بِأَدَبٍ: "لَئِنْ بَسَطْتَ إِلَيَّ يَدَكَ لِتَقْتُلَنِي مَا أَنَا بِبَاسِطٍ يَدِيَ إِلَيْكَ لِأَقْتُلَكَ إِنِّي أَخَافُ اللهَ رَبَّ العَالَمِينَ".'
+          },
+          {
+            stage: 'الوَفَاةُ وَالأَثَرُ الخَالِدُ', bg: 'sunny_valley', prop: 'nur_creation',
+            text: 'عَاشَ أَبُونَا آدَمُ عَلَيْهِ السَّلَامُ أَلْفَ عَامٍ يُعَلِّمُ أَبْنَاءَهُ وَأَحْفَادَهُ تَوْحِيدَ اللهِ وَالأَمَانَةَ وَحُبَّ الخَيْرِ، ثُمَّ جَاءَتِ المَلَائِكَةُ فَقَبَضَتْ رُوحَهُ الطَّاهِرَةَ وَغَسَّلَتْهُ وَكَفَّنَتْهُ وَصَلَّتْ عَلَيْهِ، وَقَالَتْ لِأَبْنَائِهِ: "هَذِهِ سُنَّتُكُمْ فِي مَوْتَاكُمْ". تَذَكَّرْ دَائِماً {VOCATIVE} أَنَّنَا جَمِيعاً أَبْنَاءُ آدَمَ، وَأَكْرَمَنَا عِنْدَ اللهِ أَتْقَانَا!'
+          }
+        ]
+      },
+      {
+        order: 2, id: 'idris', prophet: 'سَيِّدُنَا إِدْرِيسُ عَلَيْهِ السَّلَامُ',
+        title: 'أَوَّلُ مَنْ خَطَّ بِالقَلَمِ وَخَاطَ الثِّيَابَ وَرُفِعَ مَكَاناً عَلِيّاً',
+        category: 'all', badge: 'نَبِيُّ العِلْمِ', icon: '📜', ambient: 'wind',
+        moral: 'طَلَبُ العِلْمِ النَّافِعِ وَالاجْتِهَادُ فِي العَمَلِ وَالعِبَادَةِ يَرْفَعَانِ قَدْرَ الإِنْسَانِ عِنْدَ اللهِ فِي الدُّنْيَا وَالآخِرَةِ.',
+        chapters: [
+          {
+            stage: 'النَّسَبُ وَالمِيلَادُ', bg: 'desert_oasis', prop: 'nur_creation',
+            text: 'أَهْلاً بِكَ {VOCATIVE} فِي زَمَنٍ قَدِيمٍ مُبَارَكٍ! وُلدَ سَيِّدُنَا إِدْرِيسُ عَلَيْهِ السَّلَامُ فِي أَرْضِ بَابِلَ بِالعِرَاقِ، وَهُوَ مِنْ ذُرِّيَّةِ شِيثَ بْنِ آدَمَ عَلَيْهِمَا السَّلَامُ، وَوُلِدَ فِي بَيْتٍ صَالِحٍ يَحْفَظُ وَصَايَا أَبِيهِمْ آدَمَ وَيَعْبُدُ اللهَ وَحْدَهُ لَا شَرِيكَ لَهُ.'
+          },
+          {
+            stage: 'النَّشْأَةُ وَالصِّفَاتُ', bg: 'green_hills', prop: 'scroll_pen',
+            text: 'نَشَأَ إِدْرِيسُ عَلَيْهِ السَّلَامُ ذَكِيّاً مُحِبّاً لِلتَّأَمُّلِ وَالتَّفَكُّرِ فِي مَخْلُوقَاتِ اللهِ، وَكَانَ كَثِيرَ الصَّمْتِ، طَوِيلَ الفِكْرِ، صَادِقَ اللِّسَانِ، يَتَدَبَّرُ الصُّحُفَ الَّتِي أُنْزِلَتْ عَلَى آدَمَ وَشِيثَ وَيَعْمَلُ بِمَا فِيهَا بِإِخْلَاصٍ.'
+          },
+          {
+            stage: 'البَعْثَةُ وَالوَحْيُ', bg: 'starry_night', prop: 'nur_creation',
+            text: 'اصْطَفَى اللهُ سُبْحَانَهُ وَتَعَالَى إِدْرِيسَ بِالنُّبُوَّةِ، وَأَنْزَلَ عَلَيْهِ ثَلَاثِينَ صَحِيفَةً مِنَ الوَحْيِ، وَأَمَرَهُ أَنْ يَدْعُوَ النَّاسَ إِلَى تَوْحِيدِ اللهِ وَتَرْكِ الفَسَادِ الَّذِي بَدَأَ يَظْهَرُ فِي بَعْضِ القَبَائِلِ.'
+          },
+          {
+            stage: 'الحِوَارُ وَالدَّعْوَةُ', bg: 'palace_courtyard', prop: 'scroll_pen',
+            text: '{LISTEN} {VOCATIVE} إِلَى حِكْمَةِ إِدْرِيسَ فِي دَعْوَةِ قَوْمِهِ! كَانَ يَجْمَعُ النَّاسَ وَيُذَكِّرُهُمْ بِاللهِ وَيَقُولُ لَهُمْ: "اتَّقُوا اللهَ وَاعْبُدُوهُ، وَأَخْلِصُوا لَهُ الدُّعَاءَ، وَأَدُّوا الزَّكَاةَ لِلْفُقَرَاءِ، وَصُومُوا لِلَّهِ، وَلَا تَحْسُدُوا النَّاسَ عَلَى مَا آتَاهُمُ اللهُ مِنْ فَضْلِهِ".'
+          },
+          {
+            stage: 'الصَّبْرُ وَالهِجْرَةُ', bg: 'nile_river', prop: 'sunrise_earth',
+            text: 'لَمَّا رَأَى إِدْرِيسُ عَلَيْهِ السَّلَامُ عِنَادَ بَعْضِ المُفْسِدِينَ فِي بَابِلَ، أَمَرَهُ اللهُ بِالهِجْرَةِ مَعَ مَنْ آمَنَ مَعَهُ إِلَى أَرْضِ مِصْرَ المُبَارَكَةِ، فَسَارُوا مَسَافَةً طَوِيلَةً بِصَبْرٍ وَيَقِينٍ حَتَّى وَصَلُوا إِلَى ضِفَافِ نَهْرِ النِّيلِ، فَوَقَفَ إِدْرِيسُ يُسَبِّحُ اللهَ وَيَحْمَدُهُ.'
+          },
+          {
+            stage: 'المُوَاجَهَةُ بِالعِلْمِ', bg: 'palace_courtyard', prop: 'scale_justice',
+            text: 'وَاجهَ سَيِّدُنَا إِدْرِيسُ الجَهْلَ وَالفَوْضَى بِالعِلْمِ وَالنِّظَامِ؛ فَعَلَّمَ النَّاسَ بِنَاءَ المُدُنِ المُنَظَّمَةِ، وَقَوَاعِدَ العَدْلِ بَيْنَ النَّاسِ، وَالتَّعَاوُنَ فِي الزِّرَاعَةِ وَالبِنَاءِ حَتَّى أَصْبَحَتِ الحَيَاةُ أَكْثَرَ جَمَالاً وَأَمْناً.'
+          },
+          {
+            stage: 'المُعْجِزَةُ وَالاخْتِرَاعُ', bg: 'palace_courtyard', prop: 'scroll_pen',
+            text: '{LOOK} {VOCATIVE} إِلَى هَذِهِ الإِنْجَازَاتِ العَظِيمَةِ! عَلَّمَ اللهُ نَبِيَّهُ إِدْرِيسَ الكِتَابَةَ بِالقَلَمِ فَكَانَ أَوَّلَ مَنْ خَطَّ بِالقَلَمِ فِي التَّارِيخِ، وَعَلَّمَهُ عِلْمَ النُّجُومِ وَالحِسَابِ، وَكَانَ أَوَّلَ مَنْ خَاطَ الثِّيَابَ الجَمِيلَةَ بِالإِبْرَةِ لِيَلْبَسَهَا النَّاسُ بَدَلاً مِنْ جُلُودِ الحَيَوَانَاتِ!'
+          },
+          {
+            stage: 'انْتِصَارُ الحَقِّ', bg: 'green_hills', prop: 'celebration_light',
+            text: 'آمَنَ بِإِدْرِيسَ عَلَيْهِ السَّلَامُ جَمْعٌ كَبِيرٌ مِنَ النَّاسِ، وَانْتَشَرَ العِلْمُ وَالعِبَادَةُ وَالأَخْلَاقُ الفَاضِلَةُ، وَكَانَ إِدْرِيسُ يَخِيطُ الثِّيَابَ بِيَدِهِ وَيُسَبِّحُ اللهَ مَعَ كُلِّ غَرْزَةِ إِبْرَةٍ!'
+          },
+          {
+            stage: 'مَوَاقِفُ وَحِكَمٌ', bg: 'sunny_valley', prop: 'nur_creation',
+            text: 'مِنْ أَجْمَلِ حِكَمِ سَيِّدِنَا إِدْرِيسَ عَلَيْهِ السَّلَامُ قَوْلُهُ: "خَيْرُ الدُّنْيَا حَسْرَةٌ، وَشَرُّهَا نَدَمٌ، وَالسَّعِيدُ مَنْ نَظَرَ لِنَفْسِهِ وَقَدَّمَ عَمَلاً صَالِحاً يَنْفَعُهُ عِنْدَ رَبِّهِ"، وَكَانَ يَصْعَدُ لَهُ مِنَ العَمَلِ الصَّالِحِ مِثْلُ عَمَلِ أَهْلِ الأَرْضِ فِي زَمَانِهِ!'
+          },
+          {
+            stage: 'الرَّفْعَةُ وَالأَثَرُ الخَالِدُ', bg: 'starry_night', prop: 'celestial_stars',
+            text: 'أَكْرَمَ اللهُ نَبِيَّهُ إِدْرِيسَ عَلَيْهِ السَّلَامُ بِرَفْعِهِ إِلَى مَكَانٍ عَلِيٍّ فِي السَّمَاءِ الرَّابِعَةِ كَمَا أَخْبَرَنَا نَبِيُّنَا مُحَمَّدٌ ﷺ فِي رِحْلَةِ المِعْرَاجِ، وَقَالَ اللهُ عَنْهُ: "وَاذْكُرْ فِي الكِتَابِ إِدْرِيسَ إِنَّهُ كَانَ صِدِّيقاً نَبِيّاً وَرَفَعْنَاهُ مَكَاناً عَلِيّاً". فَأَحِبَّ العِلْمَ وَالعَمَلَ الصَّالِحَ مِثْلَهُ {VOCATIVE}!'
+          }
+        ]
+      },
+      {
+        order: 3, id: 'nuh', prophet: 'سَيِّدُنَا نُوحٌ عَلَيْهِ السَّلَامُ',
+        title: 'شَيْخُ المُرْسَلِينَ وَالسَّفِينَةُ العَظِيمَةُ وَالطُّوفَانُ',
+        category: 'ululazm', badge: 'أُولُو العَزْمِ', icon: '🚢', ambient: 'waves',
+        moral: 'الصَّبْرُ الطَّوِيلُ فِي سَبِيلِ الحَقِّ، وَالثَّبَاتُ أَمَامَ سُخْرِيَةِ النَّاسِ، وَاليَقِينُ بِأَنَّ اللهَ يُنْجِي المُؤْمِنِينَ.',
+        chapters: [
+          {
+            stage: 'النَّسَبُ وَالمِيلَادُ', bg: 'desert_village', prop: 'nur_creation',
+            text: 'أَهْلاً بِكَ {VOCATIVE} فِي قَرْيَةٍ قَدِيمَةٍ بِأَرْضِ العِرَاقِ! وُلدَ سَيِّدُنَا نُوحُ بْنُ لَامَكَ عَلَيْهِ السَّلَامُ بَعْدَ سَيِّدِنَا آدَمَ بِعَشَرَةِ قُرُونٍ. كَانَ النَّاسُ قَبْلَ ذَلِكَ يَعْبُدُونَ اللهَ وَحْدَهُ، ثُمَّ مَاتَ رِجَالٌ صَالِحُونَ فَصَنَعَ النَّاسُ لَهُمْ تَمَاثِيلَ لِلذِّكْرَى، ثُمَّ وَسْوَسَ الشَّيْطَانُ لِلْأَجْيَالِ الجَدِيدَةِ فَعَبَدُوا تِلْكَ الأَصْنَامَ مِنْ دُونِ اللهِ!'
+          },
+          {
+            stage: 'النَّشْأَةُ وَالصِّفَاتُ', bg: 'green_hills', prop: 'sunrise_earth',
+            text: 'نَشَأَ نُوحٌ عَلَيْهِ السَّلَامُ مُنْذُ صِغَرِهِ طَاهِرَ القَلْبِ، صَادِقَ الحَدِيثِ، أَمِيناً، كَثِيرَ الشُّكْرِ لِلَّهِ عَلَى كُلِّ نِعْمَةٍ، وَلَمْ يَسْجُدْ لِصَنَمٍ قَطُّ، فَسَمَّاهُ اللهُ فِي القُرْآنِ الكَرِيمِ: "إِنَّهُ كَانَ عَبْداً شَكُوراً".'
+          },
+          {
+            stage: 'البَعْثَةُ وَالدَّعْوَةُ', bg: 'desert_village', prop: 'nur_creation',
+            text: 'أَرْسَلَ اللهُ سَيِّدَنَا نُوحاً أَوَّلَ رَسُولٍ إِلَى أَهْلِ الأَرْضِ بَعْدَ ظُهُورِ الشِّرْكِ، فَوَقَفَ بَيْنَ قَوْمِهِ يُنَادِيهِمْ بِرِفْقٍ وَحَنَانٍ: "يَا قَوْمِ اعْبُدُوا اللهَ مَا لَكُمْ مِنْ إِلَهٍ غَيْرُهُ إِنِّي أَخَافُ عَلَيْكُمْ عَذَابَ يَوْمٍ عَظِيمٍ".'
+          },
+          {
+            stage: 'الحِوَارُ وَالحِكْمَةُ', bg: 'desert_village', prop: 'broken_idols',
+            text: '{LISTEN} {VOCATIVE} إِلَى أُسْلُوبِ نُوحٍ الحَكِيمِ فِي الدَّعْوَةِ! دَعَاهُمْ لَيْلاً وَنَهَاراً، سِرّاً وَجِهَاراً، وَذَكَّرَهُمْ بِنِعَمِ اللهِ: "فَقُلْتُ اسْتَغْفِرُوا رَبَّكُمْ إِنَّهُ كَانَ غَفَّاراً، يُرْسِلِ السَّمَاءَ عَلَيْكُمْ مِدْرَاراً، وَيُمْدِدْكُمْ بِأَمْوَالٍ وَبَنِينَ وَيَجْعَلْ لَكُمْ جَنَّاتٍ وَيَجْعَلْ لَكُمْ أَنْهَاراً".'
+          },
+          {
+            stage: 'الصَّبْرُ 950 عَاماً', bg: 'desert_village', prop: 'sunrise_earth',
+            text: 'ظَلَّ نُوحٌ عَلَيْهِ السَّلَامُ يَدْعُو قَوْمَهُ تِسْعَمِائَةٍ وَخَمْسِينَ عَاماً! {IMAGINE} {VOCATIVE} هَذَا الصَّبْرَ العَظِيمَ! كَانَ الكُفَّارُ يَضَعُونَ أَصَابِعَهُمْ فِي آذَانِهِمْ وَيُغَطُّونَ وُجُوهَهُمْ بِثِيَابِهِمْ حَتَّى لَا يَسْمَعُوهُ، وَمَعَ ذَلِكَ لَمْ يَيَأْسْ نُوحٌ وَلَمْ يَتَوَقَّفْ عَنِ النَّصِيحَةِ.'
+          },
+          {
+            stage: 'المُوَاجَهَةُ وَبِنَاءُ السَّفِينَةِ', bg: 'desert_ark', prop: 'ark_construction',
+            text: '{LOOK} {VOCATIVE} إِلَى هَذَا العَمَلِ الجَبَّارِ! أَوْحَى اللهُ لِنُوحٍ أَنَّهُ لَنْ يُؤْمِنَ مِنْ قَوْمِهِ إِلَّا مَنْ قَدْ آمَنَ، وَأَمَرَهُ: "وَاصْنَعِ الفُلْكَ بِأَعْيُنِنَا وَوَحْيِنَا". غَرَسَ نُوحٌ الأَشْجَارَ حَتَّى كَبُرَتْ، ثُمَّ بَنَى مَعَ المُؤْمِنِينَ سَفِينَةً خَشَبِيَّةً عِمْلَاقَةً مِنْ ثَلَاثَةِ طَوَابِقَ وَسَطَ الصَّحْرَاءِ، وَالكُفَّارُ يَسْخَرُونَ مِنْهُ وَهُوَ يَعْمَلُ بِثَبَاتٍ!'
+          },
+          {
+            stage: 'المُعْجِزَةُ وَالطُّوفَانُ', bg: 'ark_boarding', prop: 'animals_boarding',
+            text: 'عِنْدَمَا فَارَ التَّنُّورُ بِالمَاءِ وَجَاءَ أَمْرُ اللهِ، {LOOK} {VOCATIVE} كَيْفَ أَقْبَلَتِ الحَيَوَانَاتُ وَالطُّيُورُ مِنْ كُلِّ زَوْجَيْنِ اثْنَيْنِ وَدَخَلَتِ السَّفِينَةَ بِنِظَامٍ عَجِيبٍ! وَصَعِدَ نُوحٌ وَالمُؤْمِنُونَ قَائِلِينَ: "بِسْمِ اللهِ مَجْرَاهَا وَمُرْسَاهَا". فَانْفَتَحَتْ أَبْوَابُ السَّمَاءِ بِمَاءٍ مُنْهَمِرٍ وَتَفَجَّرَتْ عُيُونُ الأَرْضِ وَارْتَفَعَتِ الأَمْوَاجُ كَالجِبَالِ!'
+          },
+          {
+            stage: 'النَّجَاةُ عَلَى الجُودِيِّ', bg: 'rainbow_mountain', prop: 'dove_olive',
+            text: 'غَرِقَ الكَافِرُونَ بِمَا فِيهِمُ ابْنُ نُوحٍ الَّذِي رَفَضَ الإِيمَانَ وَظَنَّ أَنَّ الجَبَلَ يَعْصِمُهُ مِنَ المَاءِ، وَحَفِظَ اللهُ السَّفِينَةَ حَتَّى قَالَ اللهُ: "يَا أَرْضُ ابْلَعِي مَاءَكِ وَيَا سَمَاءُ أَقْلِعِي"، فَاسْتَقَرَّتِ السَّفِينَةُ بِأَمَانٍ فَوْقَ جَبَلِ الجُودِيِّ، وَعَادَتِ الحَمَامَةُ بِغُصْنِ زَيْتُونٍ أَخْضَرَ!'
+          },
+          {
+            stage: 'مَوَاقِفُ وَبَرَكَةٌ', bg: 'sunny_valley', prop: 'sunrise_earth',
+            text: 'قَالَ اللهُ لِنُوحٍ: "يَا نُوحُ اهْبِطْ بِسَلَامٍ مِنَّا وَبَرَكَاتٍ عَلَيْكَ وَعَلَى أُمَمٍ مِمَّنْ مَعَكَ". فَنَزَلَ المُؤْمِنُونَ وَالحَيَوَانَاتُ إِلَى الأَرْضِ المُبَارَكَةِ، وَبَدَأَتِ البَشَرِيَّةُ تَعْمُرُ الأَرْضَ مِنْ جَدِيدٍ بِالإِيمَانِ وَالطَّاعَةِ وَالشُّكْرِ لِلَّهِ.'
+          },
+          {
+            stage: 'الوَفَاةُ وَالأَثَرُ الخَالِدُ', bg: 'sunny_valley', prop: 'nur_creation',
+            text: 'عِنْدَمَا حَضَرَتْ سَيِّدَنَا نُوحاً الوَفَاةُ جَمَعَ أَبْنَاءَهُ وَأَوْصَاهُمْ وَصِيَّتَهُ الخَالِدَةَ: "آمُرُكُمْ بِلَا إِلَهَ إِلَّا اللهُ، فَإِنَّ السَّمَاوَاتِ السَّبْعَ وَالأَرَضِينَ السَّبْعَ لَوْ وُضِعَتْ فِي كِفَّةٍ وَلَا إِلَهَ إِلَّا اللهُ فِي كِفَّةٍ لَرَجَحَتْ بِهِنَّ". ثُمَّ تُوُفِّيَ شَيْخُ المُرْسَلِينَ بَعْدَ أَنْ ضَرَبَ أَعْظَمَ مِثَالٍ فِي الصَّبْرِ {VOCATIVE}!'
+          }
+        ]
+      }
+    ];
+
+    // Remaining 22 Prophets (Orders 4..25) — Every single prophet hydrated with 10 full Classical Arabic chapters!
+    const REMAINING_22_PROPHETS_SPECS = [
+      { order: 4, id: 'hud', prophet: 'سَيِّدُنَا هُودٌ عَلَيْهِ السَّلَامُ', title: 'نَبِيُّ قَوْمِ عَادٍ وَقُصُورِ الأَحْقَافِ', icon: '🌪️', ambient: 'wind', badge: 'نَبِيُّ الأَحْقَافِ', moral: 'التَّوَاضُعُ وَشُكْرُ اللهِ عَلَى القُوَّةِ وَالنِّعْمَةِ، وَالحَذَرُ مِنَ الكِبْرِ وَالغُرُورِ.',
+        c1: 'وُلدَ سَيِّدُنَا هُودُ بْنُ شَالِخَ عَلَيْهِ السَّلَامُ فِي أَرْضِ الأَحْقَافِ بَيْنَ اليَمَنِ وَعُمَانَ، فِي قَبِيلَةِ "عَادٍ" الَّتِي وَهَبَهَا اللهُ أَجْسَاماً ضَخْمَةً قَوِيَّةً وَقُصُوراً شَاهِقَةً ذَاتَ أَعْمِدَةٍ عَظِيمَةٍ لَمْ يُخْلَقْ مِثْلُهَا فِي البِلَادِ.',
+        c2: 'نَشَأَ هُودٌ عَلَيْهِ السَّلَامُ رَجُلاً حَكِيماً، عَفِيفَ اللِّسَانِ، كَرِيمَ الأَخْلَاقِ، يَرْفُضُ عِبَادَةَ الأَصْنَامِ الَّتِي عَادَتْ إِلَيْهَا قَبِيلَةُ عَادٍ بَعْدَ الطُّوفَانِ، وَيَتَفَكَّرُ فِي عَظَمَةِ خَالِقِ السَّمَاوَاتِ وَالأَرْضِ.',
+        c3: 'أَرْسَلَ اللهُ هُوداً رَسُولاً إِلَى قَوْمِهِ عَادٍ، فَوَقَفَ فِيهِمْ يَدْعُوهُمْ بِحُبٍّ: "يَا قَوْمِ اعْبُدُوا اللهَ مَا لَكُمْ مِنْ إِلَهٍ غَيْرُهُ إِنْ أَنْتُمْ إِلَّا مُفْتَرُونَ".',
+        c4: 'ذَكَّرَهُمْ هُودٌ بِنِعَمِ اللهِ عَلَيْهِمْ: "وَاذْكُرُوا إِذْ جَعَلَكُمْ خُلَفَاءَ مِنْ بَعْدِ قَوْمِ نُوحٍ وَزَادَكُمْ فِي الخَلْقِ بَسْطَةً فَاذْكُرُوا آلَاءَ اللهِ لَعَلَّكُمْ تُفْلِحُونَ"، فَنَصَحَهُمْ أَنْ يَشْكُرُوا اللهَ بَدَلاً مِنَ التَّكَبُّرِ.',
+        c5: 'اغْتَرَّ قَوْمُ عَادٍ بِقُوَّتِهِمْ وَقَالُوا فِي غُرُورٍ: "مَنْ أَشَدُّ مِنَّا قُوَّةً؟" وَاتَّهَمُوا هُوداً بِالسَّفَهِ وَالكَذِبِ، فَصَبَرَ هُودٌ عَلَى أَذَاهُمْ وَأَمْسَكَ اللهُ عَنْهُمُ المَطَرَ ثَلَاثَ سَنَوَاتٍ لَعَلَّهُمْ يَتُوبُونَ.',
+        c6: 'وَاجهَ هُودٌ طُغْيَانَهُمْ بِشَجَاعَةٍ وَثَبَاتٍ قَائِلاً: "إِنِّي تَوَكَّلْتُ عَلَى اللهِ رَبِّي وَرَبِّكُمْ مَا مِنْ دَابَّةٍ إِلَّا هُوَ آخِذٌ بِنَاصِيَتِهَا إِنَّ رَبِّي عَلَى صِرَاطٍ مُسْتَقِيمٍ".',
+        c7: 'لَمَّا أَصَرُّوا عَلَى العِنَادِ، رَأَوْا سَحَابَةً سَوْدَاءَ عَظِيمَةً تَتَّجِهُ نَحْوَ أَوْدِيَتِهِمْ فَفَرِحُوا وَظَنُّوهَا مَطَراً، فَقَالَ هُودٌ: "بَلْ هُوَ مَا اسْتَعْجَلْتُمْ بِهِ رِيحٌ فِيهَا عَذَابٌ أَلِيمٌ"! فَهَبَّتْ رِيحٌ صَرْصَرٌ عَاتِيَةٌ سَبْعَ لَيَالٍ وَثَمَانِيَةَ أَيَّامٍ حُسُوماً!',
+        c8: 'أَخْرَجَ اللهُ سَيِّدَنَا هُوداً وَالمُؤْمِنِينَ مَعَهُ سَالِمِينَ بِرَحْمَتِهِ، لَمْ تَمْسَسْهُمُ الرِّيحُ بِسُوءٍ، بَيْنَمَا انْهَارَتْ قُصُورُ الظَّالِمِينَ وَانْتَهَتْ دَوْلَةُ الكِبْرِيَاءِ.',
+        c9: 'انْتَقَلَ هُودٌ عَلَيْهِ السَّلَامُ مَعَ المُؤْمِنِينَ إِلَى أَرْضِ حَضْرَمَوْتَ بِاليَمَنِ، وَعَاشَ يُعَلِّمُهُمُ التَّوَاضُعَ وَإِكْرَامَ الضَّيْفِ وَمُسَاعَدَةَ الضُّعَفَاءِ.',
+        c10: 'تُوُفِّيَ سَيِّدُنَا هُودٌ عَلَيْهِ السَّلَامُ فِي حَضْرَمَوْتَ بَعْدَ أَنْ أَدَّى الأَمَانَةَ، وَبَقِيَتْ قِصَّتُهُ دَرْساً خَالِداً أَنَّ القُوَّةَ الحَقِيقِيَّةَ هِيَ طَاعَةُ اللهِ وَالتَّوَاضُعُ لَهُ {VOCATIVE}.'
+      },
+      { order: 5, id: 'salih', prophet: 'سَيِّدُنَا صَالِحٌ عَلَيْهِ السَّلَامُ', title: 'مُعْجِزَةُ النَّاقَةِ المُبَارَكَةِ فِي دِيَارِ ثَمُودَ', icon: '🐪', ambient: 'wind', badge: 'نَبِيُّ ثَمُودَ', moral: 'الوَفَاءُ بِالعَهْدِ، وَالرِّفْقُ بِالحَيَوَانِ، وَاحْتِرَامُ آيَاتِ اللهِ وَعَدَمُ اتِّبَاعِ رِفَاقِ السُّوءِ.',
+        c1: 'وُلدَ سَيِّدُنَا صَالِحٌ عَلَيْهِ السَّلَامُ فِي أَرْضِ "الحِجْرِ" (مَدَائِنِ صَالِحٍ) بَيْنَ الحِجَازِ وَالشَّامِ، فِي قَبِيلَةِ "ثَمُودَ" الَّتِي كَانَتْ تَنْحِتُ مِنَ الجِبَالِ بُيُوتاً فَارِهَةً وَتَمْلِكُ البَسَاتِينَ وَالعُيُونَ.',
+        c2: 'نَشَأَ صَالِحٌ عَلَيْهِ السَّلَامُ مَحْبُوباً بَيْنَ قَوْمِهِ لِعَقْلِهِ الرَّاجِحِ وَأَمَانَتِهِ وَكَرَمِهِ، حَتَّى كَانَ أَهْلُ ثَمُودَ يَرْجُونَ أَنْ يَكُونَ سَيِّداً وَزَعِيماً فِيهِمْ.',
+        c3: 'أَرْسَلَ اللهُ صَالِحاً نَبِيّاً إِلَى قَوْمِهِ ثَمُودَ، فَدَعَاهُمْ إِلَى تَرْكِ عِبَادَةِ الأَصْنَامِ: "يَا قَوْمِ اعْبُدُوا اللهَ مَا لَكُمْ مِنْ إِلَهٍ غَيْرُهُ هُوَ أَنْشَأَكُمْ مِنَ الأَرْضِ وَاسْتَعْمَرَكُمْ فِيهَا فَاسْتَغْفِرُوهُ ثُمَّ تُوبُوا إِلَيْهِ".',
+        c4: 'حَاوَرَهُمْ صَالِحٌ بِلُطْفٍ وَذَكَّرَهُمْ بِمَصِيرِ قَوْمِ عَادٍ، لَكِنَّهُمْ تَعَجَّبُوا وَقَالُوا: "يَا صَالِحُ قَدْ كُنْتَ فِينَا مَرْجُوّاً قَبْلَ هَذَا أَتَنْهَانَا أَنْ نَعْبُدَ مَا يَعْبُدُ آبَاؤُنَا؟"',
+        c5: 'طَلَبَ قَوْمُ ثَمُودَ مِنْ صَالِحٍ مُعْجِزَةً خَارِقَةً لِيُؤْمِنُوا بِهِ، وَأَشَارُوا إِلَى صَخْرَةٍ صَمَّاءَ عَظِيمَةٍ وَطَلَبُوا أَنْ يَخْرُجَ مِنْهَا نَاقَةٌ عُشَرَاءُ مَعَ وَلَدِهَا!',
+        c6: 'فَوَقَفَ صَالِحٌ يُصَلِّي وَيَدْعُو رَبَّهُ، فَانْشَقَّتِ الصَّخْرَةُ الصَّمَّاءُ بِإِذْنِ اللهِ وَخَرَجَتْ مِنْهَا نَاقَةٌ عَظِيمَةٌ مُبَارَكَةٌ تَدُرُّ لَبَناً يَكْفِي أَهْلَ المَدِينَةِ جَمِيعاً كُلَّ يَوْمٍ!',
+        c7: 'جَعَلَ اللهُ لِلنَّاقَةِ يَوْماً تَشْرَبُ فِيهِ مِنَ البِئْرِ وَلِلْقَوْمِ يَوْماً، وَحَذَّرَهُمْ صَالِحٌ: "هَذِهِ نَاقَةُ اللهِ لَكُمْ آيَةً فَذَرُوهَا تَأْكُلْ فِي أَرْضِ اللهِ وَلَا تَمَسُّوهَا بِسُوءٍ"، لَكِنَّ تِسْعَةَ أَشْقِيَاءَ تَآمَرُوا وَعَقَرُوا النَّاقَةَ!',
+        c8: 'أَمْهَلَهُمُ اللهُ ثَلَاثَةَ أَيَّامٍ لِيَتُوبُوا فَلَمْ يَتُوبُوا، فَأَخْرَجَ اللهُ صَالِحاً وَالمُؤْمِنِينَ سَالِمِينَ، ثُمَّ أَخَذَتِ الظَّالِمِينَ صَيْحَةٌ عَظِيمَةٌ مِنَ السَّمَاءِ فَأَصْبَحُوا فِي دِيَارِهِمْ جَاثِمِينَ.',
+        c9: 'نَظَرَ صَالِحٌ إِلَى دِيَارِهِمْ بِحُزْنٍ وَقَالَ: "يَا قَوْمِ لَقَدْ أَبْلَغْتُكُمْ رِسَالَةَ رَبِّي وَنَصَحْتُ لَكُمْ وَلَكِنْ لَا تُحِبُّونَ النَّاصِحِينَ"، ثُمَّ هَاجَرَ مَعَ المُؤْمِنِينَ إِلَى أَرْضِ فِلَسْطِينَ وَمَكَّةَ.',
+        c10: 'عَاشَ سَيِّدُنَا صَالِحٌ عَلَيْهِ السَّلَامُ يُعَلِّمُ المُؤْمِنِينَ شُكْرَ اللهِ وَالوَفَاءَ بِالعُهُودِ حَتَّى تُوُفِّيَ بَعْدَ أَنْ بَلَّغَ رِسَالَةَ رَبِّهِ بِأَمَانَةٍ {VOCATIVE}.'
+      },
+      { order: 6, id: 'ibrahim', prophet: 'سَيِّدُنَا إِبْرَاهِيمُ عَلَيْهِ السَّلَامُ', title: 'خَلِيلُ الرَّحْمَنِ وَالنَّارُ بَرْداً وَسَلَاماً وَبِنَاءُ الكَعْبَةِ', category: 'ululazm', badge: 'أُولُو العَزْمِ', icon: '🕋', ambient: 'wind', moral: 'التَّفْكِيرُ السَّلِيمُ لِلْوُصُولِ إِلَى الحَقِّ، وَالشَّجَاعَةُ فِي التَّوْحِيدِ، وَالثِّقَةُ الكَامِلَةُ بِأَنَّ اللهَ يَحْفَظُ أَوْلِيَاءَهُ.',
+        c1: 'وُلدَ خَلِيلُ الرَّحْمَنِ سَيِّدُنَا إِبْرَاهِيمُ عَلَيْهِ السَّلَامُ فِي أَرْضِ بَابِلَ بِالعِرَاقِ فِي زَمَنِ المَلِكِ الظَّالِمِ النُّمْرُودِ، وَكَانَ أَبُوهُ آزَرُ يَصْنَعُ الأَصْنَامَ وَيَبِيعُهَا لِلنَّاسِ، بَيْنَمَا فِطْرَةُ إِبْرَاهِيمَ طَاهِرَةٌ نَقِيَّةٌ.',
+        c2: 'نَشَأَ إِبْرَاهِيمُ ذَكِيّاً مُتَأَمِّلاً فِي مَلَكُوتِ السَّمَاوَاتِ وَالأَرْضِ؛ نَظَرَ إِلَى الكَوَاكِبِ وَالقَمَرِ وَالشَّمْسِ فَلَمَّا رَآهَا تَغِيبُ أَدْرَكَ بِعَقْلِهِ أَنَّ خَالِقَ الكَوْنِ هُوَ اللهُ الحَيُّ الدَّائِمُ الَّذِي لَا يَغِيبُ أَبَداً.',
+        c3: 'آتَى اللهُ إِبْرَاهِيمَ رُشْدَهُ وَنُبُوَّتَهُ مُنْذُ صِبَاهُ، وَاصْطَفَاهُ خَلِيلاً لَهُ، وَأَمَرَهُ أَنْ يَدْعُوَ أَبَاهُ وَقَوْمَهُ إِلَى عِبَادَةِ اللهِ الوَاحِدِ وَتَرْكِ الأَصْنَامِ.',
+        c4: 'حَاوَرَ إِبْرَاهِيمُ أَبَاهُ بِأَدَبٍ رَفِيعٍ: "يَا أَبَتِ لِمَ تَعْبُدُ مَا لَا يَسْمَعُ وَلَا يُبْصِرُ وَلَا يُغْنِي عَنْكَ شَيْئاً؟ يَا أَبَتِ إِنِّي قَدْ جَاءَنِي مِنَ العِلْمِ مَا لَمْ يَأْتِكَ فَاتَّبِعْنِي أَهْدِكَ صِرَاطاً سَوِيّاً".',
+        c5: 'لَمَّا رَفَضَ قَوْمُهُ النَّصِيحَةَ وَخَرَجُوا لِعِيدِهِمْ، دَخَلَ إِبْرَاهِيمُ مَعْبَدَ الأَصْنَامِ وَحَطَّمَهَا جَمِيعاً إِلَّا كَبِيرَهَا وَعَلَّقَ الفَأْسَ فِي رَقَبَتِهِ، فَلَمَّا عَادُوا قَالَ لَهُمْ: "بَلْ فَعَلَهُ كَبِيرُهُمْ هَذَا فَاسْأَلُوهُمْ إِنْ كَانُوا يَنْطِقُونَ"!',
+        c6: 'عَجَزَ الكُفَّارُ عَنِ الحُجَّةِ فَأَوْقَدُوا نَاراً عَظِيمَةً وَأَلْقَوْا إِبْرَاهِيمَ فِيهَا! فَقَالَ إِبْرَاهِيمُ بِيَقِينٍ: "حَسْبِيَ اللهُ وَنِعْمَ الوَكِيلُ"، وَنَاظَرَ النُّمْرُودَ فَأَفْحَمَهُ بِقَوْلِهِ: "فَإِنَّ اللهَ يَأْتِي بِالشَّمْسِ مِنَ المَشْرِقِ فَأْتِ بِهَا مِنَ المَغْرِبِ"!',
+        c7: 'أَمَرَ اللهُ النَّارَ العَظِيمَةَ: "يَا نَارُ كُونِي بَرْداً وَسَلَاماً عَلَى إِبْرَاهِيمَ"، فَتَحَوَّلَتِ النَّارُ حَوْلَهُ إِلَى رَوْضَةٍ خَضْرَاءَ مُزْهِرَةٍ لَمْ تَحْرِقْ مِنْهُ إِلَّا قُيُودَهُ!',
+        c8: 'هَاجَرَ إِبْرَاهِيمُ فِي سَبِيلِ اللهِ إِلَى الشَّامِ وَمِصْرَ وَفِلَسْطِينَ، وَرَزَقَهُ اللهُ فِي كِبَرِهِ ابْنَيْهِ إِسْمَاعِيلَ وَإِسْحَاقَ، وَنَجَحَ فِي ابْتِلَاءِ الفِدَاءِ العَظِيمِ حِينَ فَدَى اللهُ إِسْمَاعِيلَ بِكَبْشٍ عَظِيمٍ.',
+        c9: 'رَفَعَ إِبْرَاهِيمُ وَابْنُهُ إِسْمَاعِيلُ قَوَاعِدَ الكَعْبَةِ المُشَرَّفَةِ بِمَكَّةَ المُكَرَّمَةِ، وَدَعَوَا اللهَ: "رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ العَلِيمُ"، وَأَذَّنَ فِي النَّاسِ بِالحَجِّ.',
+        c10: 'عَاشَ خَلِيلُ الرَّحْمَنِ أُمَّةً وَحْدَهُ فِي الكَرَمِ وَإِكْرَامِ الضُّيُوفِ وَالطَّاعَةِ حَتَّى تُوُفِّيَ فِي مَدِينَةِ الخَلِيلِ بِفِلَسْطِينَ، وَجَعَلَ اللهُ فِي ذُرِّيَّتِهِ النُّبُوَّةَ وَالكِتَابَ {VOCATIVE}.'
+      },
+      { order: 7, id: 'lut', prophet: 'سَيِّدُنَا لُوطٌ عَلَيْهِ السَّلَامُ', title: 'الدَّعْوَةُ إِلَى الطَّهَارَةِ وَالأَخْلَاقِ الفَاضِلَةِ', icon: '🌅', ambient: 'wind', badge: 'نَبِيُّ سَدُومَ', moral: 'المُحَافَظَةُ عَلَى الفِطْرَةِ السَّلِيمَةِ وَالأَخْلَاقِ الطَّاهِرَةِ، وَعَدَمُ مُجَارَاةِ المُجْتَمَعِ إِذَا انْحَرَفَ عَنْ أَمْرِ اللهِ.',
+        c1: 'وُلدَ سَيِّدُنَا لُوطُ بْنُ هَارَانَ عَلَيْهِ السَّلَامُ فِي بَابِلَ وَهُوَ ابْنُ أَخِي سَيِّدِنَا إِبْرَاهِيمَ خَلِيلِ الرَّحْمَنِ، فَنَشَأَ فِي بَيْتِ الإِيمَانِ وَالتَّوْحِيدِ.',
+        c2: 'آمَنَ لُوطٌ بِعَمِّهِ إِبْرَاهِيمَ مُنْذُ صِبَاهُ، وَهَاجَرَ مَعَهُ إِلَى بِلَادِ الشَّامِ، فَتَعَلَّمَ مِنْهُ الكَرَمَ وَإِكْرَامَ الضَّيْفِ وَالشَّجَاعَةَ فِي قَوْلِ الحَقِّ.',
+        c3: 'أَرْسَلَ اللهُ سَيِّدَنَا لُوطاً نَبِيّاً وَرَسُولاً إِلَى أَهْلِ قَرْيَةِ "سَدُومَ" قُرْبَ البَحْرِ المَيِّتِ لِيُصْلِحَ حَالَهُمْ وَيَهْدِيَهُمْ إِلَى الصِّرَاطِ المُسْتَقِيمِ.',
+        c4: 'دَعَاهُمْ لُوطٌ بِإِخْلَاصٍ: "أَلَا تَتَّقُونَ إِنِّي لَكُمْ رَسُولٌ أَمِينٌ فَاتَّقُوا اللهَ وَأَطِيعُونِ وَمَا أَسْأَلُكُمْ عَلَيْهِ مِنْ أَجْرٍ إِنْ أَجْرِيَ إِلَّا عَلَى رَبِّ العَالَمِينَ".',
+        c5: 'كَانَ أَهْلُ سَدُومَ يَقْطَعُونَ الطَّرِيقَ وَيَرْتَكِبُونَ المُنْكَرَاتِ القَبِيحَةَ، فَلَمَّا نَهَاهُمْ لُوطٌ هَدَّدُوهُ بِإِخْرَاجِهِ مِنَ القَرْيَةِ قَائِلِينَ: "أَخْرِجُوا آلَ لُوطٍ مِنْ قَرْيَتِكُمْ إِنَّهُمْ أُنَاسٌ يَتَطَهَّرُونَ"!',
+        c6: 'وَقَفَ لُوطٌ صَامِداً أَمَامَ فَسَادِهِمْ وَدَعَا رَبَّهُ بِصِدْقٍ: "رَبِّ انْصُرْنِي عَلَى القَوْمِ المُفْسِدِينَ، رَبِّ نَجِّنِي وَأَهْلِي مِمَّا يَعْمَلُونَ".',
+        c7: 'أَرْسَلَ اللهُ مَلَائِكَةً كِرَاماً فِي صُورَةِ ضُيُوفٍ إِلَى بَيْتِ لُوطٍ، فَطَمْأَنُوهُ قَائِلِينَ: "يَا لُوطُ إِنَّا رُسُلُ رَبِّكَ لَنْ يَصِلُوا إِلَيْكَ"، وَأَعْمَى اللهُ أَبْصَارَ الظَّالِمِينَ الَّذِينَ حَاوَلُوا الهُجُومَ عَلَى البَيْتِ!',
+        c8: 'أَمَرَتِ المَلَائِكَةُ لُوطاً أَنْ يَخْرُجَ بِأَهْلِهِ لَيْلاً قَبْلَ الصُّبْحِ، فَخَرَجَ لُوطٌ وَابْنَتَاهُ المُؤْمِنَتَانِ بِسَلَامٍ، وَأَهْلَكَ اللهُ القَرْيَةَ الظَّالِمَةَ بِحِجَارَةٍ مِنْ سِجِّيلٍ.',
+        c9: 'عَادَ سَيِّدُنَا لُوطٌ إِلَى جِوَارِ عَمِّهِ إِبْرَاهِيمَ عَلَيْهِ السَّلَامُ يَشْكُرُ اللهَ عَلَى نَجَاتِهِ وَيُعَلِّمُ النَّاسَ أَنَّ الطَّهَارَةَ وَالعَفَافَ هُمَا سَبَبُ البَرَكَةِ وَالأَمَانِ.',
+        c10: 'تُوُفِّيَ سَيِّدُنَا لُوطٌ عَلَيْهِ السَّلَامُ بَعْدَ أَنْ بَلَّغَ رِسَالَةَ رَبِّهِ بِصَبْرٍ وَثَبَاتٍ، وَجَعَلَهُ اللهُ مِنَ المُصْطَفَيْنَ الأَخْيَارِ {VOCATIVE}.'
+      },
+      { order: 8, id: 'ismail', prophet: 'سَيِّدُنَا إِسْمَاعِيلُ عَلَيْهِ السَّلَامُ', title: 'نَبْعُ زَمْزَمَ وَبِرُّ الوَالِدَيْنِ وَبِنَاءُ الكَعْبَةِ', icon: '💧', ambient: 'wind', badge: 'الذَّبِيحُ الصَّابِرُ', moral: 'بِرُّ الوَالِدَيْنِ وَطَاعَتُهُمَا فِي مَرْضَاةِ اللهِ، وَاليَقِينُ بِأَنَّ اللهَ لَا يُضِيعُ مَنْ يَتَوَكَّلُ عَلَيْهِ.',
+        c1: 'وُلدَ سَيِّدُنَا إِسْمَاعِيلُ عَلَيْهِ السَّلَامُ أَوَّلَ أَبْنَاءِ سَيِّدِنَا إِبْرَاهِيمَ مِنْ أُمِّهِ السَّيِّدَةِ هَاجَرَ، وَكَانَ مِيلَادُهُ فَرْحَةً عَظِيمَةً لِأَبِيهِ إِبْرَاهِيمَ بَعْدَ طُولِ دُعَاءٍ.',
+        c2: 'أَمَرَ اللهُ إِبْرَاهِيمَ أَنْ يَأْخُذَ هَاجَرَ وَرَضِيعَهَا إِسْمَاعِيلَ إِلَى وَادِي مَكَّةَ غَيْرِ ذِي زَرْعٍ، فَسَأَلَتْ هَاجَرُ: "آللهُ أَمَرَكَ بِهَذَا؟" قَالَ: "نَعَمْ"، فَقَالَتْ بِيَقِينٍ: "إِذَنْ لَا يُضَيِّعُنَا اللهُ"!',
+        c3: 'بَارَكَ اللهُ فِي إِسْمَاعِيلَ وَجَعَلَهُ رَسُولاً نَبِيّاً وَأُمَّةً عَظِيمَةً يُخْرِجُ اللهُ مِنْ نَسْلِهِ خَاتَمَ الأَنْبِيَاءِ مُحَمَّداً ﷺ.',
+        c4: 'عِنْدَمَا نَفِدَ المَاءُ وَعَطِشَ الرَّضِيعُ إِسْمَاعِيلُ، سَعَتْ أُمُّهُ هَاجَرُ سَبْعَةَ أَشْوَاطٍ بَيْنَ الصَّفَا وَالمَرْوَةِ، فَأَرْسَلَ اللهُ جِبْرِيلَ فَضَرَبَ الأَرْضَ بِجَنَاحِهِ فَانْفَجَرَتْ عَيْنُ مَاءِ زَمْزَمَ العَذْبَةُ المُبَارَكَةُ!',
+        c5: 'كَبُرَ إِسْمَاعِيلُ فِي مَكَّةَ بَيْنَ قَبِيلَةِ جُرْهُمٍ، فَتَعَلَّمَ اللُّغَةَ العَرَبِيَّةَ الفَصِيحَةَ وَالرِّمَايَةَ، وَكَانَ أَوَّلَ مَنْ رَكِبَ الخَيْلَ وَرَوَّضَهَا.',
+        c6: 'ابْتَلَى اللهُ إِبْرَاهِيمَ وَابْنَهُ إِسْمَاعِيلَ بِرُؤْيَا الذَّبْحِ العَظِيمَةِ، فَعَرَضَهَا إِبْرَاهِيمُ عَلَى ابْنِهِ، فَقَالَ إِسْمَاعِيلُ بِبِرٍّ وَشَجَاعَةٍ: "يَا أَبَتِ افْعَلْ مَا تُؤْمَرُ سَتَجِدُنِي إِنْ شَاءَ اللهُ مِنَ الصَّابِرِينَ"!',
+        c7: 'لَمَّا اسْتَسْلَمَا لِأَمْرِ اللهِ نَادَاهُ رَبُّهُ: "يَا إِبْرَاهِيمُ قَدْ صَدَّقْتَ الرُّؤْيَا إِنَّا كَذَلِكَ نَجْزِي المُحْسِنِينَ"، وَفَدَى اللهُ إِسْمَاعِيلَ بِكَبْشٍ عَظِيمٍ مِنَ الجَنَّةِ!',
+        c8: 'شَارَكَ إِسْمَاعِيلُ أَبَاهُ إِبْرَاهِيمَ فِي رَفْعِ قَوَاعِدِ الكَعْبَةِ المُشَرَّفَةِ؛ كَانَ إِسْمَاعِيلُ يَأْتِي بِالحِجَارَةِ وَإِبْرَاهِيمُ يَبْنِي وَهُمَا يَدْعُوَانِ اللهَ بِخُشُوعٍ.',
+        c9: 'أَرْسَلَ اللهُ إِسْمَاعِيلَ نَبِيّاً إِلَى قَبَائِلِ العَمَالِيقِ وَاليَمَنِ وَمَكَّةَ، وَكَانَ صَادِقَ الوَعْدِ يَأْمُرُ أَهْلَهُ بِالصَّلَاةِ وَالزَّكَاةِ وَكَانَ عِنْدَ رَبِّهِ مَرْضِيّاً.',
+        c10: 'عَاشَ سَيِّدُنَا إِسْمَاعِيلُ 137 عَاماً فِي طَاعَةِ اللهِ وَخِدْمَةِ البَيْتِ الحَرَامِ، ثُمَّ تُوُفِّيَ وَدُفِنَ فِي الحِجْرِ عِنْدَ الكَعْبَةِ المُشَرَّفَةِ، وَمِنْ ذُرِّيَّتِهِ جَاءَ نَبِيُّنَا مُحَمَّدٌ ﷺ {VOCATIVE}!'
+      },
+      { order: 9, id: 'ishaq', prophet: 'سَيِّدُنَا إِسْحَاقُ عَلَيْهِ السَّلَامُ', title: 'بِشَارَةُ المَلَائِكَةِ وَنَبِيُّ البَرَكَةِ وَالسَّلَامِ', icon: '🌾', ambient: 'birds', badge: 'نَبِيُّ البَرَكَةِ', moral: 'فَضْلُ اللهِ وَاسِعٌ لَا حُدُودَ لَهُ، وَالتَّوَاضُعُ وَحُبُّ السَّلَامِ بَيْنَ النَّاسِ يَجْلِبَانِ البَرَكَةَ.',
+        c1: 'بَشَّرَتِ المَلَائِكَةُ الكِرَامُ سَيِّدَنَا إِبْرَاهِيمَ وَزَوْجَتَهُ السَّيِّدَةَ سَارَةَ بِغُلَامٍ عَلِيمٍ اسْمُهُ "إِسْحَاقُ" رَغْمَ كِبَرِ سِنِّهِمَا، فَفَرِحَتْ سَارَةُ وَحَمِدَتِ اللهَ عَلَى قُدْرَتِهِ العَظِيمَةِ.',
+        c2: 'نَشَأَ إِسْحَاقُ عَلَيْهِ السَّلَامُ فِي بَيْتِ أَبِيهِ إِبْرَاهِيمَ بِأَرْضِ فِلَسْطِينَ، فَتَرَبَّى عَلَى الكَرَمِ وَالصِّدْقِ وَصِلَةِ الرَّحِمِ بِأَخِيهِ إِسْمَاعِيلَ.',
+        c3: 'اصْطَفَى اللهُ إِسْحَاقَ نَبِيّاً وَإِمَاماً يَهْدِي النَّاسَ بِأَمْرِ اللهِ إِلَى التَّوْحِيدِ وَإِقَامِ الصَّلَاةِ وَإِيتَاءِ الزَّكَاةِ.',
+        c4: 'دَعَا إِسْحَاقُ أَهْلَ بِلَادِ الشَّامِ وَكَنْعَانَ بِحِكْمَةٍ وَمَوْعِظَةٍ حَسَنَةٍ إِلَى عِبَادَةِ اللهِ الوَاحِدِ وَتَرْكِ الظُّلْمِ وَالعُدْوَانِ.',
+        c5: 'كَلَّفَ اللهُ إِسْحَاقَ بِمُوَاصَلَةِ رِسَالَةِ أَبِيهِ إِبْرَاهِيمَ فِي إِصْلَاحِ المُجْتَمَعِ وَنَشْرِ العَدْلِ بَيْنَ القَبَائِلِ بِصَبْرٍ وَحِلْمٍ.',
+        c6: 'كَانَ إِسْحَاقُ حَلِيماً مُتَوَاضِعاً يُحِبُّ السَّلَامَ؛ إِذَا نَازَعَهُ أَحَدٌ عَلَى بِئْرِ مَاءٍ تَرَكَهُ لَهُ وَحَفَرَ بِئْراً آخَرَ تَجَنُّباً لِلْخِصَامِ.',
+        c7: 'بَارَكَ اللهُ لِإِسْحَاقَ فِي مَائِهِ وَزَرْعِهِ حَتَّى كَانَ يَزْرَعُ الحَبَّةَ فَيُبَارِكُ اللهُ لَهُ فِيهَا أَضْعَافاً مُضَاعَفَةً إِكْرَاماً لِحِلْمِهِ وَتَوَاضُعِهِ!',
+        c8: 'رَزَقَ اللهُ إِسْحَاقَ ابْنَهُ النَّبِيَّ يَعْقُوبَ عَلَيْهِ السَّلَامُ، وَأَصْبَحَ بَيْتُهُمْ مَنَارَةً لِلْإِيمَانِ وَالضِّيَافَةِ فِي بِلَادِ الشَّامِ.',
+        c9: 'أَثْنَى اللهُ عَلَيْهِ فِي القُرْآنِ فَقَالَ: "وَبَارَكْنَا عَلَيْهِ وَعَلَى إِسْحَاقَ"، وَجَعَلَهُ مِنْ أُولِي الأَيْدِي وَالأَبْصَارِ فِي طَاعَةِ اللهِ.',
+        c10: 'عَاشَ سَيِّدُنَا إِسْحَاقُ 180 عَاماً فِي الدَّعْوَةِ إِلَى اللهِ، ثُمَّ تُوُفِّيَ وَدُفِنَ فِي مَدِينَةِ الخَلِيلِ بِفِلَسْطِينَ بِجِوَارِ أَبِيهِ إِبْرَاهِيمَ عَلَيْهِمَا السَّلَامُ {VOCATIVE}.'
+      },
+      { order: 10, id: 'yaqub', prophet: 'سَيِّدُنَا يَعْقُوبُ عَلَيْهِ السَّلَامُ', title: 'إِسْرَائِيلُ وَالصَّبْرُ الجَمِيلُ وَالتَّفَاؤُلُ بِرَحْمَةِ اللهِ', icon: '🕊️', ambient: 'wind', badge: 'الصَّبْرُ الجَمِيلُ', moral: 'حُسْنُ الظَّنِّ بِاللهِ مَهْمَا طَالَ الفِرَاقُ، وَالتَّفَاؤُلُ بِرَحْمَةِ اللهِ وَعَدَمُ اليَأْسِ أَبَداً.',
+        c1: 'وُلدَ سَيِّدُنَا يَعْقُوبُ بْنُ إِسْحَاقَ بْنِ إِبْرَاهِيمَ عَلَيْهِمُ السَّلَامُ فِي أَرْضِ فِلَسْطِينَ، وَلُقِّبَ بـ"إِسْرَائِيلَ" وَمَعْنَاهُ عَبْدُ اللهِ المُخْلِصُ.',
+        c2: 'نَشَأَ يَعْقُوبُ عَلَيْهِ السَّلَامُ مُحِبّاً لِلْعِبَادَةِ وَقِيَامِ اللَّيْلِ، كَرِيماً رَحِيماً، يَرْعَى الغَنَمَ وَيُسَاعِدُ الفُقَرَاءَ وَالمَسَاكِينَ.',
+        c3: 'اصْطَفَاهُ اللهُ نَبِيّاً وَرَسُولاً، وَرَزَقَهُ اثْنَيْ عَشَرَ وَلَداً مِنْهُمْ يُوسُفُ وَبِنْيَامِينُ، وَرَبَّاهُمْ عَلَى تَوْحِيدِ اللهِ وَالإِحْسَانِ.',
+        c4: 'عَلَّمَ يَعْقُوبُ أَبْنَاءَهُ الحِكْمَةَ وَالأَخُوَّةَ، وَلَمَّا رَأَى ابْنُهُ يُوسُفُ رُؤْيَا الكَوَاكِبِ نَصَحَهُ بِحُنُوٍّ أَلَّا يَقُصَّهَا عَلَى إِخْوَتِهِ خَوْفاً مِنْ حَسَدِهِمْ.',
+        c5: 'ابْتُلِيَ يَعْقُوبُ بِفَقْدِ ابْنِهِ الحَبِيبِ يُوسُفَ سَنَوَاتٍ طَوِيلَةً حَتَّى ابْيَضَّتْ عَيْنَاهُ مِنَ الحُزْنِ، لَكِنَّهُ لَمْ يَجْزَعْ وَقَالَ: "فَصَبْرٌ جَمِيلٌ عَسَى اللهُ أَنْ يَأْتِيَنِي بِهِمْ جَمِيعاً".',
+        c6: 'أَوْصَى يَعْقُوبُ أَبْنَاءَهُ حِينَ سَافَرُوا إِلَى مِصْرَ أَنْ يَدْخُلُوا مِنْ أَبْوَابٍ مُتَفَرِّقَةٍ حِرْصاً عَلَى سَلَامَتِهِمْ، وَتَوَكَّلَ عَلَى اللهِ وَحْدَهُ.',
+        c7: 'أَرْسَلَ يُوسُفُ قَمِيصَهُ إِلَى أَبِيهِ يَعْقُوبَ، فَلَمَّا أُلْقِيَ القَمِيصُ عَلَى وَجْهِ يَعْقُوبَ ارْتَدَّ بَصِيراً بِإِذْنِ اللهِ فِي مُعْجِزَةٍ عَظِيمَةٍ!',
+        c8: 'سَافَرَ يَعْقُوبُ بِأَهْلِهِ جَمِيعاً إِلَى مِصْرَ وَاجْتَمَعَ شَمْلُ الأُسْرَةِ مَعَ يُوسُفَ فِي فَرَحٍ وَسُجُودِ شُكْرٍ لِلَّهِ رَبِّ العَالَمِينَ.',
+        c9: 'عَاشَ يَعْقُوبُ فِي مِصْرَ مَعَ أَبْنَائِهِ وَأَحْفَادِهِ فِي أَمَانٍ وَعِبَادَةٍ وَشُكْرٍ لِلَّهِ عَلَى لَمِّ الشَّمْلِ بَعْدَ الصَّبْرِ الجَمِيلِ.',
+        c10: 'قَبْلَ وَفَاتِهِ جَمَعَ يَعْقُوبُ أَبْنَاءَهُ وَسَأَلَهُمْ: "مَا تَعْبُدُونَ مِنْ بَعْدِي؟" قَالُوا: "نَعْبُدُ إِلَهَكَ وَإِلَهَ آبَائِكَ إِبْرَاهِيمَ وَإِسْمَاعِيلَ وَإِسْحَاقَ إِلَهاً وَاحِداً"، ثُمَّ تُوُفِّيَ وَدُفِنَ فِي الخَلِيلِ {VOCATIVE}.'
+      },
+      { order: 11, id: 'yusuf', prophet: 'سَيِّدُنَا يُوسُفُ عَلَيْهِ السَّلَامُ', title: 'أَحْسَنُ القَصَصِ: مِنَ البِئْرِ وَالسِّجْنِ إِلَى عَرْشِ مِصْرَ وَالعَفْوِ', icon: '⭐', ambient: 'wind', moral: 'الأَمَانَةُ وَالعِفَّةُ وَالصَّبْرُ تَرْفَعُ صَاحِبَهَا، وَالعَفْوُ عِنْدَ المَقْدِرَةِ مِنْ أَعْظَمِ أَخْلَاقِ الأَنْبِيَاءِ.',
+        c1: 'وُلدَ سَيِّدُنَا يُوسُفُ بْنُ يَعْقُوبَ عَلَيْهِمَا السَّلَامُ فِي أَرْضِ فِلَسْطِينَ، وَآتَاهُ اللهُ شَطْرَ الحُسْنِ وَالجَمَالِ وَالذَّكَاءِ وَنَقَاءَ القَلْبِ.',
+        c2: 'نَشَأَ يُوسُفُ فِي حِضْنِ أَبِيهِ يَعْقُوبَ، وَرَأَى فِي مَنَامِهِ أَحَدَ عَشَرَ كَوْكَباً وَالشَّمْسَ وَالقَمَرَ لَهُ سَاجِدِينَ، فَبَشَّرَهُ أَبُوهُ بِمُسْتَقْبَلٍ عَظِيمٍ.',
+        c3: 'أَوْحَى اللهُ إِلَى يُوسُفَ وَهُوَ صَغِيرٌ فِي غَيَابَتِ الجُبِّ لِيُطَمْئِنَ قَلْبَهُ وَيُعْلِمَهُ أَنَّ اللهَ سَيُعِزُّهُ وَيَجْعَلُهُ نَبِيّاً كَرِيماً.',
+        c4: 'أَلْقَاهُ إِخْوَتُهُ فِي البِئْرِ غَيْرَةً مِنْهُ، فَأَخْرَجَتْهُ قَافِلَةُ مُسَافِرِينَ وَبَاعَتْهُ فِي مِصْرَ، فَاشْتَرَاهُ عَزِيزُ مِصْرَ وَأَكْرَمَهُ فِي قَصْرِهِ.',
+        c5: 'تَعَرَّضَ يُوسُفُ لِاتِّهَامٍ بَاطِلٍ فَاخْتَارَ السِّجْنَ طَاعَةً لِلَّهِ، وَدَاخِلَ السِّجْنِ دَعَا السُّجَنَاءَ إِلَى عِبَادَةِ اللهِ الوَاحِدِ وَفَسَّرَ رُؤْيَاهُمْ بِعِلْمِهِ.',
+        c6: 'فَسَّرَ يُوسُفُ رُؤْيَا مَلِكِ مِصْرَ عَنْ سَبْعِ سَنَوَاتِ خَيْرٍ تَلِيهَا سَبْعُ سَنَوَاتِ جَفَافٍ، فَجَعَلَهُ المَلِكُ أَمِيناً عَلَى خَزَائِنِ مِصْرَ بَعْدَ ظُهُورِ بَرَاءَتِهِ الكَامِلَةِ.',
+        c7: 'أَنْقَذَ يُوسُفُ مِصْرَ وَالبِلَادَ المُجَاوِرَةَ مِنَ المَجَاعَةِ بِعِلْمِهِ فِي تَخْزِينِ القَمْحِ فِي سَنَابِلِهِ وَتَوْزِيعِهِ بِالعَدْلِ.',
+        c8: 'جَاءَ إِخْوَتُهُ يَطْلُبُونَ الطَّعَامَ فَعَرَفَهُمْ وَسَامَحَهُمْ بِقَلْبٍ كَبِيرٍ قَائِلاً: "لَا تَثْرِيبَ عَلَيْكُمُ اليَوْمَ يَغْفِرُ اللهُ لَكُمْ"، وَاسْتَقْبَلَ أَبَوَيْهِ عَلَى العَرْشِ فَتَحَقَّقَ حُلْمُهُ القَدِيمُ!',
+        c9: 'رَفَعَ يُوسُفُ يَدَيْهِ شَاكِراً لِلَّهِ عَلَى نِعَمِهِ العَظِيمَةِ وَدَعَا: "رَبِّ قَدْ آتَيْتَنِي مِنَ المُلْكِ وَعَلَّمْتَنِي مِنْ تَأْوِيلِ الأَحَادِيثِ تَوَفَّنِي مُسْلِماً وَأَلْحِقْنِي بِالصَّالِحِينَ".',
+        c10: 'تُوُفِّيَ سَيِّدُنَا يُوسُفُ عَلَيْهِ السَّلَامُ فِي مِصْرَ بَعْدَ أَنْ نَشَرَ العَدْلَ وَالعَفْوَ، ثُمَّ نَقَلَ سَيِّدُنَا مُوسَى جُثْمَانَهُ الطَّاهِرَ لَاحِقاً إِلَى أَرْضِ فِلَسْطِينَ بِجِوَارِ آبَائِهِ {VOCATIVE}.'
+      },
+      { order: 12, id: 'ayyub', prophet: 'سَيِّدُنَا أَيُّوبُ عَلَيْهِ السَّلَامُ', title: 'رَمْزُ الصَّبْرِ وَالرِّضَا بِقَضَاءِ اللهِ', icon: '🌱', ambient: 'birds', moral: 'الرِّضَا بِقَضَاءِ اللهِ فِي السَّرَّاءِ وَالضَّرَّاءِ، وَالدُّعَاءُ بِأَدَبٍ وَيَقِينٍ أَنَّ اللهَ أَرْحَمُ الرَّاحِمِينَ.',
+        c1: 'وُلدَ سَيِّدُنَا أَيُّوبُ عَلَيْهِ السَّلَامُ فِي أَرْضِ حَوْرَانَ بِبِلَادِ الشَّامِ مِنْ ذُرِّيَّةِ سَيِّدِنَا إِسْحَاقَ بْنِ إِبْرَاهِيمَ عَلَيْهِمُ السَّلَامُ.',
+        c2: 'نَشَأَ أَيُّوبُ فِي نَعِيمٍ وَخَيْرٍ وَاسِعٍ؛ وَهَبَهُ اللهُ مَزَارِعَ وَأَنْعَاماً وَأَبْنَاءً كِرَاماً، وَكَانَ دَائِمَ الشُّكْرِ لِلَّهِ، يُكْرِمُ الضَّيْفَ وَيُطْعِمُ الفُقَرَاءَ وَالأَيْتَامَ.',
+        c3: 'اصْطَفَى اللهُ أَيُّوبَ نَبِيّاً وَرَسُولاً لِيَدْعُوَ أَهْلَ بِلَادِ الشَّامِ إِلَى تَوْحِيدِ اللهِ وَالإِحْسَانِ إِلَى الخَلْقِ.',
+        c4: 'عَلَّمَ أَيُّوبُ قَوْمَهُ أَنَّ المَالَ وَالأَوْلَادَ أَمَانَةٌ مِنَ اللهِ يَجِبُ شُكْرُهَا بِالطَّاعَةِ وَالصَّدَقَةِ وَمُسَاعَدَةِ المُحْتَاجِينَ.',
+        c5: 'ابْتَلَى اللهُ نَبِيَّهُ أَيُّوبَ ابْتِلَاءً عَظِيماً؛ فَفَقَدَ مَالَهُ وَأَوْلَادَهُ وَأَصَابَهُ مَرَضٌ شَدِيدٌ فِي جَسَدِهِ سَنَوَاتٍ طَوِيلَةً، فَصَبَرَ وَلَمْ يَتَذَمَّرْ وَلَمْ يَشْتَكِ لِأَحَدٍ!',
+        c6: 'بَقِيَتْ زَوْجَتُهُ الصَّالِحَةُ تَرْعَاهُ بِوَفَاءٍ وَإِخْلَاصٍ، وَظَلَّ لِسَانُ أَيُّوبَ وَقَلْبُهُ رَطْباً بِذِكْرِ اللهِ وَشُكْرِهِ فِي كُلِّ لَحْظَةٍ.',
+        c7: 'رَفَعَ أَيُّوبُ يَدَيْهِ إِلَى رَبِّهِ بِأَدَبٍ رَفِيعٍ قَائِلاً: "أَنِّي مَسَّنِيَ الضُّرُّ وَأَنْتَ أَرْحَمُ الرَّاحِمِينَ"! فَأَمَرَهُ اللهُ: "ارْكُضْ بِرِجْلِكَ هَذَا مُغْتَسَلٌ بَارِدٌ وَشَرَابٌ"، فَانْفَجَرَ نَبْعُ مَاءٍ صَافٍ اغْتَسَلَ وَشَرِبَ مِنْهُ فَعَادَ شَابّاً قَوِيّاً!',
+        c8: 'رَدَّ اللهُ لِأَيُّوبَ صِحَّتَهُ وَمَالَهُ وَأَهْلَهُ وَمِثْلَهُمْ مَعَهُمْ رَحْمَةً مِنْ عِنْدِهِ وَذِكْرَى لِلْعَابِدِينَ!',
+        c9: 'أَثْنَى اللهُ عَلَى نَبِيِّهِ أَيُّوبَ فِي القُرْآنِ فَقَالَ: "إِنَّا وَجَدْنَاهُ صَابِراً نِعْمَ العَبْدُ إِنَّهُ أَوَّابٌ".',
+        c10: 'عَاشَ سَيِّدُنَا أَيُّوبُ بَعْدَ شِفَائِهِ فِي صِحَّةٍ وَشُكْرٍ لِلَّهِ حَتَّى تُوُفِّيَ، وَتَرَكَ لِلْبَشَرِيَّةِ أَرْوَعَ مِثَالٍ فِي الصَّبْرِ وَالرِّضَا {VOCATIVE}.'
+      },
+      { order: 13, id: 'shuayb', prophet: 'سَيِّدُنَا شُعَيْبٌ عَلَيْهِ السَّلَامُ', title: 'خَطِيبُ الأَنْبِيَاءِ وَالأَمَانَةُ فِي المِكْيَالِ وَالمِيزَانِ', icon: '⚖️', ambient: 'wind', badge: 'خَطِيبُ الأَنْبِيَاءِ', moral: 'الأَمَانَةُ فِي الكَيْلِ وَالمِيزَانِ، وَعَدَمُ غِشِّ النَّاسِ فِي البَيْعِ وَالشِّرَاءِ، وَحُسْنُ الكَلَامِ وَالنَّصِيحَةِ.',
+        c1: 'وُلدَ سَيِّدُنَا شُعَيْبٌ عَلَيْهِ السَّلَامُ فِي أَرْضِ "مَدْيَنَ" الخَضْرَاءِ قُرْبَ خَلِيجِ العَقَبَةِ فِي بِلَادِ الشَّامِ.',
+        c2: 'نَشَأَ شُعَيْبٌ فَصِيحَ اللِّسَانِ، بَلِيغَ الحُجَّةِ، حَكِيمَ العَقْلِ، حَتَّى لُقِّبَ بـ"خَطِيبِ الأَنْبِيَاءِ" لِجَمَالِ كَلَامِهِ وَقُوَّةِ بَيَانِهِ.',
+        c3: 'أَرْسَلَ اللهُ شُعَيْباً نَبِيّاً إِلَى أَهْلِ مَدْيَنَ وَأَصْحَابِ الأَيْكَةِ الَّذِينَ كَانُوا يَعْبُدُونَ شَجَرَةً وَيَغُشُّونَ النَّاسَ فِي المِيزَانِ.',
+        c4: 'نَصَحَهُمْ شُعَيْبٌ بِفَصَاحَةٍ وَحُبٍّ: "يَا قَوْمِ اعْبُدُوا اللهَ مَا لَكُمْ مِنْ إِلَهٍ غَيْرُهُ وَلَا تَنْقُصُوا المِكْيَالَ وَالمِيزَانَ، أَوْفُوا الكَيْلَ وَلَا تَكُونُوا مِنَ المُخْسِرِينَ".',
+        c5: 'سَخِرَ قَوْمُهُ مِنْ صَلَاتِهِ وَهَدَّدُوهُ بِالرَّجْمِ وَالطَّرْدِ، فَقَالَ لَهُمْ بِثِقَةٍ: "إِنْ أُرِيدُ إِلَّا الإِصْلَاحَ مَا اسْتَطَعْتُ وَمَا تَوْفِيقِي إِلَّا بِاللهِ عَلَيْهِ تَوَكَّلْتُ وَإِلَيْهِ أُنِيبُ".',
+        c6: 'وَاجهَ شُعَيْبٌ طُغْيَانَهُمْ وَتَهْدِيدَهُمْ بِثَبَاتِ الأَنْبِيَاءِ وَدَعَا رَبَّهُ: "رَبَّنَا افْتَحْ بَيْنَنَا وَبَيْنَ قَوْمِنَا بِالحَقِّ وَأَنْتَ خَيْرُ الفَاتِحِينَ".',
+        c7: 'أَصَابَ الكُفَّارَ حَرٌّ شَدِيدٌ فَأَظَلَّتْهُمْ سَحَابَةٌ فَفَرِحُوا بِهَا، فَإِذَا هِيَ تُمْطِرُ نَاراً وَرَجْفَةً أَهْلَكَتِ الظَّالِمِينَ، بَيْنَمَا نَجَّى اللهُ شُعَيْباً وَالمُؤْمِنِينَ بِرَحْمَتِهِ!',
+        c8: 'نَجَا شُعَيْبٌ وَالمُؤْمِنُونَ سَالِمِينَ، وَعَاشُوا فِي مَدْيَنَ يَعْبُدُونَ اللهَ وَيَتَعَامَلُونَ بِالأَمَانَةِ وَالصِّدْقِ.',
+        c9: 'بَعْدَ سَنَوَاتٍ وَصَلَ سَيِّدُنَا مُوسَى شَابّاً إِلَى مَدْيَنَ وَسَقَى لِابْنَتَيْ شُعَيْبٍ، فَاسْتَضَافَهُ الشَّيْخُ الجَلِيلُ شُعَيْبٌ فِي بَيْتِهِ بِكَرَمٍ وَأَمَانٍ.',
+        c10: 'عَاشَ خَطِيبُ الأَنْبِيَاءِ يُعَلِّمُ النَّاسَ الأَمَانَةَ فِي المُعَامَلَةِ حَتَّى تُوُفِّيَ بِسَلَامٍ {VOCATIVE}.'
+      },
+      { order: 14, id: 'musa', prophet: 'سَيِّدُنَا مُوسَى عَلَيْهِ السَّلَامُ', title: 'كَلِيمُ اللهِ: مِنْ صُنْدُوقِ النِّيلِ إِلَى انْفِلَاقِ البَحْرِ العَظِيمِ', category: 'ululazm', badge: 'أُولُو العَزْمِ', icon: '🌊', ambient: 'waves', moral: 'الثِّقَةُ المُطْلَقَةُ بِنَصْرِ اللهِ مَهْمَا اشْتَدَّتِ المِحَنُ، وَمُوَاجَهَةُ الظُّلْمِ بِالحَقِّ وَالشَّجَاعَةِ.',
+        c1: 'وُلدَ كَلِيمُ اللهِ سَيِّدُنَا مُوسَى بْنُ عِمْرَانَ عَلَيْهِ السَّلَامُ فِي مِصْرَ فِي عَامٍ كَانَ فِرْعَوْنُ الظَّالِمُ يَقْتُلُ فِيهِ أَبْنَاءَ بَنِي إِسْرَائِيلَ، فَأَوْحَى اللهُ لِأُمِّهِ أَنْ تَضَعَهُ فِي صُنْدُوقٍ فِي النِّيلِ، فَحَفِظَهُ اللهُ وَتَرَبَّى فِي قَصْرِ فِرْعَوْنَ وَعَادَ لِحِضْنِ أُمِّهِ لِتُرْضِعَهُ!',
+        c2: 'نَشَأَ مُوسَى قَوِيّاً شُجَاعاً يَنْصُرُ المَظْلُومَ، ثُمَّ خَرَجَ إِلَى أَرْضِ مَدْيَنَ فَسَقَى لِابْنَتَيِ الرَّجُلِ الصَّالِحِ وَعَمِلَ فِي رَعْيِ الغَنَمِ عَشْرَ سَنَوَاتٍ فَتَعَلَّمَ الصَّبْرَ وَالحِلْمَ.',
+        c3: 'عِنْدَ عَوْدَتِهِ لِمِصْرَ لَيْلاً قُرْبَ جَبَلِ الطُّورِ، كَلَّمَهُ اللهُ تَعَالَى مُبَاشَرَةً وَأَرْسَلَهُ مَعَ أَخِيهِ هَارُونَ إِلَى فِرْعَوْنَ، وَأَيَّدَهُ بِمُعْجِزَةِ العَصَا وَاليَدِ البَيْضَاءِ!',
+        c4: 'دَخَلَ مُوسَى وَهَارُونُ عَلَى فِرْعَوْنَ يَدْعُوَانِهِ بِقَوْلٍ لَيِّنٍ أَنْ يَعْبُدَ اللهَ وَيُرْسِلَ مَعَهُمَا بَنِي إِسْرَائِيلَ بِلَا ظُلْمٍ وَلَا عَذَابٍ.',
+        c5: 'صَبَرَ مُوسَى عَلَى تَكْذِيبِ فِرْعَوْنَ وَاتِّهَامِهِ لَهُ بِالسِّحْرِ، وَظَلَّ يَدْعُو قَوْمَهُ إِلَى الصَّبْرِ وَالاسْتِعَانَةِ بِاللهِ.',
+        c6: 'فِي يَوْمِ الزِّينَةِ جَمَعَ فِرْعَوْنُ أَمْهَرَ السَّحَرَةِ، فَأَلْقَوْا حِبَالَهُمْ وَعِصِيَّهُمْ، فَأَلْقَى مُوسَى عَصَاهُ فَابْتَلَعَتْ مَا صَنَعُوا، فَخَرَّ السَّحَرَةُ سَاجِدِينَ مُؤْمِنِينَ بِرَبِّ العَالَمِينَ!',
+        c7: 'خَرَجَ مُوسَى بِالمُؤْمِنِينَ لَيْلاً فَلَحِقَهُمْ فِرْعَوْنُ بِجَيْشِهِ، فَقَالَ مُوسَى بِيَقِينٍ: "كَلَّا إِنَّ مَعِيَ رَبِّي سَيَهْدِينِ"، فَضَرَبَ البَحْرَ بِعَصَاهُ فَانْفَلَقَ البَحْرُ طَرِيقاً يَابِساً بَيْنَ جَبَلَيْنِ مِنَ المَاءِ!',
+        c8: 'عَبَرَ مُوسَى وَالمُؤْمِنُونَ البَحْرَ بِسَلَامٍ، وَأَطْبَقَ اللهُ البَحْرَ عَلَى فِرْعَوْنَ وَجُنُودِهِ فَغَرِقُوا جَمِيعاً وَانْتَصَرَ الحَقُّ!',
+        c9: 'أَنْزَلَ اللهُ التَّوْرَاةَ عَلَى مُوسَى فِي جَبَلِ الطُّورِ، وَأَنْزَلَ عَلَى قَوْمِهِ المَنَّ وَالسَّلْوَى وَفَجَّرَ لَهُمْ مِنَ الحَجَرِ اثْنَتَيْ عَشْرَةَ عَيْناً لِلْمَاءِ.',
+        c10: 'قَادَ سَيِّدُنَا مُوسَى قَوْمَهُ بِالحِكْمَةِ وَالصَّبْرِ حَتَّى تُوُفِّيَ قُرْبَ الأَرْضِ المُقَدَّسَةِ عَلَيْهِ السَّلَامُ {VOCATIVE}.'
+      },
+      { order: 15, id: 'harun', prophet: 'سَيِّدُنَا هَارُونُ عَلَيْهِ السَّلَامُ', title: 'الوَزِيرُ الفَصِيحُ وَالأَخُ الوَفِيُّ لِمُوسَى', icon: '🤝', ambient: 'wind', badge: 'نَبِيُّ الفَصَاحَةِ', moral: 'التَّعَاوُنُ بَيْنَ الإِخْوَةِ فِي الخَيْرِ، وَحُسْنُ البَيَانِ وَالرِّفْقُ فِي النَّصِيحَةِ، وَالحِرْصُ عَلَى وَحْدَةِ الصَّفِّ.',
+        c1: 'وُلدَ سَيِّدُنَا هَارُونُ بْنُ عِمْرَانَ عَلَيْهِ السَّلَامُ فِي مِصْرَ قَبْلَ أَخِيهِ مُوسَى بِثَلَاثِ سَنَوَاتٍ فِي عَامٍ لَمْ يَكُنْ فِيهِ قَتْلٌ لِلْأَبْنَاءِ.',
+        c2: 'نَشَأَ هَارُونُ جَمِيلَ الخُلُقِ، هَادِئَ الطَّبْعِ، فَصِيحَ اللِّسَانِ، مَحْبُوباً بَيْنَ بَنِي إِسْرَائِيلَ لِحِلْمِهِ وَرِفْقِهِ.',
+        c3: 'اسْتَجَابَ اللهُ لِدُعَاءِ مُوسَى: "وَأَخِي هَارُونُ هُوَ أَفْصَحُ مِنِّي لِسَاناً فَأَرْسِلْهُ مَعِيَ رِدْءاً يُصَدِّقُنِي"، فَجَعَلَ اللهُ هَارُونَ نَبِيّاً وَزِيراً لِأَخِيهِ!',
+        c4: 'وَقَفَ هَارُونُ مَعَ مُوسَى أَمَامَ فِرْعَوْنَ يُبَيِّنُ الآيَاتِ بِفَصَاحَتِهِ وَيَدْعُو إِلَى تَوْحِيدِ اللهِ بِحِكْمَةٍ وَثَبَاتٍ.',
+        c5: 'عِنْدَمَا ذَهَبَ مُوسَى لِمِيقَاتِ رَبِّهِ، صَنَعَ السَّامِرِيُّ عِجْلاً مِنْ ذَهَبٍ، فَنَصَحَ هَارُونُ القَوْمَ بِرِفْقٍ: "يَا قَوْمِ إِنَّمَا فُتِنْتُمْ بِهِ وَإِنَّ رَبَّكُمُ الرَّحْمَنُ فَاتَّبِعُونِي".',
+        c6: 'حَرَصَ هَارُونُ عَلَى وَحْدَةِ صَفِّ المُؤْمِنِينَ وَعَدَمِ تَفَرُّقِهِمْ حَتَّى عَادَ أَخُوهُ مُوسَى وَحَطَّمَ العِجْلَ الذَّهَبِيَّ.',
+        c7: 'أَيَّدَ اللهُ هَارُونَ وَمُوسَى بِالمُعْجِزَاتِ البَاهِرَةِ أَمَامَ فِرْعَوْنَ وَقَوْمِهِ حَتَّى أَظْهَرَ اللهُ دِينَهُ.',
+        c8: 'عَبَرَ هَارُونُ مَعَ أَخِيهِ مُوسَى وَالمُؤْمِنِينَ البَحْرَ بِسَلَامٍ بَعْدَ غَرَقِ فِرْعَوْنَ.',
+        c9: 'تَعَاوَنَ الأَخَوَانِ الكَرِيمَانِ فِي تَعْلِيمِ النَّاسِ التَّوْرَاةَ وَأَحْكَامَ الصَّلَاةِ وَالصِّدْقِ وَالعَدْلِ.',
+        c10: 'تُوُفِّيَ سَيِّدُنَا هَارُونُ عَلَيْهِ السَّلَامُ فِي جَبَلِ هُورٍ بِسِينَاءَ قَبْلَ أَخِيهِ مُوسَى وَحَزِنَ عَلَيْهِ المُؤْمِنُونَ حُزْناً كَبِيراً {VOCATIVE}.'
+      },
+      { order: 16, id: 'dhulkifl', prophet: 'سَيِّدُنَا ذُو الكِفْلِ عَلَيْهِ السَّلَامُ', title: 'الوَفَاءُ بِالعَهْدِ وَالعَدْلُ وَعَدَمُ الغَضَبِ', icon: '⚖️', ambient: 'wind', badge: 'نَبِيُّ الوَفَاءِ', moral: 'الوَفَاءُ بِالوَعْدِ مَهْمَا كَانَ صَعْباً، وَضَبْطُ النَّفْسِ عِنْدَ الغَضَبِ، وَالعَدْلُ بَيْنَ النَّاسِ.',
+        c1: 'وُلدَ سَيِّدُنَا ذُو الكِفْلِ وَاسْمُهُ "بِشْرٌ" ابْنُ نَبِيِّ اللهِ أَيُّوبَ عَلَيْهِمَا السَّلَامُ فِي بِلَادِ الشَّامِ.',
+        c2: 'نَشَأَ فِي مَدْرَسَةِ الصَّبْرِ وَالوَفَاءِ وَالصِّدْقِ، فَتَرَبَّى عَلَى الإِحْسَانِ إِلَى النَّاسِ وَضَبْطِ النَّفْسِ.',
+        c3: 'تَكَفَّلَ أَمَامَ نَبِيِّ زَمَانِهِ أَنْ يَصُومَ النَّهَارَ وَيَقُومَ اللَّيْلَ وَيَقْضِيَ بَيْنَ النَّاسِ بِالعَدْلِ وَلَا يَغْضَبَ أَبَداً، فَوَفَّى بِعَهْدِهِ فَسُمِّيَ "ذَا الكِفْلِ" وَاصْطَفَاهُ اللهُ نَبِيّاً!',
+        c4: 'دَعَا ذُو الكِفْلِ النَّاسَ إِلَى تَوْحِيدِ اللهِ وَالوَفَاءِ بِالعُهُودِ وَحُسْنِ المُعَامَلَةِ بَيْنَ الجِيرَانِ.',
+        c5: 'حَاوَلَ الشَّيْطَانُ مِرَاراً أَنْ يُغْضِبَهُ فِي وَقْتِ رَاحَتِهِ وَيَشْغَلَهُ عَنِ النَّاسِ، لَكِنَّ ذَا الكِفْلِ ظَلَّ هَادِئاً مُبْتَسِماً يَخْدِمُ كُلَّ صَاحِبِ حَاجَةٍ دُونَ أَنْ يَغْضَبَ قَطُّ!',
+        c6: 'وَاجهَ الفَسَادَ وَالظُّلْمَ بِالقَضَاءِ العَادِلِ الَّذِي يُنْصِفُ الضَّعِيفَ مِنَ القَوِيِّ.',
+        c7: 'أَيَّدَهُ اللهُ بِالحِكْمَةِ وَالثَّبَاتِ العَجِيبِ الَّذِي أَدْهَشَ النَّاسَ فِي صَبْرِهِ وَحِلْمِهِ.',
+        c8: 'عَمَّ الأَمْنُ وَالسَّلَامُ وَالعَدْلُ فِي زَمَانِهِ بِبَرَكَةِ صِدْقِهِ وَوَفَائِهِ بِعَهْدِهِ مَعَ اللهِ.',
+        c9: 'أَثْنَى اللهُ عَلَيْهِ فِي القُرْآنِ الكَرِيمِ مَعَ إِسْمَاعِيلَ وَإِدْرِيسَ فَقَالَ: "كُلٌّ مِنَ الصَّابِرِينَ وَأَدْخَلْنَاهُمْ فِي رَحْمَتِنَا إِنَّهُمْ مِنَ الصَّالِحِينَ".',
+        c10: 'تُوُفِّيَ سَيِّدُنَا ذُو الكِفْلِ عَلَيْهِ السَّلَامُ بَعْدَ حَيَاةٍ حَافِلَةٍ بِالوَفَاءِ وَالعَدْلِ، لِيُعَلِّمَنَا أَنَّ الوَعْدَ أَمَانَةٌ عَظِيمَةٌ {VOCATIVE}.'
+      },
+      { order: 17, id: 'dawud', prophet: 'سَيِّدُنَا دَاوُدُ عَلَيْهِ السَّلَامُ', title: 'النَّبِيُّ المَلِكُ وَتَسْبِيحُ الجِبَالِ وَالطُّيُورِ', icon: '🛡️', ambient: 'birds', badge: 'النَّبِيُّ المَلِكُ', moral: 'التَّوَاضُعُ وَالعَمَلُ بِاليَدِ حَتَّى مَعَ المُلْكِ، وَالإِكْثَارُ مِنْ تَسْبِيحِ اللهِ وَشُكْرِهِ.',
+        c1: 'وُلدَ سَيِّدُنَا دَاوُدُ عَلَيْهِ السَّلَامُ فِي بَيْتَ لَحْمٍ بِفِلَسْطِينَ مِنْ ذُرِّيَّةِ يَهُوذَا بْنِ يَعْقُوبَ عَلَيْهِمُ السَّلَامُ.',
+        c2: 'نَشَأَ الفَتَى دَاوُدُ رَاعِياً لِلْغَنَمِ، شُجَاعَ القَلْبِ، عَذْبَ الصَّوْتِ، يَذْكُرُ اللهَ فِي كُلِّ وَقْتٍ.',
+        c3: 'خَرَجَ جَيْشُ طَالُوتَ المُؤْمِنُ لِمُوَاجَهَةِ جَالُوتَ الجَبَّارِ، فَتَقَدَّمَ الفَتَى الشُّجَاعُ دَاوُدُ بِمِقْلَاعِهِ مُتَوَكِّلاً عَلَى اللهِ، فَهَزَمَ جَالُوتَ وَنَصَرَ اللهُ المُؤْمِنِينَ!',
+        c4: 'جَمَعَ اللهُ لِدَاوُدَ بَيْنَ النُّبُوَّةِ وَالمُلْكِ، وَأَنْزَلَ عَلَيْهِ كِتَابَ "الزَّبُورِ"، فَدَعَا النَّاسَ إِلَى العَدْلِ وَتَسْبِيحِ اللهِ.',
+        c5: 'كَانَ دَاوُدُ يَصُومُ يَوْماً وَيُفْطِرُ يَوْماً، وَيَقُومُ نِصْفَ اللَّيْلِ فِي الصَّلَاةِ وَالدُّعَاءِ بِخُشُوعٍ.',
+        c6: 'وَاجهَ الفَسَادَ فِي المَمْلَكَةِ بِالحُكْمِ العَادِلِ وَالتَّوْبَةِ الدَّائِمَةِ إِلَى اللهِ كُلَّمَا ابْتُلِيَ بِأَمْرٍ.',
+        c7: 'وَهَبَ اللهُ دَاوُدَ صَوْتاً عَذْباً جَمِيلاً؛ فَكَانَتِ الجِبَالُ وَالطُّيُورُ تُرَدِّدُ التَّسْبِيحَ مَعَهُ، وَأَلَانَ اللهُ لَهُ الحَدِيدَ فِي يَدِهِ فَكَانَ يَصْنَعُ الدُّرُوعَ وَيَأْكُلُ مِنْ عَمَلِ يَدِهِ!',
+        c8: 'انْتَشَرَ الأَمْنُ وَالخَيْرُ فِي مَمْلَكَةِ دَاوُدَ عَلَيْهِ السَّلَامُ، وَأَحَبَّهُ النَّاسُ لِتَوَاضُعِهِ وَعَدْلِهِ.',
+        c9: 'دَرَّبَ دَاوُدُ ابْنَهُ الصَّغِيرَ سُلَيْمَانَ عَلَى الحِكْمَةِ وَالقَضَاءِ العَادِلِ بَيْنَ الخُصُومِ.',
+        c10: 'تُوُفِّيَ سَيِّدُنَا دَاوُدُ عَلَيْهِ السَّلَامُ فِي بَيْتِ المَقْدِسِ، فَظَلَّلَتِ الطُّيُورُ بِأَجْنِحَتِهَا جِنَازَتَهُ تَكْرِيماً لَهُ {VOCATIVE}.'
+      },
+      { order: 18, id: 'sulaiman', prophet: 'سَيِّدُنَا سُلَيْمَانُ عَلَيْهِ السَّلَامُ', title: 'مَلِكُ الحِكْمَةِ وَلُغَةُ الطَّيْرِ وَالنَّمْلِ وَمَلِكَةُ سَبَأٍ', icon: '🦅', ambient: 'birds', moral: 'شُكْرُ اللهِ عَلَى النِّعَمِ، وَالرَّحْمَةُ بِأَصْغَرِ المَخْلُوقَاتِ كَالنَّمْلَةِ، وَتَسْخِيرُ العِلْمِ فِي الخَيْرِ.',
+        c1: 'وُلدَ سَيِّدُنَا سُلَيْمَانُ بْنُ دَاوُدَ عَلَيْهِمَا السَّلَامُ فِي بَيْتِ المَقْدِسِ فِي بَيْتِ النُّبُوَّةِ وَالمُلْكِ.',
+        c2: 'ظَهَرَ ذَكَاؤُهُ وَحِكْمَتُهُ فِي القَضَاءِ مُنْذُ طُفُولَتِهِ حِينَ حَكَمَ بِالعَدْلِ فِي قَضِيَّةِ الغَنَمِ وَالزَّرْعِ فَأَعْجَبَ أَبَاهُ دَاوُدَ.',
+        c3: 'وَرِثَ سُلَيْمَانُ النُّبُوَّةَ وَالمُلْكَ بَعْدَ أَبِيهِ، وَدَعَا رَبَّهُ أَنْ يَهَبَهُ مُلْكاً لَا يَنْبَغِي لِأَحَدٍ مِنْ بَعْدِهِ لِيَنْشُرَ التَّوْحِيدَ فِي الأَرْضِ.',
+        c4: 'أَرْسَلَ سُلَيْمَانُ الهُدْهُدَ بِكِتَابٍ إِلَى مَلِكَةِ سَبَأٍ بِاليَمَنِ يَدْعُوهَا وَقَوْمَهَا إِلَى الإِسْلَامِ وَتَرْكِ السُّجُودِ لِلشَّمْسِ.',
+        c5: 'شَكَرَ سُلَيْمَانُ رَبَّهُ عَلَى نِعَمِهِ العَظِيمَةِ قَائِلاً: "هَذَا مِنْ فَضْلِ رَبِّي لِيَبْلُوَنِي أَأَشْكُرُ أَمْ أَكْفُرُ".',
+        c6: 'رَفَضَ هَدِيَّةَ مَلِكَةِ سَبَأٍ الثَّمِينَةَ وَأَصَرَّ عَلَى دَعْوَتِهِمْ لِلْإِسْلَامِ، فَجَاءَتْ مَلِكَةُ سَبَأٍ وَأَسْلَمَتْ مَعَ سُلَيْمَانَ لِلَّهِ رَبِّ العَالَمِينَ!',
+        c7: 'سَخَّرَ اللهُ لِسُلَيْمَانَ الرِّيحَ تَجْرِي بِأَمْرِهِ، وَالجِنَّ يَعْمَلُونَ بَيْنَ يَدَيْهِ، وَعَلَّمَهُ لُغَةَ الطُّيُورِ وَالنَّمْلِ؛ فَتَبَسَّمَ ضَاحِكاً مِنْ قَوْلِ النَّمْلَةِ وَأَوْقَفَ الجَيْشَ حَتَّى دَخَلَ النَّمْلُ مَسَاكِنَهُ بِأَمَانٍ!',
+        c8: 'جَدَّدَ سُلَيْمَانُ بِنَاءَ المَسْجِدِ الأَقْصَى المُبَارَكِ فِي القُدْسِ، وَدَعَا اللهَ أَنْ يَغْفِرَ لِكُلِّ مَنْ يَأْتِي إِلَيْهِ لِلصَّلَاةِ مُخْلِصاً.',
+        c9: 'عَلَّمَ سُلَيْمَانُ النَّاسَ أَنَّ القُوَّةَ وَالعِلْمَ وَالمُلْكَ هِيَ وَسَائِلُ لِخِدْمَةِ الخَلْقِ وَالرَّحْمَةِ بِهِمْ.',
+        c10: 'تُوُفِّيَ سَيِّدُنَا سُلَيْمَانُ عَلَيْهِ السَّلَامُ وَهُوَ مُتَّكِئٌ عَلَى عَصَاهُ، لِيَعْلَمَ النَّاسُ أَنَّ الغَيْبَ لَا يَعْلَمُهُ إِلَّا اللهُ وَحْدَهُ {VOCATIVE}.'
+      },
+      { order: 19, id: 'ilyas', prophet: 'سَيِّدُنَا إِلْيَاسُ عَلَيْهِ السَّلَامُ', title: 'الدَّعْوَةُ فِي جِبَالِ بَعْلَبَكَّ وَالثَّبَاتُ عَلَى التَّوْحِيدِ', icon: '⛰️', ambient: 'wind', badge: 'نَبِيُّ بَعْلَبَكَّ', moral: 'الثَّبَاتُ عَلَى تَوْحِيدِ اللهِ وَعَدَمُ الخَوْفِ مِنْ أَصْحَابِ السُّلْطَانِ إِذَا انْحَرَفُوا عَنِ الحَقِّ.',
+        c1: 'وُلدَ سَيِّدُنَا إِلْيَاسُ عَلَيْهِ السَّلَامُ فِي بِلَادِ الشَّامِ مِنْ ذُرِّيَّةِ سَيِّدِنَا هَارُونَ بْنِ عِمْرَانَ عَلَيْهِمُ السَّلَامُ.',
+        c2: 'نَشَأَ إِلْيَاسُ تَقِيّاً عَابِداً، حَافِظاً لِلتَّوْرَاةِ، غَيُوراً عَلَى دِينِ اللهِ وَتَوْحِيدِهِ.',
+        c3: 'أَرْسَلَهُ اللهُ نَبِيّاً إِلَى أَهْلِ مَدِينَةِ "بَعْلَبَكَّ" بِالشَّامِ بَعْدَ أَنْ تَرَكُوا عِبَادَةَ اللهِ وَعَبَدُوا صَنَماً اسْمُهُ "بَعْلٌ".',
+        c4: 'نَادَاهُمْ إِلْيَاسُ بِقُوَّةٍ وَحِكْمَةٍ: "أَلَا تَتَّقُونَ أَتَدْعُونَ بَعْلاً وَتَذَرُونَ أَحْسَنَ الخَالِقِينَ اللهَ رَبَّكُمْ وَرَبَّ آبَائِكُمُ الأَوَّلِينَ؟"',
+        c5: 'غَضِبَ مَلِكُ بَعْلَبَكَّ الظَّالِمُ وَأَرَادَ إِيذَاءَ إِلْيَاسَ، فَاخْتَبَأَ إِلْيَاسُ فِي الجِبَالِ وَالكُهُوفِ يَعْبُدُ اللهَ وَيَصْبِرُ عَلَى المِحْنَةِ.',
+        c6: 'سَخَّرَ اللهُ الطُّيُورَ تَأْتِي لِإِلْيَاسَ بِالطَّعَامِ وَالرِّزْقِ فِي خَلْوَتِهِ بِالجَبَلِ حِفْظاً وَرِعَايَةً لَهُ.',
+        c7: 'أَصَابَ القَوْمَ جَفَافٌ وَقَحْطٌ شَدِيدٌ ثَلَاثَ سَنَوَاتٍ، فَلَمَّا تَابَ بَعْضُهُمْ دَعَا إِلْيَاسُ رَبَّهُ فَأَنْزَلَ اللهُ المَطَرَ الغَزِيرَ وَأَحْيَا الأَرْضَ!',
+        c8: 'التَقَى إِلْيَاسُ بِالفَتَى الصَّالِحِ "اليَسَعَ" فَعَلَّمَهُ الحِكْمَةَ وَالتَّوْرَاةَ وَاصْطَحَبَهُ مَعَهُ فِي الدَّعْوَةِ.',
+        c9: 'أَثْنَى اللهُ عَلَيْهِ فِي القُرْآنِ فَقَالَ: "سَلَامٌ عَلَى إِلْ يَاسِينَ إِنَّا كَذَلِكَ نَجْزِي المُحْسِنِينَ".',
+        c10: 'تُوُفِّيَ سَيِّدُنَا إِلْيَاسُ عَلَيْهِ السَّلَامُ بَعْدَ أَنْ أَدَّى الأَمَانَةَ بِصِدْقٍ وَثَبَاتٍ {VOCATIVE}.'
+      },
+      { order: 20, id: 'alyasa', prophet: 'سَيِّدُنَا اليَسَعُ عَلَيْهِ السَّلَامُ', title: 'حَامِلُ رَايَةِ التَّوْحِيدِ وَالإِصْلَاحِ بَعْدَ إِلْيَاسَ', icon: '🌿', ambient: 'birds', badge: 'نَبِيُّ الإِصْلَاحِ', moral: 'صُحْبَةُ الصَّالِحِينَ تَفْتَحُ أَبْوَابَ الخَيْرِ، وَالاسْتِمْرَارُ فِي الإِصْلَاحِ يَحْفَظُ المُجْتَمَعَ.',
+        c1: 'وُلدَ سَيِّدُنَا اليَسَعُ بْنُ أَخْطُوبَ عَلَيْهِ السَّلَامُ فِي أَرْضِ فِلَسْطِينَ فِي أُسْرَةٍ كَرِيمَةٍ تُكْرِمُ الضُّيُوفَ وَتُحِبُّ الصَّالِحِينَ.',
+        c2: 'نَشَأَ اليَسَعُ مُحِبّاً لِلْعِلْمِ وَالعِبَادَةِ، وَلَازَمَ نَبِيَّ اللهِ إِلْيَاسَ عَلَيْهِ السَّلَامُ يَخْدِمُهُ وَيَتَعَلَّمُ مِنْهُ الحِكْمَةَ.',
+        c3: 'بَعْدَ رَحِيلِ سَيِّدِنَا إِلْيَاسَ، اصْطَفَى اللهُ تِلْمِيذَهُ الوَفِيَّ اليَسَعَ نَبِيّاً لِبَنِي إِسْرَائِيلَ لِيُوَاصِلَ مَسِيرَةَ الهِدَايَةِ.',
+        c4: 'دَعَا اليَسَعُ النَّاسَ إِلَى التَّمَسُّكِ بِالتَّوْحِيدِ وَالتَّوْرَاةِ وَالبُعْدِ عَنْ عِبَادَةِ الأَصْنَامِ وَالفَسَادِ.',
+        c5: 'صَبَرَ اليَسَعُ عَلَى مُعَالَجَةِ مُشْكِلَاتِ القَبَائِلِ وَالإِصْلَاحِ بَيْنَ المُتَخَاصِمِينَ بِرِفْقٍ وَعَدْلٍ.',
+        c6: 'وَاجهَ الانْحِرَافَاتِ الخُلُقِيَّةَ بِالحِكْمَةِ وَالتَّذْكِيرِ بِآيَاتِ اللهِ وَنِعَمِهِ.',
+        c7: 'أَيَّدَ اللهُ اليَسَعَ بِالمُعْجِزَاتِ؛ فَدَعَا اللهَ فَطَابَ مَاءُ نَبْعٍ مُرٍّ حَتَّى صَارَ عَذْباً مُبَارَكاً، وَبَارَكَ اللهُ فِي طَعَامِ الفُقَرَاءِ بِبَرَكَةِ دُعَائِهِ!',
+        c8: 'اسْتَقَامَ النَّاسُ فِي عَهْدِ اليَسَعَ عَلَيْهِ السَّلَامُ وَعَمَّتِ البَرَكَةُ وَالأَمَانُ فِي البِلَادِ.',
+        c9: 'ذَكَرَهُ اللهُ فِي القُرْآنِ الكَرِيمِ مَعَ الأَخْيَارِ فَقَالَ: "وَإِسْمَاعِيلَ وَاليَسَعَ وَيُونُسَ وَلُوطاً وَكُلّاً فَضَّلْنَا عَلَى العَالَمِينَ".',
+        c10: 'تُوُفِّيَ سَيِّدُنَا اليَسَعُ عَلَيْهِ السَّلَامُ بَعْدَ حَيَاةٍ مُبَارَكَةٍ فِي الإِصْلَاحِ وَنَشْرِ الخَيْرِ {VOCATIVE}.'
+      },
+      { order: 21, id: 'yunus', prophet: 'سَيِّدُنَا يُونُسُ عَلَيْهِ السَّلَامُ', title: 'ذُو النُّونِ: السَّفِينَةُ وَالحُوتُ العَظِيمُ وَشَجَرَةُ اليَقْطِينِ', icon: '🐋', ambient: 'waves', moral: 'التَّسْبِيحُ وَالاسْتِغْفَارُ يُفَرِّجَانِ أَشَدَّ الظُّلُمَاتِ وَالكُرُوبِ، وَالصَّبْرُ فِي الدَّعْوَةِ يَجْلِبُ الخَيْرَ.',
+        c1: 'وُلدَ سَيِّدُنَا يُونُسُ بْنُ مَتَّى عَلَيْهِ السَّلَامُ فِي مَدِينَةِ "نِينَوَى" بِالعِرَاقِ عَلَى ضِفَافِ نَهْرِ دِجْلَةَ.',
+        c2: 'نَشَأَ يُونُسُ صَادِقاً طَاهِرَ القَلْبِ، يَرْفُضُ عِبَادَةَ الأَصْنَامِ الَّتِي انْتَشَرَتْ فِي مَدِينَةِ نِينَوَى.',
+        c3: 'أَرْسَلَهُ اللهُ نَبِيّاً وَرَسُولاً إِلَى أَهْلِ نِينَوَى وَكَانُوا أَكْثَرَ مِنْ مِائَةِ أَلْفِ إِنْسَانٍ لِيَدْعُوَهُمْ إِلَى عِبَادَةِ اللهِ الوَاحِدِ.',
+        c4: 'دَعَاهُمْ يُونُسُ بِإِخْلَاصٍ إِلَى تَرْكِ الأَصْنَامِ وَالتَّوْبَةِ إِلَى اللهِ قَبْلَ أَنْ يَحِلَّ بِهِمُ العَذَابُ.',
+        c5: 'لَمَّا أَصَرَّ قَوْمُهُ عَلَى العِنَادِ، أَنْذَرَهُمْ يُونُسُ وَخَرَجَ مِنَ المَدِينَةِ غَاضِباً مِنْ عِنَادِهِمْ قَبْلَ أَنْ يَأْذَنَ لَهُ اللهُ بِالخُرُوجِ!',
+        c6: 'رَكِبَ يُونُسُ سَفِينَةً فِي البَحْرِ فَهَاجَتِ الأَمْوَاجُ وَكَادَتِ السَّفِينَةُ تَغْرَقُ، فَاقْتَرَعَ الرُّكَّابُ لِتَخْفِيفِ الحِمْلِ فَخَرَجَ اسْمُ يُونُسَ ثَلَاثَ مَرَّاتٍ فَأَلْقَى بِنَفْسِهِ فِي البَحْرِ!',
+        c7: 'أَرْسَلَ اللهُ حُوتاً عَظِيماً الْتَقَمَ يُونُسَ بِرِفْقٍ دُونَ أَنْ يَكْسِرَ لَهُ عَظْماً! وَفِي ظُلْمَةِ اللَّيْلِ وَالبَحْرِ وَبَطْنِ الحُوتِ سَبَّحَ يُونُسُ: "لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ"!',
+        c8: 'اسْتَجَابَ اللهُ لِدُعَائِهِ وَأَمَرَ الحُوتَ أَنْ يُخْرِجَهُ إِلَى الشَّاطِئِ بِسَلَامٍ، وَأَنْبَتَ اللهُ عَلَيْهِ شَجَرَةَ يَقْطِينٍ تُظَلِّلُهُ وَتُغَذِّيهِ!',
+        c9: 'عَادَ يُونُسُ إِلَى نِينَوَى فَوَجَدَ أَهْلَهَا جَمِيعاً قَدْ تَابُوا وَآمَنُوا بِاللهِ، فَفَرِحَ بِهِمْ وَعَلَّمَهُمُ الإِيمَانَ وَالشُّكْرَ.',
+        c10: 'تُوُفِّيَ سَيِّدُنَا يُونُسُ عَلَيْهِ السَّلَامُ فِي نِينَوَى، وَبَقِيَ دُعَاؤُهُ مِفْتَاحَ الفَرَجِ لِكُلِّ مُسْلِمٍ {VOCATIVE}.'
+      },
+      { order: 22, id: 'zakariya', prophet: 'سَيِّدُنَا زَكَرِيَّا عَلَيْهِ السَّلَامُ', title: 'كَافِلُ السَّيِّدَةِ مَرْيَمَ وَالدُّعَاءُ المُسْتَجَابُ', icon: '🤲', ambient: 'birds', moral: 'عَدَمُ اليَأْسِ مِنَ الدُّعَاءِ مَهْمَا كَبُرَ السِّنُّ أَوْ صَعُبَتِ الأَسْبَابُ، وَكَفَالَةُ الأَيْتَامِ وَرِعَايَتُهُمْ.',
+        c1: 'وُلدَ سَيِّدُنَا زَكَرِيَّا عَلَيْهِ السَّلَامُ فِي بَيْتِ المَقْدِسِ بِفِلَسْطِينَ مِنْ ذُرِّيَّةِ سَيِّدِنَا سُلَيْمَانَ عَلَيْهِ السَّلَامُ.',
+        c2: 'نَشَأَ زَكَرِيَّا نَجَّاراً يَعْمَلُ بِيَدِهِ وَيَأْكُلُ مِنْ كَسْبِهِ، وَإِمَاماً عَابِداً يَخْدِمُ بَيْتَ المَقْدِسِ وَيُعَلِّمُ النَّاسَ التَّوْرَاةَ.',
+        c3: 'اصْطَفَاهُ اللهُ نَبِيّاً لِبَنِي إِسْرَائِيلَ لِيُجَدِّدَ فِيهِمُ الإِيمَانَ وَالخُشُوعَ وَالعَمَلَ الصَّالِحَ.',
+        c4: 'تَكَفَّلَ زَكَرِيَّا بِرِعَايَةِ الطِّفْلَةِ اليَتِيمَةِ مَرْيَمَ بِنْتِ عِمْرَانَ، وَبَنَى لَهَا مِحْرَاباً طَاهِراً لِلْعِبَادَةِ فِي بَيْتِ المَقْدِسِ.',
+        c5: 'كُلَّمَا دَخَلَ زَكَرِيَّا عَلَى مَرْيَمَ المِحْرَابَ وَجَدَ عِنْدَهَا فَاكِهَةَ الصَّيْفِ فِي الشِّتَاءِ وَفَاكِهَةَ الشِّتَاءِ فِي الصَّيْفِ، فَقَالَتْ: "هُوَ مِنْ عِنْدِ اللهِ إِنَّ اللهَ يَرْزُقُ مَنْ يَشَاءُ بِغَيْرِ حِسَابٍ"!',
+        c6: 'عِنْدَمَا رَأَى زَكَرِيَّا قُدْرَةَ اللهِ فِي رِزْقِ مَرْيَمَ، دَعَا رَبَّهُ فِي خَفَاءٍ بِخُشُوعٍ: "رَبِّ هَبْ لِي مِنْ لَدُنْكَ ذُرِّيَّةً طَيِّبَةً إِنَّكَ سَمِيعُ الدُّعَاءِ" رَغْمَ كِبَرِ سِنِّهِ!',
+        c7: 'نَادَتْهُ المَلَائِكَةُ وَهُوَ قَائِمٌ يُصَلِّي فِي المِحْرَابِ: "أَنَّ اللهَ يُبَشِّرُكَ بِيَحْيَى مُصَدِّقاً بِكَلِمَةٍ مِنَ اللهِ وَسَيِّداً وَحَصُوراً وَنَبِيّاً مِنَ الصَّالِحِينَ"!',
+        c8: 'جَعَلَ اللهُ آيَةَ البِشَارَةِ أَلَّا يُكَلِّمَ زَكَرِيَّا النَّاسَ ثَلَاثَةَ أَيَّامٍ إِلَّا رَمْزاً وَإِشَارَةً، فَخَرَجَ عَلَى قَوْمِهِ يَأْمُرُهُمْ أَنْ يُسَبِّحُوا اللهَ بُكْرَةً وَعَشِيّاً.',
+        c9: 'رَبَّى زَكَرِيَّا ابْنَهُ يَحْيَى عَلَى حُبِّ الكِتَابِ وَالحِكْمَةِ وَالعِبَادَةِ مُنْذُ طُفُولَتِهِ.',
+        c10: 'لَقِيَ سَيِّدُنَا زَكَرِيَّا عَلَيْهِ السَّلَامُ رَبَّهُ شَهِيداً صَابِراً فِي سَبِيلِ الدَّعْوَةِ إِلَى الحَقِّ {VOCATIVE}.'
+      },
+      { order: 23, id: 'yahya', prophet: 'سَيِّدُنَا يَحْيَى عَلَيْهِ السَّلَامُ', title: 'النَّبِيُّ الحَكِيمُ فِي صِبَاهُ وَالبَارُّ بِوَالِدَيْهِ', icon: '📖', ambient: 'birds', moral: 'الإِقْبَالُ عَلَى العِلْمِ وَالكِتَابِ بِجِدٍّ مُنْذُ الصِّغَرِ، وَبِرُّ الوَالِدَيْنِ وَالرَّحْمَةُ بِالخَلْقِ.',
+        c1: 'وُلدَ سَيِّدُنَا يَحْيَى بْنُ زَكَرِيَّا عَلَيْهِمَا السَّلَامُ اسْتِجَابَةً لِدُعَاءِ أَبِيهِ، وَسَمَّاهُ اللهُ "يَحْيَى" وَلَمْ يَجْعَلْ لَهُ مِنْ قَبْلُ سَمِيّاً!',
+        c2: 'نَشَأَ يَحْيَى طِفْلاً ذَكِيّاً جَادّاً مُحِبّاً لِلْعِلْمِ؛ إِذَا دَعَاهُ الأَطْفَالُ لِلَّعِبِ العَابِثِ قَالَ لَهُمْ: "مَا لِلَّعِبِ خُلِقْنَا"!',
+        c3: 'نَادَاهُ اللهُ وَهُوَ صَبِيٌّ صَغِيرٌ: "يَا يَحْيَى خُذِ الكِتَابَ بِقُوَّةٍ وَآتَيْنَاهُ الحُكْمَ صَبِيّاً"، فَأَعْطَاهُ اللهُ النُّبُوَّةَ وَالفَهْمَ العَمِيقَ لِلتَّوْرَاةِ.',
+        c4: 'كَانَ يَحْيَى يَقِفُ عِنْدَ نَهْرِ الأُرْدُنِّ يَدْعُو النَّاسَ إِلَى التَّوْبَةِ الصَّادِقَةِ وَالتَّطَهُّرِ مِنَ الذُّنُوبِ وَإِطْعَامِ الجَائِعِينَ.',
+        c5: 'وَهَبَهُ اللهُ حَنَاناً وَزَكَاةً؛ فَكَانَ رَحِيماً بِالفُقَرَاءِ وَالحَيَوَانَاتِ، بَارّاً بِوَالِدَيْهِ يَخْدِمُهُمَا بِلُطْفٍ وَلَمْ يَكُنْ جَبَّاراً عَصِيّاً.',
+        c6: 'وَاجهَ يَحْيَى المَلِكَ الظَّالِمَ بِقَوْلِ الحَقِّ دُونَ خَوْفٍ أَوْ مُجَامَلَةٍ فِي دِينِ اللهِ.',
+        c7: 'أَيَّدَهُ اللهُ بِالفَصَاحَةِ وَالحِكْمَةِ الَّتِي تَهْتَزُّ لَهَا القُلُوبُ عِنْدَ سَمَاعِ مَوَاعِظِهِ.',
+        c8: 'بَشَّرَ يَحْيَى النَّاسَ بِقُدُومِ سَيِّدِنَا عِيسَى عَلَيْهِ السَّلَامُ وَكَانَ أَوَّلَ المُصَدِّقِينَ بِهِ.',
+        c9: 'سَلَّمَ اللهُ عَلَيْهِ فِي القُرْآنِ الكَرِيمِ فَقَالَ: "وَسَلَامٌ عَلَيْهِ يَوْمَ وُلِدَ وَيَوْمَ يَمُوتُ وَيَوْمَ يُبْعَثُ حَيّاً".',
+        c10: 'لَقِيَ سَيِّدُنَا يَحْيَى عَلَيْهِ السَّلَامُ رَبَّهُ شَهِيداً صَادِقاً، وَتَرَكَ لَنَا أَجْمَلَ قُدْوَةٍ فِي بِرِّ الوَالِدَيْنِ وَحُبِّ العِلْمِ {VOCATIVE}.'
+      },
+      { order: 24, id: 'isa', prophet: 'سَيِّدُنَا عِيسَى عَلَيْهِ السَّلَامُ', title: 'المَسِيحُ وَكَلِمَةُ اللهِ وَمُعْجِزَاتُ الرَّحْمَةِ', icon: '🕊️', ambient: 'birds', moral: 'الرَّحْمَةُ بِالضُّعَفَاءِ وَالمَرْضَى، وَتَطْهِيرُ القَلْبِ مِنَ الحَسَدِ، وَاليَقِينُ بِقُدْرَةِ اللهِ عَلَى كُلِّ شَيْءٍ.',
+        c1: 'أَيَّدَ اللهُ السَّيِّدَةَ مَرْيَمَ العَذْرَاءَ بِمُعْجِزَةِ وِلَادَةِ نَبِيِّهِ عِيسَى عَلَيْهِ السَّلَامُ مِنْ غَيْرِ أَبٍ فِي بَيْتَ لَحْمٍ بِفِلَسْطِينَ، وَهَزَّتْ جِذْعَ النَّخْلَةِ فَتَسَاقَطَ عَلَيْهَا رُطَباً جَنِيّاً!',
+        c2: 'تَكَلَّمَ عِيسَى فِي المَهْدِ رَضِيعاً لِيُبَرِّئَ أُمَّهُ فَقَالَ: "إِنِّي عَبْدُ اللهِ آتَانِيَ الكِتَابَ وَجَعَلَنِي نَبِيّاً وَجَعَلَنِي مُبَارَكاً أَيْنَ مَا كُنْتُ"!',
+        c3: 'أَنْزَلَ اللهُ الإِنْجِيلَ عَلَى عِيسَى عَلَيْهِ السَّلَامُ، وَأَرْسَلَهُ نَبِيّاً إِلَى بَنِي إِسْرَائِيلَ لِيَدْعُوَهُمْ إِلَى تَوْحِيدِ اللهِ وَالمَحَبَّةِ وَالرَّحْمَةِ.',
+        c4: 'بَشَّرَ عِيسَى قَوْمَهُ بِرَسُولٍ يَأْتِي مِنْ بَعْدِهِ اسْمُهُ أَحْمَدُ (سَيِّدُنَا مُحَمَّدٌ ﷺ)، وَدَعَاهُمْ إِلَى التَّوَاضُعِ وَصَفَاءِ القُلُوبِ.',
+        c5: 'صَبَرَ عِيسَى عَلَى تَكْذِيبِ المُتَكَبِّرِينَ، وَسَارَ فِي القُرَى يُدَاوِي المَرْضَى وَيُوَاسِي الفُقَرَاءَ بِتَوَاضُعٍ جَمٍّ.',
+        c6: 'وَاجهَ رِيَاءَ المُنَافِقِينَ بِالحَقِّ وَالنُّورِ، وَنَصَرَهُ الحَوَارِيُّونَ قَائِلِينَ: "نَحْنُ أَنْصَارُ اللهِ آمَنَّا بِاللهِ وَاشْهَدْ بِأَنَّا مُسْلِمُونَ".',
+        c7: 'أَيَّدَ اللهُ عِيسَى بِمُعْجِزَاتٍ بَاهِرَةٍ؛ فَكَانَ يَصْنَعُ مِنَ الطِّينِ كَهَيْئَةِ الطَّيْرِ فَيَنْفُخُ فِيهِ فَيَكُونُ طَيْراً بِإِذْنِ اللهِ، وَيَشْفِي الأَكْمَهَ وَالأَبْرَصَ وَيُحْيِي المَوْتَى بِإِذْنِ اللهِ!',
+        c8: 'دَعَا عِيسَى رَبَّهُ فَأَنْزَلَ اللهُ عَلَى الحَوَارِيِّينَ مَائِدَةً مِنَ السَّمَاءِ آيَةً وَرَحْمَةً لِلْمُؤْمِنِينَ الصَّادِقِينَ.',
+        c9: 'عَلَّمَ عِيسَى النَّاسَ أَنَّ الزُّهْدَ وَالرَّحْمَةَ وَطَاعَةَ اللهِ هِيَ طَرِيقُ النَّجَاةِ فِي الدُّنْيَا وَالآخِرَةِ.',
+        c10: 'عِنْدَمَا تَآمَرَ الظَّالِمُونَ عَلَى عِيسَى، نَجَّاهُ اللهُ وَرَفَعَهُ إِلَيْهِ فِي السَّمَاءِ سَالِماً، وَسَيَنْزِلُ فِي آخِرِ الزَّمَانِ حَكَماً عَدْلاً يَنْشُرُ السَّلَامَ فِي الأَرْضِ {VOCATIVE}.'
+      },
+      { order: 25, id: 'muhammad', prophet: 'خَاتَمُ الأَنْبِيَاءِ مُحَمَّدٌ ﷺ', title: 'رَحْمَةٌ لِلْعَالَمِينَ: مِنْ عَامِ الفِيلِ إِلَى حَجَّةِ الوَدَاعِ', category: 'ululazm', badge: 'خَاتَمُ الأَنْبِيَاءِ ﷺ', icon: '🌙', ambient: 'wind', moral: 'الصِّدْقُ وَالأَمَانَةُ وَالرَّحْمَةُ بِجَمِيعِ المَخْلُوقَاتِ، وَالثَّبَاتُ عَلَى الحَقِّ وَالتَّوَكُّلُ عَلَى اللهِ.',
+        c1: 'وُلدَ نُورُ الهُدَى وَخَاتَمُ الأَنْبِيَاءِ سَيِّدُنَا مُحَمَّدٌ ﷺ فِي مَكَّةَ المُكَرَّمَةِ عَامَ الفِيلِ يَتِيماً بَعْدَ أَنْ حَمَى اللهُ الكَعْبَةَ بِالطَّيْرِ الأَبَابِيلِ، فَكَفَلَهُ جَدُّهُ عَبْدُ المُطَّلِبِ ثُمَّ عَمُّهُ أَبُو طَالِبٍ.',
+        c2: 'نَشَأَ ﷺ فِي البَادِيَةِ عِنْدَ السَّيِّدَةِ حَلِيمَةَ السَّعْدِيَّةِ فَتَعَلَّمَ الفَصَاحَةَ، ثُمَّ رَعَى الغَنَمَ وَعَمِلَ فِي التِّجَارَةِ بِأَمَانَةٍ عَظِيمَةٍ حَتَّى لُقِّبَ بـ"الصَّادِقِ الأَمِينِ" وَتَزَوَّجَ السَّيِّدَةَ خَدِيجَةَ رَضِيَ اللهُ عَنْهَا.',
+        c3: 'فِي غَارِ حِرَاءٍ نَزَلَ عَلَيْهِ أَمِينُ الوَحْيِ جِبْرِيلُ بِأَوَّلِ آيَاتِ القُرْآنِ الكَرِيمِ: "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ"، فَبَدَأَتْ رِسَالَةُ الإِسْلَامِ رَحْمَةً لِلْعَالَمِينَ!',
+        c4: 'دَعَا النَّبِيُّ ﷺ النَّاسَ بِالحِكْمَةِ وَالمَوْعِظَةِ الحَسَنَةِ إِلَى عِبَادَةِ اللهِ الوَاحِدِ، وَإِكْرَامِ الجَارِ، وَصِلَةِ الرَّحِمِ، وَمُسَاعَدَةِ الضُّعَفَاءِ وَالمَسَاكِينِ.',
+        c5: 'صَبَرَ النَّبِيُّ ﷺ وَأَصْحَابُهُ عَلَى أَذَى قُرَيْشٍ وَحِصَارِهَا ثَلَاثَ عَشْرَةَ سَنَةً فِي مَكَّةَ دُونَ أَنْ يَتَرَاجَعُوا عَنْ دِينِهِمْ.',
+        c6: 'أَكْرَمَهُ اللهُ بِرِحْلَةِ الإِسْرَاءِ إِلَى المَسْجِدِ الأَقْصَى وَالمِعْرَاجِ إِلَى السَّمَاوَاتِ العُلَا حَيْثُ فُرِضَتِ الصَّلَوَاتُ الخَمْسُ، ثُمَّ هَاجَرَ مَعَ أَبِي بَكْرٍ الصِّدِّيقِ وَاخْتَبَآ فِي غَارِ ثَوْرٍ فَحَفِظَهُمَا اللهُ!',
+        c7: 'أَيَّدَهُ اللهُ بِالقُرْآنِ الكَرِيمِ أَعْظَمِ مُعْجِزَةٍ خَالِدَةٍ، وَبِانْشِقَاقِ القَمَرِ، وَنَبْعِ المَاءِ مِنْ بَيْنِ أَصَابِعِهِ الشَّرِيفَةِ ﷺ.',
+        c8: 'اسْتَقْبَلَهُ أَهْلُ المَدِينَةِ المُنَوَّرَةِ بِالفَرَحِ وَالنَّشِيدِ، فَبَنَى المَسْجِدَ النَّبَوِيَّ وَآخَى بَيْنَ المُهَاجِرِينَ وَالأَنْصَارِ، ثُمَّ عَادَ فَاتِحاً لِمَكَّةَ فَعَفَا عَنْ أَهْلِهَا قَائِلاً: "اذْهَبُوا فَأَنْتُمُ الطُّلَقَاءُ"!',
+        c9: 'أَرْسَى النَّبِيُّ ﷺ قَوَاعِدَ العَدْلِ وَالرَّحْمَةِ حَتَّى بِالحَيَوَانِ وَالشَّجَرِ، وَقَالَ: "الرَّاحِمُونَ يَرْحَمُهُمُ الرَّحْمَنُ، ارْحَمُوا مَنْ فِي الأَرْضِ يَرْحَمْكُمْ مَنْ فِي السَّمَاءِ".',
+        c10: 'أَتَمَّ نَبِيُّنَا مُحَمَّدٌ ﷺ الرِّسَالَةَ فِي حَجَّةِ الوَدَاعِ، ثُمَّ اخْتَارَ الرَّفِيقَ الأَعْلَى وَتُوُفِّيَ فِي المَدِينَةِ المُنَوَّرَةِ، وَتَرَكَ لَنَا القُرْآنَ وَسُنَّتَهُ نُوراً إِلَى الجَنَّةِ. صَلِّ عَلَيْهِ {VOCATIVE}!'
+      }
+    ];
+
+    const CHAPTER_LABELS_10 = [
+      'النَّسَبُ وَالمِيلَادُ',
+      'النَّشْأَةُ وَالصِّفَاتُ',
+      'البَعْثَةُ وَالوَحْيُ',
+      'الحِوَارُ وَالدَّعْوَةُ',
+      'الصَّبْرُ وَالابْتِلَاءُ',
+      'المُوَاجَهَةُ الكُبْرَى',
+      'المُعْجِزَةُ الإِلَهِيَّةُ',
+      'النَّجَاةُ وَالنَّصْرُ',
+      'مَوَاقِفُ وَعِبَرٌ',
+      'الوَفَاةُ وَالأَثَرُ'
+    ];
+
+    const CHAPTER_VISUALS_10 = [
+      { bg: 'desert_oasis', prop: 'nur_creation' },
+      { bg: 'green_hills', prop: 'sunrise_earth' },
+      { bg: 'starry_night', prop: 'nur_creation' },
+      { bg: 'palace_courtyard', prop: 'scroll_pen' },
+      { bg: 'desert_village', prop: 'sunrise_earth' },
+      { bg: 'egypt_palace', prop: 'scale_justice' },
+      { bg: 'sunny_valley', prop: 'celebration_light' },
+      { bg: 'rainbow_mountain', prop: 'dove_olive' },
+      { bg: 'green_hills', prop: 'wheat_ears' },
+      { bg: 'sunny_valley', prop: 'nur_creation' }
+    ];
+
+    REMAINING_22_PROPHETS_SPECS.forEach(p => {
+      const texts = [p.c1, p.c2, p.c3, p.c4, p.c5, p.c6, p.c7, p.c8, p.c9, p.c10];
+      const scenes = texts.map((txt, idx) => ({
+        stage: CHAPTER_LABELS_10[idx],
+        subtitle: `الفَصْلُ ${idx + 1}: ${CHAPTER_LABELS_10[idx]}`,
+        bg: CHAPTER_VISUALS_10[idx].bg,
+        prop: CHAPTER_VISUALS_10[idx].prop,
+        text: idx === 0
+          ? `أَهْلاً بِكَ {VOCATIVE}! هَيَّا نَنْتَقِلُ عَبْرَ بَوَّابَةِ الزَّمَنِ لِنَعِيشَ سِيرَةَ ${p.prophet} كَامِلَةً! ${txt}`
+          : txt
+      }));
+
+      PROPHETS_BIOGRAPHY_DATA.push({
+        order: p.order,
+        library: 'prophets',
+        id: p.id,
+        prophet: p.prophet,
+        title: p.title,
+        category: p.id === 'isa' ? 'ululazm' : 'all',
+        badge: p.badge,
+        icon: p.icon,
+        ambient: p.ambient,
+        moral: p.moral,
+        scenes
+      });
+    });
+
+    // Hydrate Prophets 1, 2, 3 chapters into scenes format as well
+    PROPHETS_BIOGRAPHY_DATA.forEach(p => {
+      if (!p.scenes && p.chapters) {
+        p.library = 'prophets';
+        p.scenes = p.chapters.map((ch, idx) => ({
+          stage: ch.stage,
+          subtitle: `الفَصْلُ ${idx + 1}: ${ch.stage}`,
+          bg: ch.bg,
+          prop: ch.prop,
+          text: ch.text
+        }));
+      }
+    });
+
+    PROPHETS_BIOGRAPHY_DATA.sort((a, b) => a.order - b.order);
+
+    // =========================================================================
+    // 2. MASSIVE LIBRARY OF 24 CHILDREN'S DAILY LIFE & MORAL STORIES
+    //    Written in clear, vocalized Classical Arabic (الفصحى الواضحة)
+    // =========================================================================
+    const KIDS_LIFE_SPECS = [
+      { order: 1, id: 'k_truth', title: 'الصِّدْقُ مَنْجَاةٌ (الكُرَةُ المَكْسُورَةُ فِي المَدْرَسَةِ)', badge: 'الصِّدْقُ', icon: '⚽',
+        moral: 'الصِّدْقُ يَهْدِي إِلَى البِرِّ وَالبِرُّ يَهْدِي إِلَى الجَنَّةِ، وَقَوْلُ الحَقِيقَةِ يُكْسِبُنَا ثِقَةَ الجَمِيعِ.',
+        s1: 'أَهْلاً بِكَ {VOCATIVE} فِي فِنَاءِ المَدْرَسَةِ الجَمِيلَةِ! أَثْنَاءَ فَتْرَةِ الاسْتِرَاحَةِ كُنْتَ تَلْعَبُ الكُرَةَ مَعَ أَصْدِقَائِكَ بِحَمَاسٍ وَسَعَادَةٍ.',
+        s2: 'فَجْأَةً رَكَلْتَ الكُرَةَ بِقُوَّةٍ فَطَارَتْ وَأَصَابَتْ زُجَاجَ نَافِذَةِ الفَصْلِ فَانْكَسَرَ! خَافَ الأَوْلَادُ وَقَالَ بَعْضُهُمْ: "هَيَّا نَهْرُبُ قَبْلَ أَنْ يَرَانَا المُعَلِّمُ!"',
+        s3: 'تَذَكَّرْتَ {VOCATIVE} حَدِيثَ النَّبِيِّ ﷺ عَنِ الصِّدْقِ، فَقُلْتَ بِشَجَاعَةٍ: "لَا، المُؤْمِنُ لَا يَكْذِبُ وَلَا يَهْرُبُ!" وَذَهَبْتَ مُبَاشَرَةً إِلَى غُرْفَةِ المُعَلِّمِ.',
+        s4: 'طَرَقْتَ البَابَ بِأَدَبٍ وَقُلْتَ: "أَنَا آسِفٌ يَا أُسْتَاذِي، لَقَدْ كَسَرْتُ الزُّجَاجَ بِالخَطَأِ أَثْنَاءَ اللَّعِبِ وَسَأُسَاهِمُ فِي إِصْلَاحِهِ مِنْ مَصْرُوفِي."',
+        s5: 'ابْتَسَمَ المُعَلِّمُ بِفَخْرٍ وَقَالَ أَمَامَ التَّلَامِيذِ: "صِدْقُكَ وَشَجَاعَتُكَ {VOCATIVE} أَغْلَى مِنْ كُلِّ زُجَاجٍ، فَقَدْ سَامَحْتُكَ لِصِدْقِكَ!"'
+      },
+      { order: 2, id: 'k_honesty', title: 'الأَمَانَةُ كَنْزٌ لَا يَفْنَى (المَحْفَظَةُ الضَّائِعَةُ)', badge: 'الأَمَانَةُ', icon: '🎒',
+        moral: 'الأَمَانَةُ صِفَةُ الأَنْبِيَاءِ وَالصَّالِحِينَ، وَاللهُ يَرَانَا فِي السِّرِّ وَالعَلَنِ وَيُبَارِكُ لِلْأَمِينِ.',
+        s1: 'فِي صَبَاحٍ مُشْرِقٍ كُنْتَ تَمْشِي {VOCATIVE} فِي طَرِيقِ المَدْرَسَةِ بِجِوَارِ الحَدِيقَةِ العَامَّةِ.',
+        s2: 'لَمَحْتَ عَلَى الرَّصِيفِ مَحْفَظَةً جِلْدِيَّةً سَقَطَتْ مِنْ أَحَدِ المَارَّةِ، وَبِدَاخِلِهَا نُقُودٌ كَثِيرَةٌ وَبِطَاقَةُ هُوِيَّةِ العَمِّ سَالِمٍ!',
+        s3: 'لَمْ تَأْخُذْ مِنْهَا شَيْئاً بَلْ حَمَلْتَهَا بِأَمَانَةٍ إِلَى مُدِيرِ المَدْرَسَةِ لِيَتَوَاصَلَ مَعَ صَاحِبِهَا فَوْراً.',
+        s4: 'حَضَرَ العَمُّ سَالِمٌ وَدَمَعَتْ عَيْنَاهُ فَرَحاً لِأَنَّ النُّقُودَ كَانَتْ لِشِرَاءِ دَوَائِهِ، فَدَعَا لَكَ بِالخَيْرِ وَالبَرَكَةِ.',
+        s5: 'كَرَّمَتْكَ المَدْرَسَةُ بِوِسَامِ الأَمَانَةِ وَعُدْتَ إِلَى البَيْتِ مَسْرُوراً بِرِضَا اللهِ عَنْكَ {VOCATIVE}!'
+      },
+      { order: 3, id: 'k_parents', title: 'بِرُّ الوَالِدَيْنِ وَطَاعَتُهُمَا (مُسَاعَدَةُ الأُمِّ وَالأَبِ)', badge: 'بِرُّ الوَالِدَيْنِ', icon: '❤️',
+        moral: 'رِضَا اللهِ فِي رِضَا الوَالِدَيْنِ، وَمُسَاعَدَةُ الأُمِّ وَالأَبِ فِي البَيْتِ تَجْلِبُ السَّعَادَةَ وَالبَرَكَةَ.',
+        s1: 'عَادَتْ أُمُّكَ مِنَ العَمَلِ مَسَاءً وَهِيَ تَشْعُرُ بِالتَّعَبِ وَالإِرْهَاقِ، بَيْنَمَا كُنْتَ {VOCATIVE} تَسْتَعِدُّ لِلَّعِبِ.',
+        s2: 'قَرَّرْتَ أَنْ تُسْعِدَ وَالِدَيْكَ؛ فَبَدَأْتَ بِتَرْتِيبِ غُرْفَتِكَ وَأَلْعَابِكَ وَسَرِيرِكَ بِهُدُوءٍ وَنِظَامٍ.',
+        s3: 'ثُمَّ أَعْدَدْتَ كُوباً مِنَ المَاءِ وَالعَصِيرِ الطَّازَجِ لِأُمِّكَ، وَسَاعَدْتَ أَبَاكَ فِي تَرْتِيبِ المَائِدَةِ.',
+        s4: 'فَرِحَتْ أُمُّكَ كَثِيراً وَقَبَّلَتْ جَبِينَكَ قَائِلَةً: "جَزَاكَ اللهُ خَيْراً {VOCATIVE}، أَنْتَ قُرَّةُ أَعْيُنِنَا!"',
+        s5: 'شَعَرْتَ بِسَعَادَةٍ غَامِرَةٍ فِي قَلْبِكَ لِأَنَّ بِرَّ الوَالِدَيْنِ مِنْ أَحَبِّ الأَعْمَالِ إِلَى اللهِ تَعَالَى.'
+      },
+      { order: 4, id: 'k_courage', title: 'الشَّجَاعَةُ وَقَوْلُ الحَقِّ (مُنَاصَرَةُ الزَّمِيلِ الجَدِيدِ)', badge: 'الشَّجَاعَةُ', icon: '🛡️',
+        moral: 'الشُّجَاعُ يَنْصُرُ الضَّعِيفَ وَيَمْنَعُ السُّخْرِيَةَ وَالتَّنَمُّرَ بِأَدَبٍ وَحِكْمَةٍ.',
+        s1: 'انْضَمَّ إِلَى فَصْلِنَا طَالِبٌ جَدِيدٌ اسْمُهُ "عُمَرُ"، وَكَانَ يَجْلِسُ وَحِيداً فِي الفِنَاءِ خَجِلاً.',
+        s2: 'أَخَذَ بَعْضُ الأَوْلَادِ يَسْخَرُونَ مِنْ نَظَّارَتِهِ الطِّبِّيَّةِ، فَحَزِنَ عُمَرُ كَثِيراً.',
+        s3: 'تَقَدَّمْتَ {VOCATIVE} بِشَجَاعَةٍ وَقُلْتَ لَهُمْ: "لَا يَجُوزُ أَنْ نَسْخَرَ مِنْ أَحَدٍ، فَكُلُّنَا إِخْوَةٌ وَأَصْدِقَاءُ!"',
+        s4: 'جَلَسْتَ بِجِوَارِ عُمَرَ وَشَارَكْتَهُ طَعَامَكَ وَلَعِبَكَ، فَاكْتَشَفْتُمْ أَنَّهُ رَسَّامٌ مَاهِرٌ وَذَكِيٌّ جِدّاً.',
+        s5: 'اعْتَذَرَ الأَوْلَادُ لِعُمَرَ وَأَصْبَحَ الجَمِيعُ أَصْدِقَاءَ مُتَحَابِّينَ بِفَضْلِ مَوْقِفِكَ الشُّجَاعِ {VOCATIVE}!'
+      },
+      { order: 5, id: 'k_teamwork', title: 'التَّعَاوُنُ وَرُوحُ الفَرِيقِ (تَجْمِيلُ حَدِيقَةِ الحَيِّ)', badge: 'التَّعَاوُنُ', icon: '🤝',
+        moral: 'يَدُ اللهِ مَعَ الجَمَاعَةِ، وَالتَّعَاوُنُ يُحَوِّلُ الأَعْمَالَ الصَّعْبَةَ إِلَى إِنْجَازٍ سَهْلٍ وَمُمْتِعٍ.',
+        s1: 'كَانَتْ حَدِيقَةُ الحَيِّ مَمْلُوءَةً بِأَوْرَاقِ الشَّجَرِ المُتَسَاقِطَةِ وَبَعْضِ المُهْمَلَاتِ.',
+        s2: 'اقْتَرَحْتَ {VOCATIVE} عَلَى أَصْدِقَائِكَ أَنْ تَتَعَاوَنُوا مَعاً لِتَنْظِيفِهَا وَزِرَاعَةِ الزُّهُورِ فِيهَا.',
+        s3: 'قَسَّمْتُمُ العَمَلَ بَيْنَكُمْ: فَرِيقٌ يَجْمَعُ الأَوْرَاقَ، وَفَرِيقٌ يَزْرَعُ الشَّتْلَاتِ، وَفَرِيقٌ يَسْقِيهَا بِالمَاءِ.',
+        s4: 'فِي سَاعَةٍ وَاحِدَةٍ فَقَطْ تَحَوَّلَتِ الحَدِيقَةُ إِلَى جَنَّةٍ خَضْرَاءَ تَفُوحُ بِعِطْرِ الزُّهُورِ!',
+        s5: 'شَكَرَكُمْ أَهْلُ الحَيِّ جَمِيعاً وَتَعَلَّمْتُمْ أَنَّ التَّعَاوُنَ يَصْنَعُ المُعْجِزَاتِ {VOCATIVE}.'
+      },
+      { order: 6, id: 'k_animals', title: 'الرِّفْقُ بِالحَيَوَانِ وَالرَّحْمَةُ (إِنْقَاذُ القِطَّةِ العَطْشَى)', badge: 'الرَّحْمَةُ', icon: '🐱',
+        moral: 'الرَّاحِمُونَ يَرْحَمُهُمُ الرَّحْمَنُ، وَالرِّفْقُ بِالحَيَوَانِ سَبَبٌ لِدُخُولِ الجَنَّةِ.',
+        s1: 'فِي يَوْمٍ حَارٍّ سَمِعْتَ {VOCATIVE} صَوْتَ مُوَاءٍ ضَعِيفٍ تَحْتَ شَجَرَةٍ فِي الشَّارِعِ.',
+        s2: 'اقْتَرَبْتَ بِهُدُوءٍ فَوَجَدْتَ قِطَّةً صَغِيرَةً تَلْهَثُ مِنْ شِدَّةِ العَطَشِ وَالجُوعِ.',
+        s3: 'أَسْرَعْتَ إِلَى المَنْزِلِ وَأَحْضَرْتَ لَهَا إِنَاءً نَظِيفاً مَمْلُوءاً بِالمَاءِ البَارِدِ وَبَعْضَ الطَّعَامِ.',
+        s4: 'شَرِبَتِ القِطَّةُ الصَّغِيرَةُ حَتَّى ارْتَوَتْ وَتَمَسَّحَتْ بِقَدَمَيْكَ شَاكِرَةً لَطَافَتَكَ وَرَحْمَتَكَ.',
+        s5: 'تَذَكَّرْتَ قِصَّةَ الرَّجُلِ الَّذِي سَقَى كَلْباً فَغَفَرَ اللهُ لَهُ، وَفَرِحْتَ بِأَجْرِ الرَّحْمَةِ {VOCATIVE}!'
+      },
+      { order: 7, id: 'k_neighbor', title: 'احْتِرَامُ الجَارِ وَكِبَارِ السِّنِّ (مُسَاعَدَةُ العَمِّ إِبْرَاهِيمَ)', badge: 'حَقُّ الجَارِ', icon: '👴',
+        moral: 'مَا زَالَ جِبْرِيلُ يُوصِي بِالجَارِ، وَتَوْقِيرُ الكَبِيرِ وَمُسَاعَدَتُهُ مِنْ أَجْمَلِ الأَخْلَاقِ الإِسْلَامِيَّةِ.',
+        s1: 'رَأَيْتَ {VOCATIVE} جَارَكُمُ المُسِنَّ العَمَّ إِبْرَاهِيمَ عَائِداً مِنَ السُّوقِ يَحْمِلُ أَكْيَاساً ثَقِيلَةً.',
+        s2: 'أَسْرَعْتَ إِلَيْهِ وَأَلْقَيْتَ السَّلَامَ بِابْتِسَامَةٍ: "السَّلَامُ عَلَيْكُمْ يَا عَمِّي، اسْمَحْ لِي أَنْ أَحْمِلَهَا عَنْكَ!"',
+        s3: 'حَمَلْتَ الأَكْيَاسَ بِخِفَّةٍ وَنَشَاطٍ حَتَّى أَوْصَلْتَهَا إِلَى بَابِ مَنْزِلِهِ بِأَمَانٍ.',
+        s4: 'فَرِحَ العَمُّ إِبْرَاهِيمُ بِأَدَبِكَ وَرَفَعَ يَدَيْهِ يَدْعُو لَكَ بِالتَّوْفِيقِ وَالنَّجَاحِ فِي دِرَاسَتِكَ.',
+        s5: 'تَعَلَّمْتَ أَنَّ احْتِرَامَ الكِبَارِ وَالإِحْسَانَ لِلْجَارِ يَمْلَآنِ الحَيَّ مَحَبَّةً وَسَلَاماً {VOCATIVE}.'
+      },
+      { order: 8, id: 'k_clean', title: 'الحِفَاظُ عَلَى النَّظَافَةِ وَالبِيئَةِ (حِمَايَةُ النَّهْرِ)', badge: 'النَّظَافَةُ', icon: '🌍',
+        moral: 'النَّظَافَةُ مِنَ الإِيمَانِ، وَإِمَاطَةُ الأَذَى عَنِ الطَّرِيقِ صَدَقَةٌ يُحِبُّهَا اللهُ تَعَالَى.',
+        s1: 'ذَهَبْتَ {VOCATIVE} فِي رِحْلَةٍ عَائِلِيَّةٍ إِلَى شَاطِئِ النَّهْرِ الجَمِيلِ لِلِاسْتِمْتَاعِ بِالطَّبِيعَةِ.',
+        s2: 'رَأَيْتَ بَعْضَ الزُّجَاجَاتِ البِلَاسْتِيكِيَّةِ مُلْقَاةً قُرْبَ المَاءِ تُؤْذِي الأَسْمَاكَ وَالطُّيُورَ.',
+        s3: 'أَحْضَرْتَ كِيساً وَجَمَعْتَ المُهْمَلَاتِ وَوَضَعْتَهَا فِي سَلَّةِ المُهْمَلَاتِ المُخَصَّصَةِ لَهَا.',
+        s4: 'شَاهَدَكَ الأَطْفَالُ فِي المَكَانِ فَقَلَّدُوكَ وَنَظَّفُوا الشَّاطِئَ كُلَّهُ بِحَمَاسٍ وَسُرُورٍ!',
+        s5: 'أَصْبَحَ النَّهْرُ صَافِياً نَقِيّاً، وَنِلْتَ أَجْرَ إِمَاطَةِ الأَذَى وَحِمَايَةِ البِيئَةِ {VOCATIVE}.'
+      },
+      { order: 9, id: 'k_study', title: 'تَنْظِيمُ الوَقْتِ وَالاجْتِهَادُ (النَّجَاحُ بَعْدَ المُثَابَرَةِ)', badge: 'الاجْتِهَادُ', icon: '📚',
+        moral: 'مَنْ جَدَّ وَجَدَ، وَتَنْظِيمُ الوَقْتِ بَيْنَ الصَّلَاةِ وَالمُذَاكَرَةِ وَاللَّعِبِ هُوَ سِرُّ التَّفَوُّقِ.',
+        s1: 'اقْتَرَبَ مَوْعِدُ اخْتِبَارَاتِ نِهَايَةِ الفَصْلِ الدِّرَاسِيِّ، فَقَرَّرْتَ {VOCATIVE} أَنْ تَضَعَ جَدْوَلاً مُنَظَّماً.',
+        s2: 'بَدَأْتَ كُلَّ يَوْمٍ بِالصَّلَاةِ ثُمَّ مُرَاجَعَةِ دُرُوسِكَ بِتَرْكِيزٍ وَنَشَاطٍ دُونَ تَأْجِيلٍ.',
+        s3: 'بَعْدَ إِنْهَاءِ وَاجِبَاتِكَ كُنْتَ تَلْعَبُ وَتَمْرَحُ بِرَاحَةِ بَالٍ ثُمَّ تَنَامُ مُبَكِّراً.',
+        s4: 'فِي يَوْمِ الاخْتِبَارِ أَجَبْتَ عَنْ جَمِيعِ الأَسْئِلَةِ بِثِقَةٍ وَسُهُولَةٍ تَامَّةٍ!',
+        s5: 'حَصَلْتَ عَلَى المَرْكَزِ الأَوَّلِ وَفَرِحَ وَالِدَاكَ بِتَفَوُّقِكَ {VOCATIVE}!'
+      },
+      { order: 10, id: 'k_contentment', title: 'القَنَاعَةُ وَالرِّضَا وَعَدَمُ الطَّمَعِ (قِصَّةُ الحَلْوَى)', badge: 'القَنَاعَةُ', icon: '🍬',
+        moral: 'القَنَاعَةُ كَنْزٌ لَا يَفْنَى، وَمُشَارَكَةُ النِّعَمِ مَعَ الإِخْوَةِ تَزِيدُ المَحَبَّةَ وَالبَرَكَةَ.',
+        s1: 'أَحْضَرَ وَالِدُكَ عُلْبَةَ حَلْوَى لَذِيذَةً لِتَقْسِمَهَا بَيْنَكَ وَبَيْنَ أُخْتِكَ الصَّغِيرَةِ.',
+        s2: 'حَدَّثَتْكَ نَفْسُكَ أَنْ تَأْخُذَ القِطَعَ الكَبِيرَةَ كُلَّهَا، لَكِنَّكَ تَذَكَّرْتَ أَنَّ المُؤْمِنَ يُحِبُّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ.',
+        s3: 'قَسَمْتَ الحَلْوَى بِالتَّسَاوِي وَأَعْطَيْتَ أُخْتَكَ أَجْمَلَ قِطْعَةٍ بِابْتِسَامَةٍ رَقِيقَةٍ.',
+        s4: 'فَرِحَتْ أُخْتُكَ كَثِيراً وَشَارَكَتْكَ أَلْعَابَهَا المُفَضَّلَةَ بِكُلِّ حُبٍّ.',
+        s5: 'عَلِمْتَ أَنَّ الرِّضَا وَالقَنَاعَةَ يَمْلَآنِ القَلْبَ غِنىً وَسَعَادَةً {VOCATIVE}.'
+      },
+      { order: 11, id: 'k_forgive', title: 'الاعْتِذَارُ وَالتَّسَامُحُ (صُلْحُ الصَّدِيقَيْنِ)', badge: 'التَّسَامُحُ', icon: '🕊️',
+        moral: 'خَيْرُ المُتَخَاصِمَيْنِ الَّذِي يَبْدَأُ بِالسَّلَامِ، وَالتَّسَامُحُ يُقَوِّي الصَّدَاقَةَ.',
+        s1: 'حَدَثَ خِلَافٌ بَسِيطٌ بَيْنَكَ وَبَيْنَ صَدِيقِكَ المُفَضَّلِ يُوسُفَ بِسَبَبِ سُوءِ فَهْمٍ فِي الفَصْلِ.',
+        s2: 'لَمْ تَتْرُكِ الخِصَامَ يَطُولُ، بَلْ تَذَكَّرْتَ أَنَّ المُسْلِمَ لَا يَهْجُرُ أَخَاهُ فَوْقَ ثَلَاثِ لَيَالٍ.',
+        s3: 'تَقَدَّمْتَ {VOCATIVE} إِلَيْهِ وَقُلْتَ بِابْتِسَامَةٍ: "السَّلَامُ عَلَيْكَ يَا صَدِيقِي، أَنَا آسِفٌ إِنْ كُنْتُ قَدْ أَغْضَبْتُكَ."',
+        s4: 'فَرِحَ يُوسُفُ وَاعْتَذَرَ هُوَ أَيْضاً، وَعَادَتْ صَدَاقَتُكُمَا أَقْوَى وَأَجْمَلَ مِمَّا كَانَتْ!',
+        s5: 'نِلْتَ أَجْرَ المَبْدَأِ بِالسَّلَامِ وَالتَّسَامُحِ الكَرِيمِ {VOCATIVE}.'
+      },
+      { order: 12, id: 'k_tongue', title: 'حِفْظُ اللِّسَانِ وَالكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ', badge: 'حِفْظُ اللِّسَانِ', icon: '💬',
+        moral: 'الكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ، وَالمُسْلِمُ يَحْفَظُ لِسَانَهُ عَنِ الغِيبَةِ وَالنَّمِيمَةِ وَالأَذَى.',
+        s1: 'فِي فِنَاءِ المَدْرَسَةِ بَدَأَ بَعْضُ الأَوْلَادِ يَتَحَدَّثُونَ بِسُوءٍ عَنْ زَمِيلٍ غَائِبٍ.',
+        s2: 'تَذَكَّرْتَ {VOCATIVE} قَوْلَ اللهِ تَعَالَى عَنِ اجْتِنَابِ الغِيبَةِ وَذِكْرِ النَّاسِ بِمَا يَكْرَهُونَ.',
+        s3: 'قُلْتَ لَهُمْ بِلُطْفٍ: "هَيَّا نَذْكُرُ صِفَاتِهِ الجَمِيلَةَ وَنَدْعُو لَهُ بِالشِّفَاءِ وَالعَافِيَةِ!"',
+        s4: 'خَجِلَ الأَوْلَادُ مِنْ خَطَئِهِمْ وَأَثْنَوْا عَلَى زَمِيلِهِمُ الغَائِبِ وَزَارُوهُ لِلِاطْمِئْنَانِ عَلَيْهِ.',
+        s5: 'حَفِظْتَ لِسَانَكَ وَنَشَرْتَ الكَلِمَةَ الطَّيِّبَةَ الَّتِي تُرْضِي اللهَ {VOCATIVE}.'
+      },
+      { order: 13, id: 'k_excellence', title: 'إِتْقَانُ العَمَلِ وَالإِخْلَاصُ فِيهِ (مَشْرُوعُ العُلُومِ)', badge: 'الإِتْقَانُ', icon: '🔬',
+        moral: 'إِنَّ اللهَ يُحِبُّ إِذَا عَمِلَ أَحَدُكُمْ عَمَلاً أَنْ يُتْقِنَهُ وَيُخْلِصَ فِيهِ.',
+        s1: 'طَلَبَ مُعَلِّمُ العُلُومِ مِنْ كُلِّ تِلْمِيذٍ صُنْعَ نَمُوذَجٍ مُبْتَكَرٍ لِلْمَجْمُوعَةِ الشَّمْسِيَّةِ.',
+        s2: 'لَمْ تَتَعَجَّلْ {VOCATIVE} فِي صُنْعِهِ، بَلْ بَحَثْتَ وَقَرَأْتَ وَرَسَمْتَ الكَوَاكِبَ بِدِقَّةٍ وَأَلْوَانٍ زَاهِيَةٍ.',
+        s3: 'أَخْلَصْتَ فِي عَمَلِكَ وَتَأَكَّدْتَ مِنْ كُلِّ تَفْصِيلٍ حَتَّى أَصْبَحَ النَّمُوذَجُ رَائِعاً.',
+        s4: 'أُعْجِبَ المُعَلِّمُ وَالجَمِيعُ بِإِتْقَانِكَ وَعُرِضَ مَشْرُوعُكَ فِي مَعْرِضِ المَدْرَسَةِ السَّنَوِيِّ!',
+        s5: 'تَعَلَّمْتَ أَنَّ الإِتْقَانَ يَرْفَعُ صَاحِبَهُ فِي كُلِّ مَجَالٍ {VOCATIVE}.'
+      },
+      { order: 14, id: 'k_altruism', title: 'الإِيثَارُ وَمُسَاعَدَةُ المُحْتَاجِينَ (شِتَاءٌ دَافِئٌ)', badge: 'الإِيثَارُ', icon: '🧥',
+        moral: 'وَيُؤْثِرُونَ عَلَى أَنْفُسِهِمْ وَلَوْ كَانَ بِهِمْ خَصَاصَةٌ، وَالعَطَاءُ يَمْلَأُ القَلْبَ بَهْجَةً.',
+        s1: 'فِي يَوْمٍ شَتَوِيٍّ بَارِدٍ كُنْتَ تَرْتَدِي مِعْطَفاً دَافِئاً وَتَحْمِلُ كَعْكَةً لَذِيذَةً.',
+        s2: 'رَأَيْتَ طِفْلاً فَقِيراً يَرْتَجِفُ مِنَ البَرْدِ وَلَيْسَ مَعَهُ طَعَامٌ.',
+        s3: 'آثَرْتَهُ عَلَى نَفْسِكَ {VOCATIVE} فَأَعْطَيْتَهُ الكَعْكَةَ وَأَحْضَرْتَ لَهُ مِعْطَفَكَ الإِضَافِيَّ الجَدِيدَ.',
+        s4: 'ابْتَسَمَ الطِّفْلُ بِسَعَادَةٍ وَشَعَرَ بِالدِّفْءِ وَالأَمَانِ بِفَضْلِ كَرَمِكَ.',
+        s5: 'أَدْخَلْتَ السُّرُورَ عَلَى قَلْبِ مُسْلِمٍ وَنِلْتَ أَجْرَ الإِيثَارِ العَظِيمِ {VOCATIVE}.'
+      },
+      { order: 15, id: 'k_patience', title: 'الصَّبْرُ وَعَدَمُ التَّسَرُّعِ (زِرَاعَةُ البَذْرَةِ)', badge: 'الصَّبْرُ', icon: '🌱',
+        moral: 'كُلُّ شَيْءٍ جَمِيلٍ يَحْتَاجُ إِلَى صَبْرٍ وَرِعَايَةٍ، وَالعَجَلَةُ لَا تَأْتِي بِخَيْرٍ.',
+        s1: 'أَعْطَاكَ جَدُّكَ بَذْرَةَ طَمَاطِمَ صَغِيرَةً لِتَزْرَعَهَا فِي أَصِيصٍ بِشُرْفَةِ المَنْزِلِ.',
+        s2: 'سَقَيْتَهَا بِالمَاءِ وَانْتَظَرْتَ يَوْماً وَيَوْمَيْنِ فَلَمْ تَظْهَرْ بَعْدُ، فَكَادَ اليَأْسُ يُصِيبُكَ.',
+        s3: 'قَالَ لَكَ جَدُّكَ: "اصْبِرْ {VOCATIVE}، فَالنَّبْتَةُ تَنْمُو تَحْتَ التُّرَابِ أَوَّلاً ثُمَّ تَخْرُجُ لِلنُّورِ!"',
+        s4: 'وَاظَبْتَ عَلَى سَقْيِهَا بِصَبْرٍ كُلَّ صَبَاحٍ حَتَّى نَمَتْ وَأَزْهَرَتْ وَأَثْمَرَتْ طَمَاطِمَ حَمْرَاءَ لَذِيذَةً!',
+        s5: 'تَعَلَّمْتَ أَنَّ الصَّبْرَ وَالمُثَابَرَةَ يُثْمِرَانِ أَجْمَلَ النَّتَائِجِ {VOCATIVE}.'
+      },
+      { order: 16, id: 'k_permission', title: 'الاسْتِئْذَانُ وَآدَابُ الزِّيَارَةِ وَالمَنْزِلِ', badge: 'الاسْتِئْذَانُ', icon: '🚪',
+        moral: 'الاسْتِئْذَانُ ثَلَاثاً قَبْلَ الدُّخُولِ مِنْ آدَابِ الإِسْلَامِ الرَّفِيعَةِ الَّتِي تَحْفَظُ الخُصُوصِيَّةَ.',
+        s1: 'أَرَدْتَ {VOCATIVE} أَنْ تَدْخُلَ غُرْفَةَ وَالِدَيْكَ أَوْ غُرْفَةَ أَخِيكَ الكَبِيرِ لِتَسْأَلَهُ عَنْ شَيْءٍ.',
+        s2: 'تَذَكَّرْتَ أَدَبَ الاسْتِئْذَانِ؛ فَطَرَقْتَ البَابَ بِرِفْقٍ ثَلَاثَ مَرَّاتٍ وَوَقَفْتَ بِجَانِبِ البَابِ.',
+        s3: 'لَمَّا أَذِنَ لَكَ وَالِدُكَ بِالدُّخُولِ دَخَلْتَ وَأَلْقَيْتَ السَّلَامَ بِأَدَبٍ وَاحْتِرَامٍ.',
+        s4: 'أُعْجِبَ وَالِدُكَ بِالتِزَامِكَ بِآدَابِ القُرْآنِ وَالسُّنَّةِ فِي الاسْتِئْذَانِ.',
+        s5: 'أَصْبَحَ الاسْتِئْذَانُ عَادَةً جَمِيلَةً تُمَيِّزُ أَخْلَاقَكَ الرَّفِيعَةَ {VOCATIVE}.'
+      },
+      { order: 17, id: 'k_gratitude', title: 'الشُّكْرُ وَالحَمْدُ عَلَى نِعَمِ اللهِ الكَثِيرَةِ', badge: 'الشُّكْرُ', icon: '🙌',
+        moral: 'لَئِنْ شَكَرْتُمْ لَأَزِيدَنَّكُمْ، وَتَذَكُّرُ نِعَمِ اللهِ يَجْعَلُنَا سُعَدَاءَ رَاضِينَ دَائِماً.',
+        s1: 'جَلَسْتَ {VOCATIVE} تَتَأَمَّلُ نِعَمَ اللهِ عَلَيْكَ: نِعْمَةَ البَصَرِ وَالسَّمْعِ وَالمَشْيِ وَالأُسْرَةِ المُحِبَّةِ.',
+        s2: 'شَعَرْتَ بِقِيمَةِ هَذِهِ النِّعَمِ العَظِيمَةِ الَّتِي لَا تُقَدَّرُ بِثَمَنٍ.',
+        s3: 'قُلْتَ مِنْ قَلْبِكَ: "الحَمْدُ لِلَّهِ رَبِّ العَالَمِينَ عَلَى كُلِّ نِعْمَةٍ أَنْعَمَ بِهَا عَلَيَّ!"',
+        s4: 'عَاهَدْتَ اللهَ أَنْ تَسْتَخْدِمَ عَيْنَيْكَ فِي القِرَاءَةِ النَّافِعَةِ، وَيَدَيْكَ فِي الخَيْرِ وَالمُسَاعَدَةِ.',
+        s5: 'بَارَكَ اللهُ لَكَ فِي صِحَّتِكَ وَعِلْمِكَ بِشُكْرِكَ الدَّائِمِ {VOCATIVE}.'
+      },
+      { order: 18, id: 'k_promise', title: 'الوَفَاءُ بِالوَعْدِ وَالالْتِزَامُ بِالمَوَاعِيدِ', badge: 'الوَفَاءُ', icon: '⏱️',
+        moral: 'المُؤْمِنُ يُوفِي بِوَعْدِهِ وَلَا يُخْلِفُ مَوْعِدَهُ، فَالوَعْدُ دَيْنٌ وَأَمَانَةٌ.',
+        s1: 'وَعَدْتَ {VOCATIVE} صَدِيقَكَ أَنْ تُعِيدَ لَهُ كِتَابَهُ الَّذِي اسْتَعَرْتَهُ مِنْهُ فِي السَّاعَةِ الرَّابِعَةِ عَصْراً.',
+        s2: 'رَغْمَ انْشِغَالِكَ بِمُشَاهَدَةِ بَرْنَامَجٍ مُمْتِعٍ، نَظَرْتَ إِلَى السَّاعَةِ فَوَجَدْتَ المَوْعِدَ قَدِ اقْتَرَبَ.',
+        s3: 'أَغْلَقْتَ التِّلْفَازَ فَوْراً وَحَمَلْتَ الكِتَابَ نَظِيفاً مُرَتَّباً وَذَهَبْتَ فِي المَوْعِدِ تَمَاماً!',
+        s4: 'فَرِحَ صَدِيقُكَ بِدِقَّتِكَ وَوَفَائِكَ بِوَعْدِكَ وَقَالَ: "أَنْتَ صَدِيقٌ يُعْتَمَدُ عَلَيْهِ دَائِماً!"',
+        s5: 'نِلْتَ ثِقَةَ الجَمِيعِ بِالتِزَامِكَ بِمَوَاعِيدِكَ {VOCATIVE}.'
+      },
+      { order: 19, id: 'k_humility', title: 'التَّوَاضُعُ وَعَدَمُ التَّكَبُّرِ عَلَى الأَصْدِقَاءِ', badge: 'التَّوَاضُعُ', icon: '🌷',
+        moral: 'مَنْ تَوَاضَعَ لِلَّهِ رَفَعَهُ، وَالتَّكَبُّرُ يُبْعِدُ القُلُوبَ بَيْنَمَا التَّوَاضُعُ يَجْمَعُهَا.',
+        s1: 'فُزْتَ {VOCATIVE} بِالمَرْكَزِ الأَوَّلِ فِي مُسَابَقَةِ حِفْظِ القُرْآنِ الكَرِيمِ وَالإِلْقَاءِ.',
+        s2: 'بَدَلاً مِنَ التَّفَاخُرِ أَمَامَ زُمَلَائِكَ، شَجَّعْتَهُمْ وَقُلْتَ: "كُلُّكُمْ رَائِعُونَ وَمُجْتَهِدُونَ!"',
+        s3: 'سَاعَدْتَ زَمِيلَكَ الَّذِي لَمْ يَفُزْ عَلَى تَحْسِينِ تِلَاوَتِهِ وَمُرَاجَعَةِ السُّوَرِ مَعَهُ.',
+        s4: 'أَحَبَّكَ جَمِيعُ طُلَّابِ المَدْرَسَةِ لِتَوَاضُعِكَ وَلُطْفِكَ مَعَهُمْ.',
+        s5: 'رَفَعَ اللهُ قَدْرَكَ فِي قُلُوبِ النَّاسِ بِتَوَاضُعِكَ الجَمِيلِ {VOCATIVE}.'
+      },
+      { order: 20, id: 'k_anger', title: 'التَّحَكُّمُ فِي الغَضَبِ وَالهُدُوءُ (كَيْفَ نُطْفِئُ الغَضَبَ)', badge: 'الحِلْمُ', icon: '🧊',
+        moral: 'لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الغَضَبِ.',
+        s1: 'أَثْنَاءَ بِنَاءِ بُرْجٍ كَبِيرٍ مِنَ المُكَعَّبَاتِ، مَرَّ أَخُوكَ الصَّغِيرُ بِسُرْعَةٍ فَأَسْقَطَهُ بِدُونِ قَصْدٍ!',
+        s2: 'شَعَرْتَ {VOCATIVE} بِغَضَبٍ شَدِيدٍ فِي البِدَايَةِ، لَكِنَّكَ تَذَكَّرْتَ وَصِيَّةَ النَّبِيِّ ﷺ: "لَا تَغْضَبْ!"',
+        s3: 'اسْتَعَذْتَ بِاللهِ مِنَ الشَّيْطَانِ، وَتَنَفَّسْتَ بِهُدُوءٍ وَجَلَسْتَ قَلِيلاً حَتَّى ذَهَبَ الغَضَبُ.',
+        s4: 'ابْتَسَمْتَ لِأَخِيكَ الصَّغِيرِ وَقُلْتَ: "لَا بَأْسَ يَا حَبِيبِي، هَيَّا نَبْنِهِ مَعاً مِنْ جَدِيدٍ!"',
+        s5: 'أَثْبَتَّ أَنَّكَ بَطَلٌ قَوِيٌّ يَمْلِكُ نَفْسَهُ عِنْدَ الغَضَبِ {VOCATIVE}!'
+      },
+      { order: 21, id: 'k_reading', title: 'حُبُّ القِرَاءَةِ وَطَلَبُ العِلْمِ (مَكْتَبَةُ الجَدِّ)', badge: 'حُبُّ العِلْمِ', icon: '📖',
+        moral: 'اقْرَأْ أَوَّلُ كَلِمَةٍ نَزَلَتْ مِنَ السَّمَاءِ، وَالقِرَاءَةُ تَفْتَحُ لَنَا أَبْوَابَ المَعْرِفَةِ وَالحِكْمَةِ.',
+        s1: 'دَخَلْتَ {VOCATIVE} مَكْتَبَةَ جَدِّكَ المَلِيئَةَ بِالكُتُبِ المُصَوَّرَةِ وَالمَوْسُوعَاتِ الشَّيِّقَةِ.',
+        s2: 'اخْتَرْتَ كِتَاباً عَنْ عَجَائِبِ الفَضَاءِ وَالكَوَاكِبِ وَالنُّجُومِ الَّتِي خَلَقَهَا اللهُ.',
+        s3: 'قَرَأْتَ بِشَغَفٍ وَاكْتَشَفْتَ مَعْلُومَاتٍ مُدْهِشَةً عَنِ الشَّمْسِ وَالقَمَرِ وَالمَجَرَّاتِ.',
+        s4: 'شَارَكْتَ مَا قَرَأْتَهُ مَعَ زُمَلَائِكَ فِي الإِذَاعَةِ المَدْرَسِيَّةِ فَأُعْجِبُوا بِثَقَافَتِكَ.',
+        s5: 'أَصْبَحَ الكِتَابُ خَيْرَ جَلِيسٍ وَصَدِيقٍ لَكَ كُلَّ يَوْمٍ {VOCATIVE}.'
+      },
+      { order: 22, id: 'k_water', title: 'تَرْشِيدُ المَاءِ وَالكَهْرَبَاءِ (حُمَاةُ النِّعَمِ)', badge: 'حِفْظُ النِّعَمِ', icon: '💧',
+        moral: 'وَلَا تُسْرِفُوا إِنَّهُ لَا يُحِبُّ المُسْرِفِينَ، وَالحِفَاظُ عَلَى المَاءِ وَالكَهْرَبَاءِ شُكْرٌ لِلَّهِ.',
+        s1: 'لَاحَظْتَ {VOCATIVE} أَنَّ صُنْبُورَ المَاءِ يَقْطُرُ وَأَنْوَارَ الغُرَفِ الفَارِغَةِ مُضَاءَةٌ فِي البَيْتِ.',
+        s2: 'قُمْتَ بِإِحْكَامِ إِغْلَاقِ الصُّنْبُورِ وَإِطْفَاءِ الأَنْوَارِ الزَّائِدَةِ بِحِرْصٍ وَذَكَاءٍ.',
+        s3: 'أَثْنَاءَ الوُضُوءِ اسْتَخْدَمْتَ مَاءً قَلِيلاً مُنْتَظِماً اقْتِدَاءً بِسُنَّةِ نَبِيِّنَا مُحَمَّدٍ ﷺ.',
+        s4: 'شَكَرَكَ وَالِدُكَ عَلَى وَعْيِكَ الكَبِيرِ وَحِرْصِكَ عَلَى حِفْظِ نِعَمِ اللهِ.',
+        s5: 'أَصْبَحْتَ قُدْوَةً لِأُسْرَتِكَ فِي حِمَايَةِ المَوَارِدِ وَعَدَمِ الإِسْرَافِ {VOCATIVE}.'
+      },
+      { order: 23, id: 'k_food', title: 'آدَابُ الطَّعَامِ وَالشَّرَابِ (التَّسْمِيَةُ وَالأَكْلُ بِاليَمِينِ)', badge: 'آدَابُ الطَّعَامِ', icon: '🍽️',
+        moral: 'يَا غُلَامُ سَمِّ اللهَ وَكُلْ بِيَمِينِكَ وَكُلْ مِمَّا يَلِيكَ، وَلَا نَعِيبُ طَعَاماً قَطُّ.',
+        s1: 'اجْتَمَعَتِ الأُسْرَةُ حَوْلَ مَائِدَةِ الغَدَاءِ بَعْدَ غَسْلِ الأَيْدِي بِالمَاءِ وَالصَّابُونِ.',
+        s2: 'بَدَأْتَ {VOCATIVE} بِقَوْلِ: "بِسْمِ اللهِ"، وَأَكَلْتَ بِيَدِكَ اليُمْنَى مِمَّا يَلِيكَ بِأَدَبٍ.',
+        s3: 'لَمْ تَعِبْ أَيَّ صِنْفٍ مِنَ الطَّعَامِ وَلَمْ تَمْلَأْ طَبَقَكَ بِأَكْثَرَ مِنْ حَاجَتِكَ حَتَّى لَا يُرْمَى شَيْءٌ.',
+        s4: 'بَعْدَ الِانْتِهَاءِ قُلْتَ: "الحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ".',
+        s5: 'بَارَكَ اللهُ لَكُمْ فِي الطَّعَامِ وَالصِّحَّةِ بِالتِزَامِكُمْ بِسُنَّةِ النَّبِيِّ ﷺ {VOCATIVE}.'
+      },
+      { order: 24, id: 'k_dua', title: 'الدُّعَاءُ وَالتَّوَكُّلُ عَلَى اللهِ (الاسْتِعْدَادُ بِثِقَةٍ)', badge: 'التَّوَكُّلُ', icon: '🤲',
+        moral: 'الأَخْذُ بِالأَسْبَابِ مَعَ التَّوَكُّلِ عَلَى اللهِ وَالدُّعَاءِ يُحَقِّقُ النَّجَاحَ وَالطُّمَأْنِينَةَ.',
+        s1: 'قَبْلَ دُخُولِ مُسَابَقَةِ القِرَاءَةِ الكُبْرَى شَعَرْتَ {VOCATIVE} بِبَعْضِ القَلَقِ وَالتَّوَتُّرِ.',
+        s2: 'تَذَكَّرْتَ أَنَّكَ قَدِ اجْتَهَدْتَ وَتَدَرَّبْتَ جَيِّداً، فَرَفَعْتَ يَدَيْكَ تَدْعُو اللهَ: "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي".',
+        s3: 'نَزَلَتِ السَّكِينَةُ وَالطُّمَأْنِينَةُ فِي قَلْبِكَ، وَوَقَفْتَ عَلَى المِنَصَّةِ تَقْرَأُ بِصَوْتٍ وَاضِحٍ وَثِقَةٍ!',
+        s4: 'صَفَّقَتْ لَكَ لَجْنَةُ التَّحْكِيمِ وَالجُمْهُورُ بِإِعْجَابٍ كَبِيرٍ.',
+        s5: 'تَعَلَّمْتَ أَنَّ مَنْ يَتَوَكَّلْ عَلَى اللهِ فَهُوَ حَسْبُهُ وَنِعْمَ الوَكِيلُ {VOCATIVE}!'
+      }
+    ];
+
+    const KIDS_LIFE_DATA = KIDS_LIFE_SPECS.map(k => ({
+      order: k.order,
+      library: 'kids_life',
+      id: k.id,
+      prophet: k.title.split('(')[0].trim(),
+      title: k.title,
+      category: 'kids',
+      badge: k.badge,
+      icon: k.icon,
+      ambient: 'birds',
+      moral: k.moral,
+      scenes: [
+        { stage: 'المَشْهَدُ الأَوَّلُ', subtitle: 'الفَصْلُ 1: بِدَايَةُ المَوْقِفِ فِي الحَيَاةِ اليَوْمِيَّةِ', bg: 'kids_street', prop: 'nur_creation', text: k.s1 },
+        { stage: 'التَّحَدِّي', subtitle: 'الفَصْلُ 2: المَوْقِفُ وَالاخْتِبَارُ الخُلُقِيُّ', bg: 'kids_classroom', prop: 'school_board', text: k.s2 },
+        { stage: 'القَرَارُ الصَّحِيحُ', subtitle: 'الفَصْلُ 3: التَّصَرُّفُ الحَكِيمُ بِأَخْلَاقِ الإِسْلَامِ', bg: 'kids_park', prop: 'nur_creation', text: k.s3 },
+        { stage: 'الأَثَرُ الجَمِيلُ', subtitle: 'الفَصْلُ 4: نَتِيجَةُ الخَيْرِ وَفَرْحَةُ الجَمِيعِ', bg: 'kids_park', prop: 'celebration_light', text: k.s4 },
+        { stage: 'الحِكْمَةُ وَالفَوْزُ', subtitle: 'الفَصْلُ 5: الدَّرْسُ الخَالِدُ وَفَخْرُ الأُسْرَةِ', bg: 'kids_classroom', prop: 'trophy_award', text: k.s5 }
+      ]
+    }));
+
+    // =========================================================================
+    // 3. STATE & CHILD PROFILES PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY_CHILDREN = 'prophets_kids_fusha_children_v4';
+    const STORAGE_KEY_SELECTED = 'prophets_kids_fusha_selected_v4';
+
+    let childrenProfiles = [];
+    let selectedChildIds = [];
+    const loadedPhotoImages = {};
+
+    let activeLibrary = 'prophets'; // 'prophets' | 'kids_life'
+    let currentStory = PROPHETS_BIOGRAPHY_DATA[0];
+    let currentSceneIndex = 0;
+    let currentSentenceIndex = 0;
+    let isPlaying = false;
+    let isVoiceMuted = false;
+    let isAmbientPlaying = false;
+    let isSpeakingNow = false;
+    let currentFilter = 'all';
+    let narratorPersona = 'sheikh'; // 'sheikh' | 'child'
+
+    function loadProfilesFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_CHILDREN);
+        const sel = localStorage.getItem(STORAGE_KEY_SELECTED);
+        childrenProfiles = raw ? JSON.parse(raw) : [];
+        selectedChildIds = sel ? JSON.parse(sel) : [];
+        childrenProfiles.forEach(c => {
+          if (c.photo) preloadChildImage(c.id, c.photo);
+        });
+      } catch (e) {
+        childrenProfiles = [];
+        selectedChildIds = [];
+      }
+    }
+
+    function saveProfilesToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY_CHILDREN, JSON.stringify(childrenProfiles));
+        localStorage.setItem(STORAGE_KEY_SELECTED, JSON.stringify(selectedChildIds));
+      } catch (e) {
+        showToast('مِسَاحَةُ التَّخْزِينِ مُمْتَلِئَةٌ، اخْتَرْ صُورَةً أَصْغَرَ.', '⚠️');
+      }
+    }
+
+    function preloadChildImage(id, dataUrl) {
+      const img = new Image();
+      img.onload = () => {
+        loadedPhotoImages[id] = img;
+      };
+      img.src = dataUrl;
+    }
+
+    function getActiveChildren() {
+      const active = childrenProfiles.filter(c => selectedChildIds.includes(c.id));
+      if (active.length > 0) return active;
+      if (childrenProfiles.length > 0) return [childrenProfiles[0]];
+      return [{ id: 'default', name: 'بَطَلِي الصَّغِيرُ', gender: 'boy', photo: null, isDefault: true }];
+    }
+
+    // =========================================================================
+    // 4. INTERACTIVE CIRCULAR FACE CROPPER (PAN & ZOOM ON CANVAS)
+    // =========================================================================
+    let cropperSourceImg = null;
+    let cropOffsetX = 0;
+    let cropOffsetY = 0;
+    let cropZoom = 1.0;
+    let isDraggingCrop = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let croppedFinalDataUrl = null;
+
+    const cropperCanvas = document.getElementById('cropperCanvas');
+    const cropCtx = cropperCanvas.getContext('2d');
+    const charPreviewCanvas = document.getElementById('characterPreviewCanvas');
+    const charPreviewCtx = charPreviewCanvas.getContext('2d');
+
+    function openFaceCropperWithFile(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          cropperSourceImg = img;
+          cropOffsetX = 0;
+          cropOffsetY = 0;
+          cropZoom = 1.0;
+          document.getElementById('cropZoomSlider').value = '1.0';
+          document.getElementById('faceCropperBox').classList.remove('hidden');
+          renderCropperAndPreview();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleCropZoomChange(val) {
+      cropZoom = parseFloat(val);
+      renderCropperAndPreview();
+    }
+
+    function resetFaceCropper() {
+      cropOffsetX = 0;
+      cropOffsetY = 0;
+      cropZoom = 1.0;
+      document.getElementById('cropZoomSlider').value = '1.0';
+      renderCropperAndPreview();
+    }
+
+    function getPointerPos(e, canvasEl) {
+      const rect = canvasEl.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (canvasEl.width / rect.width),
+        y: (clientY - rect.top) * (canvasEl.height / rect.height)
+      };
+    }
+
+    cropperCanvas.addEventListener('mousedown', e => {
+      if (!cropperSourceImg) return;
+      isDraggingCrop = true;
+      const pos = getPointerPos(e, cropperCanvas);
+      dragStartX = pos.x - cropOffsetX;
+      dragStartY = pos.y - cropOffsetY;
+    });
+
+    window.addEventListener('mousemove', e => {
+      if (!isDraggingCrop || !cropperSourceImg) return;
+      const pos = getPointerPos(e, cropperCanvas);
+      cropOffsetX = pos.x - dragStartX;
+      cropOffsetY = pos.y - dragStartY;
+      renderCropperAndPreview();
+    });
+
+    window.addEventListener('mouseup', () => { isDraggingCrop = false; });
+
+    cropperCanvas.addEventListener('touchstart', e => {
+      if (!cropperSourceImg) return;
+      e.preventDefault();
+      isDraggingCrop = true;
+      const pos = getPointerPos(e, cropperCanvas);
+      dragStartX = pos.x - cropOffsetX;
+      dragStartY = pos.y - cropOffsetY;
+    }, { passive: false });
+
+    cropperCanvas.addEventListener('touchmove', e => {
+      if (!isDraggingCrop || !cropperSourceImg) return;
+      e.preventDefault();
+      const pos = getPointerPos(e, cropperCanvas);
+      cropOffsetX = pos.x - dragStartX;
+      cropOffsetY = pos.y - dragStartY;
+      renderCropperAndPreview();
+    }, { passive: false });
+
+    cropperCanvas.addEventListener('touchend', () => { isDraggingCrop = false; });
+
+    function renderCropperAndPreview() {
+      const cw = cropperCanvas.width;
+      const ch = cropperCanvas.height;
+      const cx = cw / 2;
+      const cy = ch / 2;
+      const radius = 66;
+
+      cropCtx.clearRect(0, 0, cw, ch);
+
+      if (cropperSourceImg) {
+        const baseScale = Math.max((radius * 2) / cropperSourceImg.width, (radius * 2) / cropperSourceImg.height);
+        const finalScale = baseScale * cropZoom;
+        const dw = cropperSourceImg.width * finalScale;
+        const dh = cropperSourceImg.height * finalScale;
+
+        cropCtx.save();
+        cropCtx.globalAlpha = 0.35;
+        cropCtx.drawImage(cropperSourceImg, cx - dw / 2 + cropOffsetX, cy - dh / 2 + cropOffsetY, dw, dh);
+        cropCtx.restore();
+
+        cropCtx.save();
+        cropCtx.beginPath();
+        cropCtx.arc(cx, cy, radius, 0, Math.PI * 2);
+        cropCtx.clip();
+        cropCtx.drawImage(cropperSourceImg, cx - dw / 2 + cropOffsetX, cy - dh / 2 + cropOffsetY, dw, dh);
+        cropCtx.restore();
+
+        const exportCanvas = document.createElement('canvas');
+        exportCanvas.width = 220;
+        exportCanvas.height = 220;
+        const ectx = exportCanvas.getContext('2d');
+        const ratio = 220 / (radius * 2);
+        ectx.beginPath();
+        ectx.arc(110, 110, 110, 0, Math.PI * 2);
+        ectx.clip();
+        ectx.drawImage(
+          cropperSourceImg,
+          110 - (dw * ratio) / 2 + cropOffsetX * ratio,
+          110 - (dh * ratio) / 2 + cropOffsetY * ratio,
+          dw * ratio,
+          dh * ratio
+        );
+        croppedFinalDataUrl = exportCanvas.toDataURL('image/png');
+
+        document.getElementById('photoPreviewCircle').innerHTML =
+          `<img src="${croppedFinalDataUrl}" alt="الوَجْهُ المَقْصُوصُ" class="w-full h-full object-cover" />`;
+        document.getElementById('photoStatusLabel').textContent = '✓ تَمَّ قَصُّ وَتَحْدِيدُ الوَجْهِ بِنَجَاحٍ! سَيَظْهَرُ دَاخِلَ الشَّخْصِيَّةِ الكَرْتُونِيَّةِ.';
+      }
+
+      cropCtx.strokeStyle = '#fbbf24';
+      cropCtx.lineWidth = 3;
+      cropCtx.setLineDash([6, 4]);
+      cropCtx.beginPath();
+      cropCtx.arc(cx, cy, radius, 0, Math.PI * 2);
+      cropCtx.stroke();
+      cropCtx.setLineDash([]);
+
+      updateCharacterPreview();
+    }
+
+    function updateCharacterPreview() {
+      const gender = document.querySelector('input[name="childGender"]:checked')?.value || 'boy';
+      const pw = charPreviewCanvas.width;
+      const ph = charPreviewCanvas.height;
+      charPreviewCtx.clearRect(0, 0, pw, ph);
+
+      const cx = pw / 2;
+      const cy = ph * 0.72;
+
+      charPreviewCtx.fillStyle = gender === 'girl' ? '#db2777' : '#0284c7';
+      charPreviewCtx.beginPath();
+      charPreviewCtx.moveTo(cx - 22, cy + 32);
+      charPreviewCtx.lineTo(cx - 15, cy - 12);
+      charPreviewCtx.lineTo(cx + 15, cy - 12);
+      charPreviewCtx.lineTo(cx + 22, cy + 32);
+      charPreviewCtx.closePath();
+      charPreviewCtx.fill();
+
+      charPreviewCtx.fillStyle = '#f59e0b';
+      charPreviewCtx.fillRect(cx - 16, cy + 6, 32, 5);
+
+      const headY = cy - 34;
+      const headR = 24;
+      charPreviewCtx.fillStyle = '#fbbf24';
+      charPreviewCtx.beginPath();
+      charPreviewCtx.arc(cx, headY, headR + 2.5, 0, Math.PI * 2);
+      charPreviewCtx.fill();
+
+      if (croppedFinalDataUrl && cropperSourceImg) {
+        const radius = 66;
+        const baseScale = Math.max((radius * 2) / cropperSourceImg.width, (radius * 2) / cropperSourceImg.height);
+        const finalScale = baseScale * cropZoom;
+        const dw = cropperSourceImg.width * finalScale;
+        const dh = cropperSourceImg.height * finalScale;
+        const rScale = (headR * 2) / (radius * 2);
+
+        charPreviewCtx.save();
+        charPreviewCtx.beginPath();
+        charPreviewCtx.arc(cx, headY, headR, 0, Math.PI * 2);
+        charPreviewCtx.clip();
+        charPreviewCtx.drawImage(
+          cropperSourceImg,
+          cx - (dw * rScale) / 2 + cropOffsetX * rScale,
+          headY - (dh * rScale) / 2 + cropOffsetY * rScale,
+          dw * rScale,
+          dh * rScale
+        );
+        charPreviewCtx.restore();
+      } else {
+        charPreviewCtx.fillStyle = '#fed7aa';
+        charPreviewCtx.beginPath();
+        charPreviewCtx.arc(cx, headY, headR, 0, Math.PI * 2);
+        charPreviewCtx.fill();
+      }
+    }
+
+    // =========================================================================
+    // 5. CRYSTAL-CLEAR CLASSICAL ARABIC PERSONALIZATION & SENTENCE TTS ENGINE
+    //    (SHEIKH OR CHILD VOICE - STRICTLY NO FEMALE VOICE)
+    // =========================================================================
+    function personalizeScript(rawText) {
+      const heroes = getActiveChildren();
+      const isDefault = heroes.length === 1 && heroes[0].isDefault;
+
+      let vocative = '';
+      let mode = 'boy';
+
+      if (isDefault) {
+        vocative = 'يَا بَطَلِي الصَّغِيرُ';
+        mode = 'boy';
+      } else if (heroes.length === 1) {
+        const h = heroes[0];
+        vocative = `يَا ${h.name}`;
+        mode = h.gender === 'girl' ? 'girl' : 'boy';
+      } else {
+        const namesList = heroes.map(h => h.name).join(' وَ');
+        vocative = `يَا أَبْطَالِي ${namesList}`;
+        mode = 'plural';
+      }
+
+      const forms = {
+        boy: { LOOK: 'انْظُرْ', LISTEN: 'اسْتَمِعْ', IMAGINE: 'تَخَيَّلْ' },
+        girl: { LOOK: 'انْظُرِي', LISTEN: 'اسْتَمِعِي', IMAGINE: 'تَخَيَّلِي' },
+        plural: { LOOK: 'انْظُرُوا', LISTEN: 'اسْتَمِعُوا', IMAGINE: 'تَخَيَّلُوا' }
+      }[mode];
+
+      return rawText
+        .replace(/\{VOCATIVE\}/g, vocative)
+        .replace(/\{LOOK\}/g, forms.LOOK)
+        .replace(/\{LISTEN\}/g, forms.LISTEN)
+        .replace(/\{IMAGINE\}/g, forms.IMAGINE);
+    }
+
+    function splitIntoSentences(text) {
+      const parts = text.match(/[^.!؟]+[.!؟]+["»”]?|[^.!؟]+$/g) || [text];
+      return parts.map(s => s.trim()).filter(Boolean);
+    }
+
+    function highlightChildNamesInHtml(sentence) {
+      const heroes = getActiveChildren();
+      let safeHtml = sentence
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+      heroes.forEach(h => {
+        if (!h.isDefault && h.name) {
+          const escapedName = h.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          safeHtml = safeHtml.replace(
+            new RegExp(`(${escapedName})`, 'g'),
+            '<span class="text-amber-300 font-black underline decoration-amber-400/80">$1</span>'
+          );
+        }
+      });
+      return safeHtml;
+    }
+
+    function renderSentencesInBox(sentences, activeIdx) {
+      const container = document.getElementById('subtitleDisplay');
+      document.getElementById('sentenceProgressBadge').textContent = `الجُمْلَةُ ${Math.min(activeIdx + 1, sentences.length)} مِنْ ${sentences.length}`;
+
+      container.innerHTML = sentences
+        .map((sent, idx) => {
+          const isCurrent = idx === activeIdx;
+          const isPast = idx < activeIdx;
+          let cls = 'text-slate-300';
+          if (isCurrent) {
+            cls = 'bg-amber-500/15 border-r-4 border-amber-400 pr-3 py-1.5 rounded-l-xl text-white font-black shadow-sm';
+          } else if (isPast) {
+            cls = 'text-slate-400';
+          }
+          return `<p class="transition-all duration-300 ${cls}">${highlightChildNamesInHtml(sent)}</p>`;
+        })
+        .join('');
+    }
+
+    // Strictly filter out female voices and select Male Arabic voice
+    let selectedMaleArabicVoice = null;
+
+    function initMaleArabicVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      const arabicVoices = voices.filter(v => v.lang.toLowerCase().startsWith('ar'));
+      const femaleKeywords = ['female', 'laila', 'leila', 'mariam', 'salma', 'zeina', 'hoda', 'amira', 'fatima', 'zira', 'samantha', 'woman', 'girl'];
+      const maleKeywords = ['male', 'maged', 'naayf', 'tarik', 'tariq', 'omar', 'ahmed', 'ali', 'hassan', 'hamza', 'man', 'boy'];
+
+      const nonFemaleArabic = arabicVoices.filter(v => {
+        const lower = v.name.toLowerCase();
+        return !femaleKeywords.some(fk => lower.includes(fk));
+      });
+
+      selectedMaleArabicVoice =
+        nonFemaleArabic.find(v => maleKeywords.some(mk => v.name.toLowerCase().includes(mk))) ||
+        nonFemaleArabic[0] ||
+        arabicVoices[0] ||
+        null;
+    }
+
+    if ('speechSynthesis' in window) {
+      initMaleArabicVoices();
+      window.speechSynthesis.onvoiceschanged = initMaleArabicVoices;
+    }
+
+    function setNarratorPersona(persona) {
+      narratorPersona = persona;
+      const sheikhBtn = document.getElementById('voicePersonaSheikhBtn');
+      const childBtn = document.getElementById('voicePersonaChildBtn');
+      const avatarIcon = document.getElementById('narratorAvatarIcon');
+      const titleLabel = document.getElementById('narratorTitleLabel');
+
+      if (persona === 'sheikh') {
+        sheikhBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-black transition flex items-center gap-1.5 bg-amber-500 text-slate-950 shadow';
+        childBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-300 hover:text-white';
+        avatarIcon.textContent = '👳‍♂️';
+        titleLabel.textContent = 'الشَّيْخُ الحَكَوَاتِيُّ يَرْوِي السِّيرَةَ الكَامِلَةَ بِاللُّغَةِ العَرَبِيَّةِ الفُصْحَى:';
+        showToast('تَمَّ اخْتِيَارُ صَوْتِ الشَّيْخِ الحَكَوَاتِيِّ الوَقُورِ 👳‍♂️', '🎙️');
+      } else {
+        childBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-black transition flex items-center gap-1.5 bg-emerald-500 text-slate-950 shadow';
+        sheikhBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-300 hover:text-white';
+        avatarIcon.textContent = '🧒';
+        titleLabel.textContent = 'صَدِيقُكَ الطِّفْلُ الرَّاوِي يَحْكِي لَكَ القِصَّةَ بِالفُصْحَى الوَاضِحَةِ:';
+        showToast('تَمَّ اخْتِيَارُ صَوْتِ الطِّفْلِ الرَّاوِي 🧒', '🎙️');
+      }
+
+      if (isPlaying) playCurrentSceneAudio();
+    }
+
+    function speakSingleSentence(text, onEndCallback) {
+      stopSpeech();
+      if (isVoiceMuted || !('speechSynthesis' in window)) {
+        isSpeakingNow = true;
+        const duration = Math.max(2600, text.length * 65);
+        setTimeout(() => {
+          if (isPlaying && typeof onEndCallback === 'function') onEndCallback();
+        }, duration);
+        return;
+      }
+
+      try {
+        initMaleArabicVoices();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'ar-SA';
+        if (selectedMaleArabicVoice) utterance.voice = selectedMaleArabicVoice;
+
+        const baseRate = parseFloat(document.getElementById('voiceRateSelect').value || '0.80');
+
+        if (narratorPersona === 'sheikh') {
+          utterance.pitch = 0.72;
+          utterance.rate = Math.max(0.72, baseRate - 0.03);
+        } else {
+          utterance.pitch = 1.45;
+          utterance.rate = Math.min(1.15, baseRate + 0.05);
+        }
+
+        utterance.onstart = () => { isSpeakingNow = true; };
+        utterance.onend = () => {
+          isSpeakingNow = false;
+          if (typeof onEndCallback === 'function') {
+            setTimeout(onEndCallback, 320); // Natural pause between sentences
+          }
+        };
+        utterance.onerror = () => { isSpeakingNow = false; };
+
+        window.speechSynthesis.speak(utterance);
+      } catch (e) {
+        isSpeakingNow = true;
+      }
+    }
+
+    function stopSpeech() {
+      isSpeakingNow = false;
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    function toggleVoiceMute() {
+      isVoiceMuted = !isVoiceMuted;
+      document.getElementById('voiceIcon').textContent = isVoiceMuted ? '🔇' : '🔊';
+      if (isVoiceMuted) {
+        stopSpeech();
+        showToast('تَمَّ كَتْمُ الصَّوْتِ', '🔇');
+      } else {
+        showToast('تَمَّ تَشْغِيلُ الصَّوْتِ', '🔊');
+        if (isPlaying) playCurrentSceneAudio();
+      }
+    }
+
+    function updateVoiceRate() {
+      if (isPlaying) playCurrentSceneAudio();
+    }
+
+    // Web Audio API Synthesizer: Soft Bedtime Lullaby & Ambient Nature
+    let audioCtx = null;
+    let ambientNode = null;
+    let lullabyTimer = null;
+
+    function toggleAmbientSound() {
+      if (isAmbientPlaying) {
+        try {
+          if (ambientNode) { ambientNode.stop(); ambientNode.disconnect(); ambientNode = null; }
+          if (lullabyTimer) { clearInterval(lullabyTimer); lullabyTimer = null; }
+        } catch (e) {}
+        isAmbientPlaying = false;
+        document.getElementById('ambientIcon').textContent = '🌙';
+        showToast('تَمَّ إِيقَافُ أَجْوَاءِ القِصَّةِ', '🔕');
+      } else {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          const bufferSize = audioCtx.sampleRate * 3;
+          const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const data = buffer.getChannelData(0);
+          let last = 0;
+          for (let i = 0; i < bufferSize; i++) {
+            const white = Math.random() * 2 - 1;
+            data[i] = (last + 0.02 * white) / 1.02;
+            last = data[i];
+            data[i] *= 0.42;
+          }
+          const src = audioCtx.createBufferSource();
+          src.buffer = buffer;
+          src.loop = true;
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = currentStory.ambient === 'waves' ? 270 : 185;
+          const gain = audioCtx.createGain();
+          gain.gain.value = 0.045;
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+          src.start(0);
+          ambientNode = src;
+
+          const lullabyNotes = [261.63, 329.63, 392.0, 329.63, 293.66, 392.0];
+          let step = 0;
+          lullabyTimer = setInterval(() => {
+            if (!isAmbientPlaying || !audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = lullabyNotes[step % lullabyNotes.length];
+            g.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.022, audioCtx.currentTime + 0.1);
+            g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.2);
+            osc.connect(g);
+            g.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 2.3);
+            step++;
+          }, 3400);
+
+          isAmbientPlaying = true;
+          document.getElementById('ambientIcon').textContent = '🎶';
+          showToast('تَمَّ تَشْغِيلُ الأَجْوَاءِ الهَادِئَةِ', '🌙');
+        } catch (e) {}
+      }
+    }
+
+    // =========================================================================
+    // 6. GEMINI API INTEGRATION (CLASSICAL ARABIC GREETING & ASK SHEIKH)
+    // =========================================================================
+    async function callGeminiSheikh(promptText) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const systemInstruction =
+        "أَنْتَ الشَّيْخُ الحَكَوَاتِيُّ، مُعَلِّمٌ عَرَبِيٌّ حَنُونٌ وَوَقُورٌ تَرْوِي قِصَصَ الأَنْبِيَاءِ عَلَيْهِمُ السَّلَامُ وَقِصَصَ الأَطْفَالِ بِاللُّغَةِ العَرَبِيَّةِ الفُصْحَى السَّلِيمَةِ الوَاضِحَةِ المَشْكُولَةِ جُزْئِيّاً لِسُهُولَةِ النُّطْقِ. التَزِمْ تَمَاماً بِالعَقِيدَةِ الإِسْلَامِيَّةِ الصَّحِيحَةِ وَبِالأَدَبِ مَعَ الأَنْبِيَاءِ، وَخَاطِبِ الطِّفْلَ بِاسْمِهِ وَبِصِيغَةِ المُذَكَّرِ أَوِ المُؤَنَّثِ المُنَاسِبَةِ فِي 3 إِلَى 4 جُمَلٍ وَاضِحَةٍ.";
+
+      const payload = {
+        contents: [{ parts: [{ text: promptText }] }],
+        systemInstruction: { parts: [{ text: systemInstruction }] }
+      };
+
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error('API Error');
+          const data = await res.json();
+          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (reply) return reply.trim();
+        } catch (err) {
+          if (attempt === delays.length) throw err;
+          await new Promise(r => setTimeout(r, delays[attempt]));
+        }
+      }
+      return null;
+    }
+
+    async function generateCustomSheikhGreeting() {
+      const heroes = getActiveChildren();
+      const names = heroes.map(h => `${h.name} (${h.gender === 'girl' ? 'بِنْتٌ' : 'وَلَدٌ'})`).join(' وَ ');
+      const btn = document.getElementById('personalizeAiBtn');
+      const oldHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span>⏳</span><span>يَسْتَعِدُّ لِلنِّدَاءِ...</span>';
+
+      try {
+        const prompt = `رَحِّبْ بِاللُّغَةِ العَرَبِيَّةِ الفُصْحَى الوَاضِحَةِ بِـ: ${names}، وَادْعُهُمْ لِيَعِيشُوا مَعَكَ قِصَّةَ "${currentStory.prophet} - ${currentStory.title}" بِالتَّفْصِيلِ كَأَنَّهُمْ دَاخِلُ الحَدَثِ.`;
+        const reply = await callGeminiSheikh(prompt);
+        if (reply) {
+          renderSentencesInBox([reply], 0);
+          document.getElementById('startPlayOverlay').classList.add('hidden');
+          isPlaying = true;
+          updatePlayPauseUI();
+          speakSingleSentence(reply, () => {
+            if (isPlaying) playCurrentSceneAudio();
+          });
+          showToast('الرَّاوِي يُنَادِي أَبْطَالَكَ الآنَ!', '✨');
+        }
+      } catch (e) {
+        const fallback = personalizeScript(
+          `أَهْلاً وَسَهْلاً بِكَ {VOCATIVE}! هَيَّا نَنْتَقِلُ مَعاً عَبْرَ الزَّمَنِ لِنَعِيشَ سِيرَةَ ${currentStory.prophet} كَامِلَةً بِالتَّفْصِيلِ كَأَنَّنَا نَرَاهَا بِأَعْيُنِنَا!`
+        );
+        renderSentencesInBox([fallback], 0);
+        speakSingleSentence(fallback);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = oldHtml;
+      }
+    }
+
+    function toggleAskSheikhPanel() {
+      const panel = document.getElementById('askSheikhPanel');
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden')) {
+        document.getElementById('kidQuestionInput').focus();
+      }
+    }
+
+    async function askSheikhQuestion() {
+      const input = document.getElementById('kidQuestionInput');
+      const q = input.value.trim();
+      if (!q) {
+        showToast('اكْتُبْ سُؤَالاً لِلشَّيْخِ أَوَّلاً يَا بَطَلُ!', '✏️');
+        return;
+      }
+
+      const heroes = getActiveChildren();
+      const names = heroes.map(h => `${h.name} (${h.gender === 'girl' ? 'بِنْتٌ' : 'وَلَدٌ'})`).join(' وَ ');
+      const btn = document.getElementById('sendQuestionBtn');
+      const box = document.getElementById('sheikhAnswerBox');
+
+      btn.disabled = true;
+      btn.innerHTML = '<span>يُفَكِّرُ...</span>';
+      box.classList.remove('hidden');
+      box.textContent = '👳‍♂️ يَسْتَمِعُ الشَّيْخُ لِسُؤَالِكَ بِكُلِّ اهْتِمَامٍ...';
+
+      try {
+        const prompt = `الطِّفْلُ المُشَارِكُ: ${names}. القِصَّةُ الحَالِيَّةُ: ${currentStory.prophet} (${currentStory.title}). سُؤَالُ الطِّفْلِ: "${q}". أَجِبْ عَلَى الطِّفْلِ بِاسْمِهِ بِاللُّغَةِ العَرَبِيَّةِ الفُصْحَى الوَاضِحَةِ.`;
+        const reply = await callGeminiSheikh(prompt);
+        const answer = reply || personalizeScript(`سُؤَالٌ ذَكِيٌّ جِدّاً {VOCATIVE}! نَتَعَلَّمُ مِنْ سِيرَةِ ${currentStory.prophet} أَنَّ الصَّبْرَ وَالثِّقَةَ بِاللهِ هُمَا مِفْتَاحُ الفَرَجِ.`);
+        box.innerHTML = `<strong class="text-emerald-300">🎙️ إِجَابَةُ الشَّيْخِ:</strong> ${highlightChildNamesInHtml(answer)}`;
+        renderSentencesInBox([answer], 0);
+        speakSingleSentence(answer);
+      } catch (e) {
+        const fallback = personalizeScript(`بَارَكَ اللهُ فِيكَ {VOCATIVE}! هَذَا سُؤَالٌ رَائِعٌ، وَقِصَّةُ ${currentStory.prophet} مَلِيئَةٌ بِالحِكَمِ وَالعِبَرِ الجَمِيلَةِ.`);
+        box.innerHTML = `<strong class="text-emerald-300">🎙️ إِجَابَةُ الشَّيْخِ:</strong> ${highlightChildNamesInHtml(fallback)}`;
+        speakSingleSentence(fallback);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>اسْأَلِ الآنَ</span><span>🎙️</span>';
+        input.value = '';
+      }
+    }
+
+    // =========================================================================
+    // 7. HIGH-DETAIL EXPRESSIVE 60FPS CARTOON SCENE RENDERER
+    //    (100% Pure Video Canvas — Zero Text Overlays!)
+    // =========================================================================
+    const canvas = document.getElementById('storyCanvas');
+    const ctx = canvas.getContext('2d');
+    let animTime = 0;
+
+    function resizeStoryCanvas() {
+      const wrapper = document.getElementById('canvasWrapper');
+      if (!wrapper) return;
+      const rect = wrapper.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(320, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(220, Math.floor(rect.height * dpr));
+    }
+
+    window.addEventListener('resize', resizeStoryCanvas);
+
+    function drawBackgroundScene(bgType, w, h, t) {
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+
+      if (bgType === 'paradise_garden' || bgType === 'green_hills') {
+        grad.addColorStop(0, '#0284c7');
+        grad.addColorStop(0.55, '#bae6fd');
+        grad.addColorStop(1, '#dcfce7');
+      } else if (bgType === 'dusk_paradise' || bgType === 'desert_ark') {
+        grad.addColorStop(0, '#311042');
+        grad.addColorStop(0.45, '#c2410c');
+        grad.addColorStop(0.78, '#fbbf24');
+        grad.addColorStop(1, '#fde68a');
+      } else if (bgType === 'starry_night') {
+        grad.addColorStop(0, '#020617');
+        grad.addColorStop(0.65, '#0f172a');
+        grad.addColorStop(1, '#1e293b');
+      } else if (bgType === 'parting_sea' || bgType === 'ark_boarding' || bgType === 'ocean_storm') {
+        grad.addColorStop(0, '#0c4a6e');
+        grad.addColorStop(0.55, '#0284c7');
+        grad.addColorStop(1, '#0f172a');
+      } else if (bgType === 'egypt_palace' || bgType === 'palace_courtyard') {
+        grad.addColorStop(0, '#78350f');
+        grad.addColorStop(0.5, '#d97706');
+        grad.addColorStop(1, '#fef3c7');
+      } else if (bgType === 'kids_classroom') {
+        grad.addColorStop(0, '#fef9c3');
+        grad.addColorStop(0.65, '#fde68a');
+        grad.addColorStop(1, '#d97706');
+      } else if (bgType === 'kids_park' || bgType === 'kids_street') {
+        grad.addColorStop(0, '#38bdf8');
+        grad.addColorStop(0.6, '#bae6fd');
+        grad.addColorStop(1, '#86efac');
+      } else {
+        grad.addColorStop(0, '#0284c7');
+        grad.addColorStop(0.55, '#7dd3fc');
+        grad.addColorStop(1, '#fef3c7');
+      }
+
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Sun, Moon, or Twinkling Stars
+      if (bgType === 'starry_night') {
+        for (let i = 0; i < 42; i++) {
+          const sx = ((i * 197) % 100) / 100 * w;
+          const sy = ((i * 89) % 58) / 100 * h;
+          const alpha = 0.35 + 0.65 * Math.abs(Math.sin(t * 2.1 + i));
+          ctx.fillStyle = `rgba(254, 240, 138, ${alpha})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, (i % 3 === 0 ? 2.6 : 1.5), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath();
+        ctx.arc(w * 0.82, h * 0.18, h * 0.065, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#070e24';
+        ctx.beginPath();
+        ctx.arc(w * 0.80, h * 0.16, h * 0.055, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (bgType !== 'kids_classroom') {
+        const sunX = w * 0.82;
+        const sunY = h * 0.18;
+        const glow = ctx.createRadialGradient(sunX, sunY, 5, sunX, sunY, h * 0.22);
+        glow.addColorStop(0, 'rgba(254, 240, 138, 0.9)');
+        glow.addColorStop(1, 'rgba(254, 240, 138, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(sunX, sunY, h * 0.22, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath();
+        ctx.arc(sunX, sunY, h * 0.055, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Fluffy Clouds
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+        for (let c = 0; c < 3; c++) {
+          const cx = ((w * 0.15 + c * w * 0.32 + t * (10 + c * 3)) % (w + 180)) - 90;
+          const cy = h * (0.14 + (c % 2) * 0.08);
+          ctx.beginPath();
+          ctx.arc(cx, cy, h * 0.036, 0, Math.PI * 2);
+          ctx.arc(cx + h * 0.03, cy - h * 0.012, h * 0.044, 0, Math.PI * 2);
+          ctx.arc(cx + h * 0.064, cy, h * 0.034, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Ground / Environment Layer
+      const groundY = h * 0.75;
+      if (bgType === 'parting_sea' || bgType === 'ark_boarding') {
+        ctx.fillStyle = '#0284c7';
+        ctx.fillRect(0, groundY - h * 0.05, w, h * 0.3);
+        ctx.fillStyle = '#e0f2fe';
+        for (let wx = 0; wx < w; wx += 48) {
+          const wy = groundY + Math.sin(t * 4 + wx * 0.05) * 6;
+          ctx.beginPath();
+          ctx.arc(wx, wy, 15, Math.PI, 0);
+          ctx.stroke();
+        }
+      } else if (bgType === 'kids_classroom') {
+        // Classroom Floor & Chalkboard
+        ctx.fillStyle = '#78350f';
+        ctx.fillRect(0, groundY, w, h - groundY);
+        ctx.fillStyle = '#065f46';
+        ctx.strokeStyle = '#92400e';
+        ctx.lineWidth = 8;
+        ctx.fillRect(w * 0.18, h * 0.12, w * 0.64, h * 0.42);
+        ctx.strokeRect(w * 0.18, h * 0.12, w * 0.64, h * 0.42);
+      } else if (bgType === 'paradise_garden' || bgType === 'green_hills' || bgType === 'kids_park') {
+        ctx.fillStyle = '#15803d';
+        ctx.beginPath();
+        ctx.moveTo(0, groundY);
+        ctx.quadraticCurveTo(w * 0.3, groundY - h * 0.1, w * 0.6, groundY);
+        ctx.quadraticCurveTo(w * 0.85, groundY - h * 0.08, w, groundY);
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.fill();
+
+        ctx.fillStyle = '#22c55e';
+        ctx.fillRect(0, groundY, w, h - groundY);
+
+        // Blooming Trees
+        [0.12, 0.88].forEach(pos => {
+          const tx = w * pos;
+          ctx.fillStyle = '#78350f';
+          ctx.fillRect(tx - 7, groundY - h * 0.18, 14, h * 0.19);
+          ctx.fillStyle = '#16a34a';
+          ctx.beginPath();
+          ctx.arc(tx, groundY - h * 0.22, h * 0.085, 0, Math.PI * 2);
+          ctx.arc(tx - h * 0.05, groundY - h * 0.18, h * 0.065, 0, Math.PI * 2);
+          ctx.arc(tx + h * 0.05, groundY - h * 0.18, h * 0.065, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      } else {
+        // Golden Desert / Historical Valley
+        ctx.fillStyle = '#d97706';
+        ctx.beginPath();
+        ctx.moveTo(0, groundY);
+        ctx.quadraticCurveTo(w * 0.28, groundY - h * 0.1, w * 0.56, groundY);
+        ctx.quadraticCurveTo(w * 0.82, groundY - h * 0.07, w, groundY);
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.fill();
+
+        ctx.fillStyle = '#f59e0b';
+        ctx.fillRect(0, groundY, w, h - groundY);
+      }
+    }
+
+    function drawSceneProps(propType, w, h, t) {
+      const groundY = h * 0.75;
+      const cx = w * 0.5;
+
+      if (propType === 'ark_construction' || propType === 'animals_boarding') {
+        const boatW = Math.min(w * 0.44, 320);
+        const boatH = h * 0.17;
+        const bobY = propType === 'animals_boarding' ? Math.sin(t * 2.5) * 7 : 0;
+
+        ctx.fillStyle = '#78350f';
+        ctx.beginPath();
+        ctx.moveTo(cx - boatW * 0.5, groundY - boatH + bobY);
+        ctx.lineTo(cx + boatW * 0.5, groundY - boatH + bobY);
+        ctx.lineTo(cx + boatW * 0.36, groundY + 6 + bobY);
+        ctx.lineTo(cx - boatW * 0.36, groundY + 6 + bobY);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#92400e';
+        ctx.fillRect(cx - boatW * 0.3, groundY - boatH * 1.65 + bobY, boatW * 0.6, boatH * 0.68);
+      } else if (propType === 'dove_olive') {
+        const rbR = Math.min(w * 0.36, h * 0.52);
+        const colors = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#3b82f6'];
+        colors.forEach((col, i) => {
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.arc(cx, groundY, rbR - i * 6, Math.PI, 0);
+          ctx.stroke();
+        });
+      } else if (propType === 'scroll_pen') {
+        const sy = groundY - h * 0.25 + Math.sin(t * 2.5) * 6;
+        ctx.fillStyle = '#fef3c7';
+        ctx.strokeStyle = '#d97706';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(cx - 42, sy - 28, 84, 56, 8);
+        ctx.fill();
+        ctx.stroke();
+      } else if (propType === 'trophy_award') {
+        const ty = groundY - h * 0.26 + Math.sin(t * 3) * 5;
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath();
+        ctx.arc(cx, ty, 24, 0, Math.PI, false);
+        ctx.fill();
+        ctx.fillRect(cx - 5, ty + 20, 10, 20);
+        ctx.fillRect(cx - 18, ty + 38, 36, 7);
+      } else {
+        // Golden Light Aura of Wisdom & Guidance
+        const ay = groundY - h * 0.28 + Math.sin(t * 2.2) * 7;
+        const aura = ctx.createRadialGradient(cx, ay, 4, cx, ay, 58);
+        aura.addColorStop(0, 'rgba(254, 240, 138, 0.95)');
+        aura.addColorStop(0.5, 'rgba(245, 158, 11, 0.35)');
+        aura.addColorStop(1, 'rgba(245, 158, 11, 0)');
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(cx, ay, 58, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawNarratorCharacter(x, groundY, scale, t, speaking) {
+      const bob = Math.sin(t * 3) * 2.5;
+      const bodyH = 74 * scale;
+      const bodyW = 46 * scale;
+
+      ctx.save();
+      ctx.translate(x, groundY + bob);
+
+      // Shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.22)';
+      ctx.beginPath();
+      ctx.ellipse(0, 2, bodyW * 0.65, 6 * scale, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Thobe Robe
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath();
+      ctx.moveTo(-bodyW * 0.45, 0);
+      ctx.lineTo(-bodyW * 0.32, -bodyH);
+      ctx.lineTo(bodyW * 0.32, -bodyH);
+      ctx.lineTo(bodyW * 0.45, 0);
+      ctx.closePath();
+      ctx.fill();
+
+      // Cloak
+      ctx.fillStyle = '#065f46';
+      ctx.beginPath();
+      ctx.moveTo(-bodyW * 0.5, 0);
+      ctx.lineTo(-bodyW * 0.36, -bodyH * 0.96);
+      ctx.lineTo(-bodyW * 0.14, -bodyH * 0.96);
+      ctx.lineTo(-bodyW * 0.18, 0);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(bodyW * 0.5, 0);
+      ctx.lineTo(bodyW * 0.36, -bodyH * 0.96);
+      ctx.lineTo(bodyW * 0.14, -bodyH * 0.96);
+      ctx.lineTo(bodyW * 0.18, 0);
+      ctx.closePath();
+      ctx.fill();
+
+      // Animated Gesturing Arm
+      const armAngle = speaking ? Math.sin(t * 7) * 0.25 - 0.35 : -0.15;
+      ctx.save();
+      ctx.translate(-bodyW * 0.34, -bodyH * 0.72);
+      ctx.rotate(armAngle);
+      ctx.fillStyle = '#065f46';
+      ctx.beginPath();
+      ctx.roundRect(-24 * scale, -6 * scale, 26 * scale, 12 * scale, 6 * scale);
+      ctx.fill();
+      ctx.fillStyle = '#fed7aa';
+      ctx.beginPath();
+      ctx.arc(-26 * scale, 0, 6 * scale, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Head
+      const headR = 20 * scale;
+      const headY = -bodyH - headR * 0.78;
+      ctx.fillStyle = '#fed7aa';
+      ctx.beginPath();
+      ctx.arc(0, headY, headR, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Beard
+      ctx.fillStyle = '#e2e8f0';
+      ctx.beginPath();
+      ctx.arc(0, headY + 4 * scale, headR * 0.88, 0.1 * Math.PI, 0.9 * Math.PI);
+      ctx.lineTo(0, headY + headR * 1.4);
+      ctx.closePath();
+      ctx.fill();
+
+      // Eyes
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.arc(-6.5 * scale, headY - 3 * scale, 2.2 * scale, 0, Math.PI * 2);
+      ctx.arc(6.5 * scale, headY - 3 * scale, 2.2 * scale, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Animated Mouth
+      ctx.fillStyle = '#991b1b';
+      const mouthOpen = speaking ? (2 + Math.abs(Math.sin(t * 13)) * 4.5) * scale : 1.5 * scale;
+      ctx.beginPath();
+      ctx.ellipse(0, headY + 5 * scale, 4.5 * scale, mouthOpen * 0.65, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Turban
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.ellipse(0, headY - headR * 0.72, headR * 1.15, headR * 0.56, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#f59e0b';
+      ctx.fillRect(-headR * 0.95, headY - headR * 0.55, headR * 1.9, 4 * scale);
+
+      ctx.restore();
+    }
+
+    function drawChildHeroCharacter(child, x, groundY, scale, t, index) {
+      const bob = Math.sin(t * 3.6 + index * 1.3) * 3;
+      const bodyH = 56 * scale;
+      const bodyW = 36 * scale;
+      const isGirl = child.gender === 'girl';
+
+      ctx.save();
+      ctx.translate(x, groundY + bob);
+
+      // Shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.22)';
+      ctx.beginPath();
+      ctx.ellipse(0, 2, bodyW * 0.6, 5 * scale, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Outfit
+      ctx.fillStyle = isGirl ? '#db2777' : '#0284c7';
+      ctx.beginPath();
+      ctx.moveTo(-bodyW * 0.45, 0);
+      ctx.lineTo(-bodyW * 0.3, -bodyH);
+      ctx.lineTo(bodyW * 0.3, -bodyH);
+      ctx.lineTo(bodyW * 0.45, 0);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillRect(-bodyW * 0.32, -bodyH * 0.52, bodyW * 0.64, 5 * scale);
+
+      // Head with Cropped Photo
+      const headR = 23 * scale;
+      const headY = -bodyH - headR * 0.75;
+
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath();
+      ctx.arc(0, headY, headR + 2.5 * scale, 0, Math.PI * 2);
+      ctx.fill();
+
+      const photoImg = loadedPhotoImages[child.id];
+      if (photoImg && photoImg.complete && photoImg.naturalWidth > 0) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(0, headY, headR, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.drawImage(photoImg, -headR, headY - headR, headR * 2, headR * 2);
+        ctx.restore();
+      } else {
+        ctx.fillStyle = '#fed7aa';
+        ctx.beginPath();
+        ctx.arc(0, headY, headR, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(-6.5 * scale, headY - 2 * scale, 2.5 * scale, 0, Math.PI * 2);
+        ctx.arc(6.5 * scale, headY - 2 * scale, 2.5 * scale, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = '#991b1b';
+        ctx.lineWidth = 2.2 * scale;
+        ctx.beginPath();
+        ctx.arc(0, headY + 3 * scale, 7 * scale, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+
+        ctx.fillStyle = isGirl ? '#f472b6' : '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(0, headY - headR * 0.35, headR * 1.03, Math.PI, 0);
+        ctx.fill();
+      }
+
+      ctx.restore();
+    }
+
+    function animateCanvasLoop() {
+      animTime += 0.016;
+      const w = canvas.width;
+      const h = canvas.height;
+
+      if (w > 0 && h > 0) {
+        const scene = currentStory.scenes[currentSceneIndex] || currentStory.scenes[0];
+        const scale = Math.max(0.72, Math.min(1.45, h / 340));
+        const groundY = h * 0.77;
+
+        drawBackgroundScene(scene.bg, w, h, animTime);
+        drawSceneProps(scene.prop, w, h, animTime);
+
+        drawNarratorCharacter(w * 0.78, groundY, scale, animTime, isPlaying && isSpeakingNow);
+
+        const heroes = getActiveChildren();
+        const startX = w * 0.25;
+        const spacing = Math.min(82 * scale, (w * 0.34) / Math.max(1, heroes.length));
+        heroes.forEach((child, idx) => {
+          const cx = startX - ((heroes.length - 1) * spacing) / 2 + idx * spacing;
+          drawChildHeroCharacter(child, cx, groundY, scale, animTime, idx);
+        });
+      }
+
+      requestAnimationFrame(animateCanvasLoop);
+    }
+
+    // =========================================================================
+    // 8. PLAYBACK, CHAPTERS & DUAL LIBRARY NAVIGATION
+    // =========================================================================
+    function updatePlayPauseUI() {
+      const icon = document.getElementById('playPauseIcon');
+      const label = document.getElementById('playPauseLabel');
+      if (isPlaying) {
+        icon.textContent = '⏸️';
+        label.textContent = 'إِيقَافٌ مُؤَقَّتٌ';
+      } else {
+        icon.textContent = '▶️';
+        label.textContent = 'تَشْغِيلُ القِصَّةِ';
+      }
+    }
+
+    function renderChapterTabs() {
+      const container = document.getElementById('chapterTabsContainer');
+      container.innerHTML = currentStory.scenes
+        .map((sc, idx) => {
+          const active = idx === currentSceneIndex;
+          return `
+            <button onclick="jumpToScene(${idx})" class="px-3 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap transition shrink-0 ${
+              active
+                ? 'bg-amber-500 text-slate-950 shadow'
+                : 'bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800'
+            }">
+              ${idx + 1}. ${sc.stage}
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function loadStoryIntoTheater(story, autoStart = false) {
+      stopSpeech();
+      currentStory = story;
+      currentSceneIndex = 0;
+      currentSentenceIndex = 0;
+      isPlaying = autoStart;
+
+      document.getElementById('storyCategoryTag').textContent =
+        story.library === 'kids_life' ? `قِصَّةٌ تَرْبَوِيَّةٌ #${story.order}` : `النَّبِيُّ #${story.order}`;
+      document.getElementById('currentStoryTitle').textContent = `${story.prophet} — ${story.title}`;
+      document.getElementById('storyMoralText').textContent = story.moral;
+
+      updateSceneUI();
+      renderStoriesGrid();
+
+      if (autoStart) {
+        document.getElementById('startPlayOverlay').classList.add('hidden');
+        playCurrentSceneAudio();
+      } else {
+        document.getElementById('startPlayOverlay').classList.remove('hidden');
+      }
+      updatePlayPauseUI();
+    }
+
+    function updateSceneUI() {
+      const total = currentStory.scenes.length;
+      const scene = currentStory.scenes[currentSceneIndex];
+      document.getElementById('sceneCounterBadge').textContent = `الفَصْلُ ${currentSceneIndex + 1} مِنْ ${total}`;
+      document.getElementById('sceneSubtitleTag').textContent = scene.subtitle;
+      document.getElementById('lifeStageIndicator').textContent = `المَرْحَلَةُ الحَالِيَّةُ: ${scene.stage}`;
+
+      const personalized = personalizeScript(scene.text);
+      const sentences = splitIntoSentences(personalized);
+      renderSentencesInBox(sentences, currentSentenceIndex);
+      renderChapterTabs();
+    }
+
+    function playCurrentSceneAudio() {
+      const scene = currentStory.scenes[currentSceneIndex];
+      const personalized = personalizeScript(scene.text);
+      const sentences = splitIntoSentences(personalized);
+
+      function speakAtIndex(idx) {
+        if (!isPlaying) return;
+        if (idx >= sentences.length) {
+          if (currentSceneIndex < currentStory.scenes.length - 1) {
+            currentSceneIndex++;
+            currentSentenceIndex = 0;
+            updateSceneUI();
+            playCurrentSceneAudio();
+          } else {
+            isPlaying = false;
+            updatePlayPauseUI();
+            showToast(`أَحْسَنْتَ! أَتْمَمْتَ قِصَّةَ ${currentStory.prophet} كَامِلَةً 🎉`, '🌟');
+          }
+          return;
+        }
+
+        currentSentenceIndex = idx;
+        renderSentencesInBox(sentences, idx);
+        speakSingleSentence(sentences[idx], () => {
+          if (isPlaying) speakAtIndex(idx + 1);
+        });
+      }
+
+      speakAtIndex(currentSentenceIndex);
+    }
+
+    function startOrResumeStory() {
+      document.getElementById('startPlayOverlay').classList.add('hidden');
+      isPlaying = true;
+      updatePlayPauseUI();
+      playCurrentSceneAudio();
+    }
+
+    function togglePlayPause() {
+      if (isPlaying) {
+        isPlaying = false;
+        stopSpeech();
+        updatePlayPauseUI();
+      } else {
+        startOrResumeStory();
+      }
+    }
+
+    function replayCurrentScene() {
+      stopSpeech();
+      currentSentenceIndex = 0;
+      document.getElementById('startPlayOverlay').classList.add('hidden');
+      isPlaying = true;
+      updatePlayPauseUI();
+      updateSceneUI();
+      playCurrentSceneAudio();
+    }
+
+    function jumpToScene(idx) {
+      stopSpeech();
+      currentSceneIndex = idx;
+      currentSentenceIndex = 0;
+      document.getElementById('startPlayOverlay').classList.add('hidden');
+      isPlaying = true;
+      updatePlayPauseUI();
+      updateSceneUI();
+      playCurrentSceneAudio();
+    }
+
+    function nextScene() {
+      stopSpeech();
+      currentSentenceIndex = 0;
+      if (currentSceneIndex < currentStory.scenes.length - 1) {
+        currentSceneIndex++;
+        updateSceneUI();
+        if (isPlaying) playCurrentSceneAudio();
+      } else {
+        showToast('هَذَا هُوَ الفَصْلُ الأَخِيرُ مِنَ القِصَّةِ.', '📖');
+      }
+    }
+
+    function prevScene() {
+      stopSpeech();
+      currentSentenceIndex = 0;
+      if (currentSceneIndex > 0) {
+        currentSceneIndex--;
+        updateSceneUI();
+        if (isPlaying) playCurrentSceneAudio();
+      }
+    }
+
+    function switchMainLibrary(lib) {
+      activeLibrary = lib;
+      currentFilter = 'all';
+      document.getElementById('storySearchInput').value = '';
+
+      const pBtn = document.getElementById('tabProphetsBtn');
+      const kBtn = document.getElementById('tabKidsLifeBtn');
+      const titleEl = document.getElementById('librarySectionTitle');
+      const subEl = document.getElementById('librarySectionSubtitle');
+      const filterContainer = document.getElementById('subFilterContainer');
+
+      if (lib === 'prophets') {
+        pBtn.className = 'flex-1 py-3.5 px-4 rounded-2xl font-black text-sm sm:text-base flex items-center justify-center gap-2.5 transition bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 shadow-lg';
+        kBtn.className = 'flex-1 py-3.5 px-4 rounded-2xl font-black text-sm sm:text-base flex items-center justify-center gap-2.5 transition bg-slate-950 text-slate-300 hover:text-white border border-slate-800';
+        titleEl.innerHTML = '<span>📜</span><span>مَوْسُوعَةُ الأَنْبِيَاءِ وَالرُّسُلِ الـ 25 كَامِلَةً</span>';
+        subEl.textContent = 'سِيرَةُ كُلِّ نَبِيٍّ كَامِلَةً وَمُفَصَّلَةً فِي 10 فُصُولٍ مِنَ النَّسَبِ وَالمِيلَادِ حَتَّى الوَفَاةِ وَالأَثَرِ الخَالِدِ';
+        filterContainer.innerHTML = `
+          <button onclick="filterStories('all')" data-filter="all" class="filter-pill bg-amber-500 text-slate-950 font-extrabold text-xs px-3 py-2 rounded-xl transition">الكُلُّ (25)</button>
+          <button onclick="filterStories('ululazm')" data-filter="ululazm" class="filter-pill bg-slate-800 text-slate-200 hover:bg-slate-700 font-bold text-xs px-3 py-2 rounded-xl transition">أُولُو العَزْمِ (5)</button>
+        `;
+      } else {
+        kBtn.className = 'flex-1 py-3.5 px-4 rounded-2xl font-black text-sm sm:text-base flex items-center justify-center gap-2.5 transition bg-gradient-to-r from-emerald-500 to-teal-600 text-slate-950 shadow-lg';
+        pBtn.className = 'flex-1 py-3.5 px-4 rounded-2xl font-black text-sm sm:text-base flex items-center justify-center gap-2.5 transition bg-slate-950 text-slate-300 hover:text-white border border-slate-800';
+        titleEl.innerHTML = '<span>🎈</span><span>قِصَصُ حَيَاةِ الأَطْفَالِ وَالأَخْلَاقِ (24 قِصَّةً كَرْتُونِيَّةً)</span>';
+        subEl.textContent = 'قِصَصٌ تَرْبَوِيَّةٌ شَيِّقَةٌ مِنْ حَيَاةِ الأَطْفَالِ اليَوْمِيَّةِ فِي المَدْرَسَةِ وَالبَيْتِ وَالحَيِّ يَكُونُ فِيهَا طِفْلُكَ هُوَ البَطَلُ';
+        filterContainer.innerHTML = `
+          <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-extrabold text-xs px-3 py-2 rounded-xl">24 قِصَّةً مُتَكَامِلَةً</span>
+        `;
+      }
+
+      renderStoriesGrid();
+    }
+
+    function filterStories(cat) {
+      currentFilter = cat;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        if (btn.dataset.filter === cat) {
+          btn.classList.remove('bg-slate-800', 'text-slate-200');
+          btn.classList.add('bg-amber-500', 'text-slate-950', 'font-extrabold');
+        } else {
+          btn.classList.remove('bg-amber-500', 'text-slate-950', 'font-extrabold');
+          btn.classList.add('bg-slate-800', 'text-slate-200', 'font-bold');
+        }
+      });
+      renderStoriesGrid();
+    }
+
+    function renderStoriesGrid() {
+      const grid = document.getElementById('storiesGrid');
+      const query = (document.getElementById('storySearchInput')?.value || '').trim();
+      const sourceList = activeLibrary === 'prophets' ? PROPHETS_BIOGRAPHY_DATA : KIDS_LIFE_DATA;
+
+      const filtered = sourceList.filter(s => {
+        const matchesCat =
+          currentFilter === 'all' ||
+          (currentFilter === 'ululazm' && s.category === 'ululazm');
+        const matchesQuery =
+          !query ||
+          s.prophet.includes(query) ||
+          s.title.includes(query) ||
+          s.badge.includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      grid.innerHTML = filtered
+        .map(story => {
+          const isCurrent = story.id === currentStory.id;
+          return `
+            <button onclick="selectStoryFromGrid('${story.id}')" class="story-card text-right bg-slate-900 hover:bg-slate-800/95 border-2 ${
+              isCurrent ? 'border-amber-400 ring-2 ring-amber-400/25' : 'border-slate-800'
+            } rounded-2xl p-4 flex flex-col justify-between gap-2.5">
+              <div class="flex items-start justify-between gap-2 w-full">
+                <div class="w-11 h-11 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-center text-2xl shrink-0">
+                  ${story.icon}
+                </div>
+                <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full ${
+                  story.category === 'ululazm'
+                    ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                    : 'bg-slate-800 text-slate-300'
+                }">
+                  #${story.order} • ${story.badge}
+                </span>
+              </div>
+
+              <div class="w-full">
+                <h3 class="font-black text-sm sm:text-base text-white leading-snug">${story.prophet}</h3>
+                <p class="text-xs text-slate-300 mt-1 line-clamp-2">${story.title}</p>
+              </div>
+
+              <div class="w-full pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-bold">
+                <span class="${isCurrent ? 'text-amber-400' : 'text-emerald-400'}">
+                  ${isCurrent ? '● يُعْرَضُ الآنَ' : `▶ شَاهِدْ (${story.scenes.length} فُصُولٍ)`}
+                </span>
+                <span class="text-slate-400">فُصْحَى وَاضِحَةٌ</span>
+              </div>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function selectStoryFromGrid(storyId) {
+      const found =
+        PROPHETS_BIOGRAPHY_DATA.find(s => s.id === storyId) ||
+        KIDS_LIFE_DATA.find(s => s.id === storyId);
+      if (!found) return;
+      loadStoryIntoTheater(found, true);
+      document.getElementById('theaterSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // =========================================================================
+    // 9. CHILD HEROES MANAGEMENT UI
+    // =========================================================================
+    function handleAddChild(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('childNameInput');
+      const name = nameInput.value.trim();
+      if (!name) return;
+
+      const gender = document.querySelector('input[name="childGender"]:checked')?.value || 'boy';
+      const newId = 'child_' + Date.now();
+      const newChild = { id: newId, name, gender, photo: croppedFinalDataUrl || null };
+
+      childrenProfiles.push(newChild);
+      if (!selectedChildIds.includes(newId)) selectedChildIds.push(newId);
+      if (croppedFinalDataUrl) preloadChildImage(newId, croppedFinalDataUrl);
+
+      saveProfilesToStorage();
+      renderChildrenLists();
+      updateSceneUI();
+
+      nameInput.value = '';
+      croppedFinalDataUrl = null;
+      cropperSourceImg = null;
+      document.getElementById('faceCropperBox').classList.add('hidden');
+      document.getElementById('photoPreviewCircle').innerHTML = '<span class="text-xl">🧒</span>';
+      document.getElementById('photoStatusLabel').textContent = '✓ تَمَّتْ إِضَافَةُ الطِّفْلِ! يُمْكِنُكَ إِضَافَةُ طِفْلٍ آخَرَ أَوِ البَدْءُ الآنَ.';
+      showToast(`أَهْلاً بِالبَطَلِ ${name} دَاخِلَ الفِيدْيُو الكَرْتُونِيِّ!`, '🎉');
+    }
+
+    function toggleChildSelection(id) {
+      if (selectedChildIds.includes(id)) {
+        selectedChildIds = selectedChildIds.filter(item => item !== id);
+      } else {
+        selectedChildIds.push(id);
+      }
+      saveProfilesToStorage();
+      renderChildrenLists();
+      updateSceneUI();
+    }
+
+    function deleteChildProfile(id) {
+      childrenProfiles = childrenProfiles.filter(c => c.id !== id);
+      selectedChildIds = selectedChildIds.filter(item => item !== id);
+      delete loadedPhotoImages[id];
+      saveProfilesToStorage();
+      renderChildrenLists();
+      updateSceneUI();
+      showToast('تَمَّ حَذْفُ المَلَفِّ', '🗑️');
+    }
+
+    function renderChildrenLists() {
+      const quickStrip = document.getElementById('quickHeroesStrip');
+      const savedList = document.getElementById('savedChildrenList');
+      const badge = document.getElementById('activeChildrenBadge');
+
+      const activeHeroes = getActiveChildren();
+      const realCount = childrenProfiles.filter(c => selectedChildIds.includes(c.id)).length;
+      badge.textContent = realCount;
+
+      quickStrip.innerHTML = activeHeroes
+        .map(h => {
+          const avatarHtml = h.photo
+            ? `<img src="${h.photo}" alt="${h.name}" class="w-7 h-7 rounded-full object-cover border border-amber-400" />`
+            : `<span class="w-7 h-7 rounded-full bg-slate-800 flex items-center justify-center text-sm">${h.gender === 'girl' ? '👧' : '👦'}</span>`;
+          return `
+            <div class="inline-flex items-center gap-2 bg-slate-950 border border-amber-500/35 px-3 py-1 rounded-full shrink-0">
+              ${avatarHtml}
+              <span class="text-xs font-extrabold text-amber-200">${h.name}</span>
+            </div>
+          `;
+        })
+        .join('');
+
+      if (childrenProfiles.length === 0) {
+        savedList.innerHTML = `<p class="text-xs text-slate-400 text-center py-3 bg-slate-950/60 rounded-xl border border-slate-800">لَمْ تُضِفْ أَيَّ طِفْلٍ بَعْدُ. أَضِفِ اسْمَ طِفْلِكَ وَوَجْهَهُ أَعْلَاهُ!</p>`;
+        return;
+      }
+
+      savedList.innerHTML = childrenProfiles
+        .map(c => {
+          const isSelected = selectedChildIds.includes(c.id);
+          const avatar = c.photo
+            ? `<img src="${c.photo}" alt="${c.name}" class="w-10 h-10 rounded-full object-cover border-2 border-amber-400" />`
+            : `<div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-lg">${c.gender === 'girl' ? '👧' : '👦'}</div>`;
+          return `
+            <div class="flex items-center justify-between gap-2 bg-slate-950 border ${
+              isSelected ? 'border-emerald-500' : 'border-slate-800'
+            } rounded-xl p-2.5">
+              <div onclick="toggleChildSelection('${c.id}')" class="flex items-center gap-2.5 cursor-pointer flex-1">
+                ${avatar}
+                <div>
+                  <p class="text-sm font-extrabold text-white">${c.name}</p>
+                  <p class="text-[11px] ${isSelected ? 'text-emerald-400 font-bold' : 'text-slate-400'}">
+                    ${isSelected ? '✓ مُشَارِكٌ حَالِيّاً فِي الفِيدْيُو' : 'اضْغَطْ لِإِشْرَاكِهِ فِي الفِيدْيُو'}
+                  </p>
+                </div>
+              </div>
+              <button onclick="deleteChildProfile('${c.id}')" title="حَذْفٌ" class="text-slate-400 hover:text-rose-400 px-2 py-1 text-sm font-bold">✕</button>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function openChildModal() {
+      renderChildrenLists();
+      updateCharacterPreview();
+      document.getElementById('childModal').classList.remove('hidden');
+    }
+
+    function closeChildModal() {
+      document.getElementById('childModal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 10. ANDROID PWA INSTALLATION & UTILITIES
+    // =========================================================================
+    let deferredInstallPrompt = null;
+
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    function handleInstallClick() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then(() => { deferredInstallPrompt = null; });
+      } else {
+        document.getElementById('installModal').classList.remove('hidden');
+      }
+    }
+
+    function closeInstallModal() {
+      document.getElementById('installModal').classList.add('hidden');
+    }
+
+    function downloadOfflineHtmlBundle() {
+      try {
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'موسوعة_حكايات_الأنبياء_وقصص_الأطفال.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('جَارِي تَحْمِيلُ التَّطْبِيقِ لِتَشْغِيلِهِ دُونَ إِنْتَرْنِت!', '📲');
+      } catch (e) {
+        showToast('تَعَذَّرَ التَّحْمِيلُ التِّلْقَائِيُّ', '⚠️');
+      }
+    }
+
+    function toggleFullscreenStage() {
+      const wrapper = document.getElementById('canvasWrapper');
+      if (!document.fullscreenElement) {
+        if (wrapper.requestFullscreen) wrapper.requestFullscreen().catch(() => {});
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg, icon = '✨') {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastIcon').textContent = icon;
+      document.getElementById('toastText').textContent = msg;
+      box.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { box.classList.add('hidden'); }, 3600);
+    }
+
+    // =========================================================================
+    // 11. INITIALIZE ON WINDOW LOAD
+    // =========================================================================
+    window.onload = function () {
+      loadProfilesFromStorage();
+      renderChildrenLists();
+      resizeStoryCanvas();
+      loadStoryIntoTheater(PROPHETS_BIOGRAPHY_DATA[0], false);
+      animateCanvasLoop();
+    };
+  </script>
+</body>
+</html>
